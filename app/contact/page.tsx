@@ -1,5 +1,14 @@
 import { buildMetadata } from "@/lib/metadata";
 import { ContactPageContent } from "@/components/contact-page-content";
+import { JsonLd } from "@/components/json-ld";
+import {
+  buildContactPageJsonLd,
+  breadcrumbJsonLd,
+  faqJsonLd,
+  localBusinessJsonLd,
+} from "@/lib/json-ld";
+import { contactFaqs } from "@/lib/contact-content";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata = buildMetadata({
   title: "Contact Digitech Solutions",
@@ -9,5 +18,20 @@ export const metadata = buildMetadata({
 });
 
 export default function ContactPage() {
-  return <ContactPageContent />;
+  return (
+    <>
+      <JsonLd
+        data={[
+          localBusinessJsonLd(),
+          buildContactPageJsonLd(),
+          faqJsonLd(contactFaqs),
+          breadcrumbJsonLd([
+            { name: "Home", url: siteConfig.url },
+            { name: "Contact", url: `${siteConfig.url}/contact` },
+          ]),
+        ]}
+      />
+      <ContactPageContent />
+    </>
+  );
 }

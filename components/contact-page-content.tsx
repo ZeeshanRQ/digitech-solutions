@@ -8,25 +8,11 @@ import { ContactForm } from "@/components/contact-form";
 import { FaqSection } from "@/components/faq-section";
 import { Reveal } from "@/components/motion/reveal";
 import { GlassCard } from "@/components/glass-card";
-import { JsonLd } from "@/components/json-ld";
-import { contactPageJsonLd, faqJsonLd, breadcrumbJsonLd, localBusinessJsonLd } from "@/lib/json-ld";
-
 const social = siteConfig.social;
 
 export function ContactPageContent() {
   return (
     <>
-      <JsonLd
-        data={[
-          localBusinessJsonLd(),
-          contactPageJsonLd(),
-          faqJsonLd(contactFaqs),
-          breadcrumbJsonLd([
-            { name: "Home", url: siteConfig.url },
-            { name: "Contact", url: `${siteConfig.url}/contact` },
-          ]),
-        ]}
-      />
       <PageHeroLight
         eyebrow="Contact"
         title="Let's talk about your project"

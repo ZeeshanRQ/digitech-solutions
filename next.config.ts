@@ -4,7 +4,19 @@ const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
   async redirects() {
-    return [{ source: "/pricing", destination: "/how-we-work", permanent: true }];
+    return [
+      { source: "/pricing", destination: "/how-we-work", permanent: true },
+      {
+        source: "/blog/website-essentials-lahore-2025",
+        destination: "/blog/website-essentials-lahore-2026",
+        permanent: true,
+      },
+      {
+        source: "/blog/website-essentials-lahore-2025/",
+        destination: "/blog/website-essentials-lahore-2026/",
+        permanent: true,
+      },
+    ];
   },
   images: {
     unoptimized: true,

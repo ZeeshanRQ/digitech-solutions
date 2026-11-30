@@ -12,8 +12,8 @@
     "from": "v31-unique-photos.mjs"
   },
   "blog/ai-chatbots-pakistan-cover.webp": {
-    "sourceId": "pexels-8860519",
-    "from": "v31-unique-photos.mjs"
+    "sourceId": "photo-1677442136019-21780ecad995",
+    "from": "v32-relevant-photos.mjs"
   },
   "blog/ai-marketing-cover.webp": {
     "sourceId": "pexels-8386440",
@@ -32,12 +32,12 @@
     "from": "v30-photos.mjs"
   },
   "blog/gohighlevel-vs-hubspot-cover.webp": {
-    "sourceId": "pexels-8849295",
-    "from": "v31-unique-photos.mjs"
+    "sourceId": "pexels-6476359",
+    "from": "v32-relevant-photos.mjs"
   },
   "blog/local-seo-cover.webp": {
-    "sourceId": "photo-1486406146926-c627a92ad1ab",
-    "from": "download-photos.sh"
+    "sourceId": "pexels-6476582",
+    "from": "v32-relevant-photos.mjs"
   },
   "blog/n8n-ideas-pakistan-cover.webp": {
     "sourceId": "pexels-7567537",
@@ -64,12 +64,12 @@
     "from": "v22-unique-photos.mjs"
   },
   "cases/placeholder-retail.webp": {
-    "sourceId": "photo-1441986300917-64674bd600d8",
-    "from": "download-photos.sh"
+    "sourceId": "pexels-5632402",
+    "from": "v32-relevant-photos.mjs"
   },
   "cases/placeholder-saas.webp": {
-    "sourceId": "pexels-5473369",
-    "from": "v31-unique-photos.mjs"
+    "sourceId": "pexels-7375666",
+    "from": "v32-relevant-photos.mjs"
   },
   "cases/taaq-exhibition.webp": {
     "sourceId": "photo-1540575467064-4a9524192710",
@@ -144,8 +144,8 @@
     "from": "download-photos.sh"
   },
   "services/branding.webp": {
-    "sourceId": "photo-1561070791-2526d30994b5",
-    "from": "download-photos.sh"
+    "sourceId": "pexels-6801874",
+    "from": "v32-relevant-photos.mjs"
   },
   "services/content-writing.webp": {
     "sourceId": "photo-1455390572263-0448deaecc1f",

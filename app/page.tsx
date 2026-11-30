@@ -1,6 +1,6 @@
 import { SectionHeading } from "@/components/section-heading";
 import { FaqList } from "@/components/faq-list";
-import { EngagementModelsSection } from "@/components/engagement-models-section";
+import { HomeHowWeWorkTeaser } from "@/components/home-how-we-work-teaser";
 import { JsonLd } from "@/components/json-ld";
 import { faqJsonLd } from "@/lib/json-ld";
 import { homeFaqs } from "@/lib/home-content";
@@ -42,7 +42,7 @@ export default function HomePage() {
 
       {featuredCase && <HomeFeaturedCaseStudy study={featuredCase} />}
 
-      <EngagementModelsSection compact />
+      <HomeHowWeWorkTeaser />
 
       <section className="section-pad mx-auto max-w-3xl">
         <Reveal>

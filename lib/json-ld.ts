@@ -83,7 +83,7 @@ export function articleJsonLd(post: BlogPost, imageUrl?: string) {
   };
 }
 
-export function contactPageJsonLd() {
+export function buildContactPageJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "ContactPage",
@@ -102,6 +102,9 @@ export function contactPageJsonLd() {
     },
   };
 }
+
+/** @deprecated use buildContactPageJsonLd */
+export const contactPageJsonLd = buildContactPageJsonLd;
 
 export function faqJsonLd(faqs: ServiceFAQ[]) {
   return {

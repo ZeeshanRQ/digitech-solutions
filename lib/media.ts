@@ -236,11 +236,11 @@ export const blogCovers: Record<string, SiteImage> = {
   "local-seo-lahore-businesses": {
     src: "/images/blog/local-seo-cover.webp",
     alt: "Street-level view of a busy commercial district suitable for local SEO",
-    creditId: "blog-local-seo",
+    creditId: "blog-local-seo-v32",
     width: 1200,
     height: 630,
   },
-  "website-essentials-lahore-2025": {
+  "website-essentials-lahore-2026": {
     src: "/images/blog/website-essentials-cover.webp",
     alt: "Modern laptop displaying a business website on a clean desk",
     creditId: "blog-website-essentials",
@@ -264,7 +264,7 @@ export const blogCovers: Record<string, SiteImage> = {
   "gohighlevel-vs-hubspot-small-business": {
     src: "/images/blog/gohighlevel-vs-hubspot-cover.webp",
     alt: "CRM dashboard on a monitor beside a notebook",
-    creditId: "blog-ghl-hubspot-v31",
+    creditId: "blog-ghl-hubspot-v32",
     width: 1200,
     height: 630,
   },
@@ -285,7 +285,7 @@ export const blogCovers: Record<string, SiteImage> = {
   "ai-chatbots-pakistan-24-7": {
     src: "/images/blog/ai-chatbots-pakistan-cover.webp",
     alt: "Chat interface on a smartphone beside a laptop",
-    creditId: "blog-ai-chatbots-v31",
+    creditId: "blog-ai-chatbots-v32",
     width: 1200,
     height: 630,
   },
@@ -320,7 +320,7 @@ export const blogCovers: Record<string, SiteImage> = {
   "ai-agents-vs-traditional-automation": {
     src: "/images/blog/agents-vs-automation-cover.webp",
     alt: "Comparison of flowchart and AI model panels on a monitor",
-    creditId: "blog-agents-vs-auto-v31",
+    creditId: "blog-agents-vs-auto-v32",
     width: 1200,
     height: 630,
   },
