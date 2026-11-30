@@ -2,7 +2,12 @@ import Link from "next/link";
 import { Mail, Phone } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 import { Logo } from "./logo";
-import { services } from "@/lib/services";
+import { engineeringServices, marketingServices } from "@/lib/services";
+
+const footerServiceLinks = [
+  ...marketingServices.slice(0, 4),
+  ...engineeringServices.slice(-4),
+];
 import { CtaButton } from "./cta-button";
 
 export function SiteFooter() {
@@ -105,7 +110,7 @@ export function SiteFooter() {
         <div>
           <h3 className="mb-4 text-xs font-bold uppercase tracking-widest text-accent-400">Services</h3>
           <ul className="space-y-2.5 text-sm">
-            {services.slice(0, 6).map((s) => (
+            {footerServiceLinks.map((s) => (
               <li key={s.slug}>
                 <Link
                   href={`/services/${s.slug}`}

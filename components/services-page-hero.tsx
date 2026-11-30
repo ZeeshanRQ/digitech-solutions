@@ -53,7 +53,7 @@ export function ServicesPageHero() {
               />
             </div>
             <span className="absolute -bottom-3 left-4 z-10 rounded-full border border-white/80 bg-white/95 px-3 py-1.5 text-xs font-semibold text-brand-800 shadow-lg backdrop-blur-sm sm:left-6">
-              11 services · Marketing + engineering
+              13 services · Marketing + engineering
             </span>
           </div>
         </Reveal>

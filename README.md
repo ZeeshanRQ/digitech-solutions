@@ -64,7 +64,7 @@ All launch-critical placeholders live in **`lib/site-config.ts`**:
 
 | Content | File(s) |
 |--------|---------|
-| Services (11 pages) | `lib/services.ts` |
+| Services (13 pages) | `lib/services.ts` |
 | How we work (engagement models) | `lib/engagement-models.ts`, `/pricing` |
 | Case studies | `lib/case-studies.ts` |
 | Blog posts | `lib/blog-posts.ts` |
@@ -108,7 +108,7 @@ Update `siteConfig.url` when the domain is live so sitemap, canonical, and Open 
 ## Page list
 
 - `/` Home
-- `/services` + `/services/[slug]` (11 services)
+- `/services` + `/services/[slug]` (13 services)
 - `/portfolio` + `/portfolio/[slug]` (3 case studies)
 - `/pricing`
 - `/about`

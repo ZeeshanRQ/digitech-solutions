@@ -32,7 +32,7 @@ export const homeStats: HomeStat[] = [
   },
   {
     kind: "numeric",
-    value: 11,
+    value: 13,
     label: "Services offered",
     note: "Marketing + engineering",
   },

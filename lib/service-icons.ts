@@ -11,8 +11,10 @@ import {
   Search,
   Share2,
   Sparkles,
+  Target,
   TestTube2,
   Workflow,
+  Zap,
 } from "lucide-react";
 
 export const serviceIconBySlug: Record<string, LucideIcon> = {
@@ -27,6 +29,8 @@ export const serviceIconBySlug: Record<string, LucideIcon> = {
   "qa-test-automation": TestTube2,
   "ai-chatbots-whatsapp-automation": Bot,
   "api-backend-development": Code2,
+  "gohighlevel-crm": Target,
+  "n8n-automation": Zap,
 };
 
 export const decorativeIcons = {

@@ -188,6 +188,20 @@ export const serviceImages: Record<string, SiteImage> = {
     width: 800,
     height: 533,
   },
+  "gohighlevel-crm": {
+    src: "/images/services/gohighlevel-crm.webp",
+    alt: "CRM sales pipeline and funnel metrics on a laptop display",
+    creditId: "service-gohighlevel-crm-v26",
+    width: 800,
+    height: 533,
+  },
+  "n8n-automation": {
+    src: "/images/services/n8n-automation.webp",
+    alt: "Workflow automation diagram on a laptop with connected integration nodes",
+    creditId: "service-n8n-automation-v26",
+    width: 800,
+    height: 533,
+  },
 };
 
 export const blogCovers: Record<string, SiteImage> = {

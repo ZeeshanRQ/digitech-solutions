@@ -3,12 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronDown, Menu, Phone, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { Logo } from "./logo";
 import { CtaButton } from "./cta-button";
 import { services } from "@/lib/services";
 import { serviceIconBySlug } from "@/lib/service-icons";
-import { siteConfig } from "@/lib/site-config";
 
 const marketingServices = services.filter((s) => s.category === "marketing");
 const engineeringServices = services.filter((s) => s.category === "engineering");
@@ -189,7 +188,7 @@ export function SiteHeader() {
         >
           <Logo />
 
-          <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Main">
+          <nav className="ml-auto hidden items-center gap-0.5 lg:flex" aria-label="Main">
             <NavItem href="/" label="Home" active={pathname === "/"} />
 
             <div
@@ -240,15 +239,8 @@ export function SiteHeader() {
               ))}
           </nav>
 
-          <div className="hidden items-center gap-3 lg:flex">
-            <a
-              href={siteConfig.contact.phoneHref}
-              className="inline-flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-semibold text-brand-700 transition hover:bg-brand-50 hover:text-brand-900"
-            >
-              <Phone className="h-4 w-4 text-accent-600" aria-hidden />
-              {siteConfig.contact.phone}
-            </a>
-            <CtaButton className="shadow-glow-accent whitespace-nowrap" />
+          <div className="ml-4 hidden lg:flex">
+            <CtaButton className="whitespace-nowrap shadow-glow-accent" />
           </div>
 
           <button

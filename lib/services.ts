@@ -338,6 +338,72 @@ export const services: ServiceDetail[] = [
     metaDescription:
       "API and backend development in Lahore — Python, Node, SQL by Digitech Solutions.",
   },
+  {
+    slug: "gohighlevel-crm",
+    title: "GoHighLevel CRM & Funnels",
+    category: "engineering",
+    shortDescription:
+      "CRM pipelines, funnels, calendars, and follow-up automations configured for your sales process.",
+    overview:
+      "We set up GoHighLevel so leads from ads, forms, and WhatsApp land in pipelines you can actually use — with landing pages, booking, and SMS, email, or WhatsApp follow-ups. Ideal for agencies and service businesses that want one hub instead of scattered tools.",
+    includes: [
+      "Account sub-account setup and permissions",
+      "CRM pipelines, stages, and lead sources",
+      "Funnels and landing pages tied to your offers",
+      "Calendars and appointment booking flows",
+      "Automated SMS, email, and WhatsApp follow-ups",
+      "Reputation and review-request workflows",
+      "Snapshot import/export for repeatable agency setups",
+    ],
+    process: defaultProcess,
+    faqs: [
+      {
+        question: "Do you sell GoHighLevel licenses?",
+        answer:
+          "No — you subscribe directly with GoHighLevel (or your agency plan). We implement and document your setup on the account you control.",
+      },
+      {
+        question: "Can you connect ads and WhatsApp?",
+        answer:
+          "Yes — we wire forms, Meta leads, and WhatsApp conversations into pipelines and automations where your plan allows.",
+      },
+    ],
+    metaDescription:
+      "GoHighLevel CRM, funnels and automation setup in Lahore — pipelines, booking, and follow-ups by Digitech Solutions.",
+  },
+  {
+    slug: "n8n-automation",
+    title: "n8n & Workflow Automation",
+    category: "engineering",
+    shortDescription:
+      "n8n workflows that connect forms, CRMs, Sheets, WhatsApp, Slack, and email without brittle one-off scripts.",
+    overview:
+      "When Zapier limits or per-task pricing bite, n8n gives you owned workflows. We design, build, and document automations — lead routing, scheduled reports, notifications, and optional AI steps — on cloud or self-hosted n8n you control.",
+    includes: [
+      "Workflow discovery and diagramming",
+      "n8n cloud or self-hosted setup guidance",
+      "Integrations: forms, CRMs, Google Sheets, email, Slack, WhatsApp",
+      "Lead routing and assignment rules",
+      "Scheduled reports and alerts",
+      "Optional AI/agent nodes with guardrails",
+      "Handover docs and failure notifications",
+    ],
+    process: defaultProcess,
+    faqs: [
+      {
+        question: "Self-hosted or cloud?",
+        answer:
+          "Both work. We recommend based on your compliance, volume, and who will maintain the server.",
+      },
+      {
+        question: "Are you an official n8n partner?",
+        answer:
+          "No official partnership — we are hands-on implementers; you hold the n8n account and hosting.",
+      },
+    ],
+    metaDescription:
+      "n8n workflow automation in Lahore — CRM, Sheets, WhatsApp and reporting integrations by Digitech Solutions.",
+  },
 ];
 
 export function getServiceBySlug(slug: string): ServiceDetail | undefined {
