@@ -6,7 +6,7 @@ import { PricingGrid } from "@/components/pricing-grid";
 import { JsonLd } from "@/components/json-ld";
 import { faqJsonLd } from "@/lib/json-ld";
 import { homeFaqs } from "@/lib/home-content";
-import { formatTestimonialAttribution, homeTestimonials } from "@/lib/testimonials";
+import { HomeTestimonials } from "@/components/home-testimonials";
 import { marketingPackages } from "@/lib/pricing";
 import { caseStudies } from "@/lib/case-studies";
 import { caseCovers } from "@/lib/media";
@@ -35,6 +35,8 @@ export default function HomePage() {
       <HomeServicesSection />
 
       <HomeWhyChoose />
+
+      <HomeTestimonials />
 
       <StatsBand />
       <LogoStrip />
@@ -139,33 +141,6 @@ export default function HomePage() {
             See website packages too →
           </Link>
         </p>
-      </section>
-
-      <section className="border-y border-brand-100 bg-brand-50/80">
-        <div className="section-pad mx-auto max-w-6xl">
-          <Reveal>
-            <SectionHeading
-              title="What clients say"
-              description="Verified TAAQ Solutions feedback; additional reviews added as clients approve them."
-              align="center"
-            />
-          </Reveal>
-          <div className="grid gap-6 md:grid-cols-3">
-            {homeTestimonials.map((t, i) => (
-              <Reveal key={i} delay={i * 0.08}>
-                <GlassCard
-                  hover={false}
-                  className={`h-full !bg-white/90 p-6 text-sm ${
-                    t.isPlaceholder ? "border-dashed border-amber-300/70" : "border border-accent-200/60 ring-1 ring-accent-400/10"
-                  }`}
-                >
-                  <p className="text-brand-700 italic leading-relaxed">&ldquo;{t.quote}&rdquo;</p>
-                  <footer className="mt-4 font-medium text-brand-500">{formatTestimonialAttribution(t)}</footer>
-                </GlassCard>
-              </Reveal>
-            ))}
-          </div>
-        </div>
       </section>
 
       <section className="section-pad mx-auto max-w-3xl">

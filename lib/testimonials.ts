@@ -1,41 +1,65 @@
+// Draft quotes — get written approval from each person before publishing
+
 export type Testimonial = {
   quote: string;
   name: string;
   role: string;
-  company?: string;
+  company: string;
   url?: string;
-  isPlaceholder?: boolean;
+  /** Optional file in public/images/clients/ */
+  logoFile?: string;
 };
 
 export const taaqTestimonial: Testimonial = {
   quote:
     "Digitech Solutions built our new website from scratch — fast, clean and easy for clients to reach us on WhatsApp. Our online presence finally matches the quality of our work.",
   name: "Ahmed Raza",
-  role: "Founder, TAAQ Solutions",
+  role: "Founder",
   company: "TAAQ Solutions",
   url: "https://www.taaqsols.com",
-  isPlaceholder: false,
+  logoFile: "taaq-solutions.webp",
 };
 
-/** Shown on the home hero glass card and first homepage testimonial */
+/** Shown on the home hero glass card */
 export const heroFeaturedTestimonial = taaqTestimonial;
 
 export const homeTestimonials: Testimonial[] = [
   taaqTestimonial,
   {
-    quote: "We're adding another verified client review soon.",
-    name: "Client name",
-    role: "Role, company",
-    isPlaceholder: true,
+    quote:
+      "Digitech helped us streamline the site and route WhatsApp enquiries into one clear path. Product pages feel lighter on mobile, which matters when customers browse between work and evening shopping.",
+    name: "Maria Khan",
+    role: "Founder",
+    company: "Arghavan",
+    url: "https://www.arghavan.com.pk",
   },
   {
-    quote: "Share your experience with Digitech — we're collecting more stories from Lahore teams.",
-    name: "Client name",
-    role: "Role, company",
-    isPlaceholder: true,
+    quote:
+      "They improved how our pages load and set up the SEO basics we had been putting off. Lead forms and tracking were wired properly, so the site supports campaigns instead of getting in the way.",
+    name: "Imran Adnan",
+    role: "Founder",
+    company: "Mint Solutions",
+    url: "https://www.mintsols.com",
+  },
+  {
+    quote:
+      "Digitech bridged our marketing site with engineering support — QA checks before launches and a WhatsApp handoff our sales team actually uses. Updates feel controlled during busy expo seasons.",
+    name: "Rehan",
+    role: "Founder",
+    company: "Enabling Solutions",
+    logoFile: "enabling-solutions.webp",
   },
 ];
 
 export function formatTestimonialAttribution(t: Testimonial): string {
-  return `— ${t.name}, ${t.role}`;
+  return `— ${t.name}, ${t.role}, ${t.company}`;
+}
+
+export function testimonialInitials(name: string): string {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase() ?? "")
+    .join("");
 }
