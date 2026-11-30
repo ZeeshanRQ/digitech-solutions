@@ -1,0 +1,2 @@
+export const pricingFaqAnswer =
+  "Every engagement is scoped to your product, channels, and timeline. Share your goals on WhatsApp or the contact form and we will reply with a custom quote — no fixed packages on the website.";
