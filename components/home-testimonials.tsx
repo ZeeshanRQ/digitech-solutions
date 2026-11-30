@@ -1,10 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { Quote, Star } from "lucide-react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import useEmblaCarousel from "embla-carousel-react";
+import Autoplay from "embla-carousel-autoplay";
+import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
 import { GlassCard } from "@/components/glass-card";
 import { Reveal } from "@/components/motion/reveal";
-import { homeTestimonials, testimonialInitials } from "@/lib/testimonials";
+import { homeTestimonials, testimonialInitials, type Testimonial } from "@/lib/testimonials";
 
 export function HomeTestimonials() {
   return (
@@ -17,28 +20,150 @@ export function HomeTestimonials() {
           </h2>
         </Reveal>
 
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:gap-6">
-          {homeTestimonials.map((t, i) => (
-            <Reveal key={t.name} delay={i * 0.07}>
-              <li className="h-full">
-                <TestimonialCard testimonial={t} />
-              </li>
-            </Reveal>
-          ))}
-        </ul>
+        <TestimonialsCarousel />
       </div>
     </section>
   );
 }
 
-function TestimonialCard({ testimonial: t }: { testimonial: (typeof homeTestimonials)[number] }) {
+function TestimonialsCarousel() {
+  const autoplay = useRef(
+    Autoplay({ delay: 5000, stopOnInteraction: true, stopOnMouseEnter: true, playOnInit: true }),
+  );
+
+  const [emblaRef, emblaApi] = useEmblaCarousel(
+    { loop: true, align: "start", skipSnaps: false, dragFree: false },
+    [autoplay.current],
+  );
+
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
+  const [paused, setPaused] = useState(false);
+
+  const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
+  const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
+  const scrollTo = useCallback((i: number) => emblaApi?.scrollTo(i), [emblaApi]);
+
+  const onSelect = useCallback(() => {
+    if (!emblaApi) return;
+    setSelectedIndex(emblaApi.selectedScrollSnap());
+  }, [emblaApi]);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+    setScrollSnaps(emblaApi.scrollSnapList());
+    onSelect();
+    emblaApi.on("select", onSelect);
+    emblaApi.on("reInit", onSelect);
+    return () => {
+      emblaApi.off("select", onSelect);
+      emblaApi.off("reInit", onSelect);
+    };
+  }, [emblaApi, onSelect]);
+
+  const liveName = homeTestimonials[selectedIndex]?.name ?? "";
+
+  return (
+    <div
+      className="relative mt-10"
+      onMouseEnter={() => {
+        setPaused(true);
+        autoplay.current.stop();
+      }}
+      onMouseLeave={() => {
+        setPaused(false);
+        autoplay.current.play();
+      }}
+      onFocusCapture={() => {
+        setPaused(true);
+        autoplay.current.stop();
+      }}
+      onBlurCapture={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+          setPaused(false);
+          autoplay.current.play();
+        }
+      }}
+    >
+      <div className="flex items-center gap-2 sm:gap-4">
+        <CarouselNavButton label="Previous testimonial" onClick={scrollPrev}>
+          <ChevronLeft className="h-5 w-5" aria-hidden />
+        </CarouselNavButton>
+
+        <div className="min-w-0 flex-1 overflow-hidden" ref={emblaRef}>
+          <ul className="-ml-4 flex items-stretch touch-pan-y">
+            {homeTestimonials.map((t, i) => (
+              <li
+                key={t.name}
+                className="flex min-w-0 flex-[0_0_100%] pl-4 sm:flex-[0_0_50%] xl:flex-[0_0_33.333%]"
+              >
+                <TestimonialCard testimonial={t} isActive={i === selectedIndex} />
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <CarouselNavButton label="Next testimonial" onClick={scrollNext}>
+          <ChevronRight className="h-5 w-5" aria-hidden />
+        </CarouselNavButton>
+      </div>
+
+      <p className="sr-only" aria-live="polite" aria-atomic="true">
+        {liveName ? `Showing testimonial from ${liveName}${paused ? ", autoplay paused" : ""}` : ""}
+      </p>
+
+      <div className="mt-6 flex justify-center gap-2" role="tablist" aria-label="Testimonial slides">
+        {scrollSnaps.map((_, i) => (
+          <button
+            key={i}
+            type="button"
+            role="tab"
+            aria-selected={i === selectedIndex}
+            aria-label={`Go to testimonial ${i + 1}`}
+            onClick={() => scrollTo(i)}
+            className={`h-2.5 rounded-full transition-all duration-300 ${
+              i === selectedIndex ? "w-8 bg-accent-500" : "w-2.5 bg-brand-300 hover:bg-accent-400"
+            }`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function CarouselNavButton({
+  children,
+  label,
+  onClick,
+}: {
+  children: ReactNode;
+  label: string;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-accent-300/50 bg-white text-accent-700 shadow-sm transition hover:border-accent-500 hover:bg-accent-50 hover:text-accent-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500 sm:h-11 sm:w-11"
+    >
+      {children}
+    </button>
+  );
+}
+
+function TestimonialCard({ testimonial: t, isActive }: { testimonial: Testimonial; isActive?: boolean }) {
   const initials = testimonialInitials(t.name);
 
   return (
-    <GlassCard className="group flex h-full flex-col p-7 !bg-white/95 transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-accent-500/10">
+    <GlassCard
+      className={`group flex h-full min-h-[18.5rem] flex-col p-7 !bg-white/95 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent-500/10 ${
+        isActive ? "scale-[1.02] border-accent-400/40 ring-2 ring-accent-400/25 shadow-md" : "border-brand-100/80"
+      }`}
+    >
       <Quote className="h-10 w-10 text-accent-400/90" strokeWidth={1.5} aria-hidden />
       <TestimonialStars />
-      <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-brand-700">&ldquo;{t.quote}&rdquo;</blockquote>
+      <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-brand-700 line-clamp-6">&ldquo;{t.quote}&rdquo;</blockquote>
       <footer className="mt-6 flex items-center gap-3 border-t border-brand-100 pt-5">
         <span
           className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-accent-400 to-accent-700 text-sm font-bold text-white shadow-md shadow-accent-600/25"
