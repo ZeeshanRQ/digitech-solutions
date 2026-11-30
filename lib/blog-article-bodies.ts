@@ -63,7 +63,7 @@ export const websiteEssentialsBody = [
   "Connect Search Console and a privacy-conscious analytics tool. Track WhatsApp clicks and calls—not only page views.",
   "Monthly PDFs full of vanity metrics do not help founders. Fewer numbers, tied to leads, do.",
   "## Launch checklist (condensed)",
-  "Favicon and social share image. 404 page with a path home. Contact page with map or area served. robots.txt and sitemap.xml. JSON-LD for LocalBusiness. Consistent PKR pricing language on commercial pages (ranges, not fake discounts).",
+  "Favicon and social share image. 404 page with a path home. Contact page with map or area served. robots.txt and sitemap.xml. JSON-LD for LocalBusiness. Consistent custom-quote language on commercial pages (scopes, not fake discounts).",
   "## Red flags on vendor sites (fix these)",
   "Autoplay audio. Pop-ups before content. Broken mobile menu. Copyright year in the footer years out of date. Lorem ipsum in production. PDF menus only with no HTML summary for services.",
   "## Need a rebuild?",
@@ -72,7 +72,7 @@ export const websiteEssentialsBody = [
 ];
 
 export const websiteCostPakistanBody = [
-  "“How much does a website cost in Pakistan?” is one of the first questions Lahore founders ask after a referral or a Google search. The honest answer is a range—not a single PKR figure—because scope, content, integrations, and who builds it all change the total.",
+  "“How much does a website cost in Pakistan?” is one of the first questions Lahore founders ask after a referral or a Google search. The honest answer is a range—not a single number on a public price list—because scope, content, integrations, and who builds it all change the total.",
   "This article explains typical bands we see in 2026 for marketing websites, e‑commerce, and custom builds. These are planning ranges for budgeting conversations, not quotes. Your project may sit below or above a band depending on requirements.",
   "## What drives website price",
   "Number of unique templates (home, services, blog, contact, legal). Copywriting: client-supplied vs agency-written. Photography and illustration. Integrations (CRM, WhatsApp APIs, payments, booking). Multilingual pages. SEO setup and analytics. Ongoing maintenance or retainers.",
@@ -96,13 +96,13 @@ export const websiteCostPakistanBody = [
   "Pirated themes. Stolen images. Copied competitor copy. Fake reviews. Buying backlinks. These create legal, reputation, and Google manual action risk—expensive to unwind.",
   "## How to get an accurate quote",
   "Send your current site (if any), competitors you respect, page list, languages, integrations, and deadline. Ask for phased delivery: MVP launch, then blog, then case studies.",
-  "Digitech Solutions scopes in plain English with PKR milestones and optional maintenance. We’ll say no to scope that needs a full product team if you only need a brochure.",
+  "Digitech Solutions scopes in plain English with agreed milestones and optional maintenance. We’ll say no to scope that needs a full product team if you only need a brochure.",
   "## Lahore-specific notes",
   "Buyers often decide on mobile after office hours. Speed and WhatsApp matter more than animated heroes. Exhibition and Ramadan campaigns may need temporary landing pages—factor that into annual marketing spend, not only launch cost.",
   "## Summary",
   "Website cost in Pakistan in 2026 depends on scope. Use bands for budgeting; insist on a written scope for commitment. Invest in speed, trust, and measurable contact paths—not filler features.",
   "Ready to compare your brief to a sensible range? WhatsApp us your goals and we’ll reply with what a first phase could include—no fabricated discounts or imaginary urgency timers.",
-  "If you are comparing three quotes, ask each vendor for the same page list and who owns content, hosting, and revisions after launch. Comparable scopes make PKR numbers meaningful; otherwise you are comparing different products.",
+  "If you are comparing three quotes, ask each vendor for the same page list and who owns content, hosting, and revisions after launch. Comparable scopes make quotes meaningful; otherwise you are comparing different products.",
 ];
 
 export const whatsappAutomationBody = [

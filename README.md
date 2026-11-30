@@ -65,7 +65,7 @@ All launch-critical placeholders live in **`lib/site-config.ts`**:
 | Content | File(s) |
 |--------|---------|
 | Services (11 pages) | `lib/services.ts` |
-| Pricing (PKR placeholders) | `lib/pricing.ts` |
+| How we work (engagement models) | `lib/engagement-models.ts`, `/pricing` |
 | Case studies | `lib/case-studies.ts` |
 | Blog posts | `lib/blog-posts.ts` |
 | Home FAQs | `lib/home-content.ts` |
@@ -99,7 +99,7 @@ Update `siteConfig.url` when the domain is live so sitemap, canonical, and Open 
 
 - Phone: `+92 324 4495957` (WhatsApp: `https://wa.me/923244495957`)
 - WhatsApp number in `site-config.ts`
-- All **pricing** amounts in `lib/pricing.ts` (marked PLACEHOLDER)
+- **Engagement models** (no public prices) in `lib/engagement-models.ts`
 - **Testimonials** in `lib/testimonials.ts` (TAAQ verified; others placeholder)
 - **Two case studies** in `lib/case-studies.ts` (TAAQ Solutions is real)
 - **Map embed** on Contact page
