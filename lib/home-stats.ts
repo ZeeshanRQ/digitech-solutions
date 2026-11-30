@@ -1,5 +1,3 @@
-import { trustedClientCount } from "@/lib/clients";
-
 export type NumericHomeStat = {
   kind: "numeric";
   value: number;
@@ -21,27 +19,28 @@ export type HomeStat = NumericHomeStat | TextHomeStat;
 export const homeStats: HomeStat[] = [
   {
     kind: "numeric",
+    value: 10,
+    suffix: "+",
+    label: "Years of experience",
+    note: "Combined founding team",
+  },
+  {
+    kind: "text",
+    text: "24/7",
+    label: "WhatsApp support",
+    note: "Quick replies, real people",
+  },
+  {
+    kind: "numeric",
     value: 11,
-    label: "Service lines",
+    label: "Services offered",
     note: "Marketing + engineering",
   },
   {
     kind: "numeric",
-    value: 90,
+    value: 100,
     suffix: "+",
-    label: "Lighthouse mobile target",
-    note: "Performance-first builds",
-  },
-  {
-    kind: "numeric",
-    value: trustedClientCount,
-    label: "Brands served",
-    note: "From the TAAQ Solutions client network",
-  },
-  {
-    kind: "text",
-    text: "Lahore",
-    label: "Lahore-based studio",
-    note: "Serving Pakistan & abroad",
+    label: "Projects delivered",
+    note: "Web, software & marketing",
   },
 ];

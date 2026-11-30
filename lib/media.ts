@@ -197,11 +197,11 @@ export const blogCovers: Record<string, SiteImage> = {
 
 export const caseCovers: Record<string, SiteImage> = {
   "taaq-solutions": {
-    src: "/images/cases/taaq-exhibition.webp",
-    alt: "Exhibition hall with trade-show booths and signage structures",
-    creditId: "case-taaq-exhibition",
-    width: 1200,
-    height: 675,
+    src: "/images/cases/taaq-site.webp",
+    alt: "Live homepage of TAAQ Solutions — exhibition stalls, kiosks and signage in Lahore",
+    creditId: "case-taaq-site-screenshot",
+    width: 1440,
+    height: 900,
   },
   "placeholder-retail-brand": {
     src: "/images/cases/placeholder-retail.webp",

@@ -1,0 +1,73 @@
+"use client";
+
+import type { LucideIcon } from "lucide-react";
+import { ClipboardList, Code2, MessageCircle, TrendingUp } from "lucide-react";
+import { GlassCard } from "@/components/glass-card";
+import { SectionHeading } from "@/components/section-heading";
+import { Reveal } from "@/components/motion/reveal";
+
+const steps: { num: string; title: string; description: string; icon: LucideIcon }[] = [
+  { num: "01", title: "Free quote", description: "Tell us your goal on WhatsApp or the contact form.", icon: MessageCircle },
+  { num: "02", title: "Scope", description: "We send deliverables, timeline, and a custom quote.", icon: ClipboardList },
+  { num: "03", title: "Build & run", description: "Design, code, campaigns — with regular check-ins.", icon: Code2 },
+  { num: "04", title: "Improve", description: "Reports you can read, then optimize what works.", icon: TrendingUp },
+];
+
+export function HomeProcessSteps() {
+  return (
+    <section className="section-pad mx-auto max-w-6xl">
+      <Reveal>
+        <SectionHeading title="How we work" description="Simple steps — from WhatsApp hello to measurable results." />
+      </Reveal>
+
+      <ol className="relative mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+        {/* Desktop connector — dotted gradient line through card centers */}
+        <LineConnector className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-[7.25rem] hidden h-px lg:block" />
+
+        {steps.map((step, i) => {
+          const Icon = step.icon;
+          return (
+            <Reveal key={step.num} delay={i * 0.06}>
+              <li className="relative flex h-full">
+                {/* Mobile vertical connector */}
+                {i < steps.length - 1 && (
+                  <span
+                    className="absolute left-1/2 top-full z-0 h-6 w-px -translate-x-1/2 bg-gradient-to-b from-accent-400/60 to-accent-200/20 sm:hidden"
+                    aria-hidden
+                  />
+                )}
+                <GlassCard className="group relative z-10 flex h-full w-full flex-col p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-accent-500/15 !bg-white/95">
+                  <div className="flex flex-col items-start gap-4">
+                    <span
+                      className="font-display bg-gradient-to-br from-accent-400 via-accent-500 to-accent-700 bg-clip-text text-5xl font-bold leading-none tracking-tight text-transparent"
+                      aria-hidden
+                    >
+                      {step.num}
+                    </span>
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-accent-100 text-accent-700 ring-1 ring-accent-400/20 transition group-hover:bg-accent-500/15">
+                      <Icon className="h-5 w-5" strokeWidth={2} aria-hidden />
+                    </span>
+                  </div>
+                  <h3 className="font-display mt-5 text-lg font-bold text-brand-900">{step.title}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-brand-600">{step.description}</p>
+                </GlassCard>
+              </li>
+            </Reveal>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}
+
+function LineConnector({ className }: { className?: string }) {
+  return (
+    <span
+      className={className}
+      style={{
+        backgroundImage:
+          "repeating-linear-gradient(90deg, rgba(34,211,238,0.55) 0, rgba(34,211,238,0.55) 6px, transparent 6px, transparent 14px)",
+      }}
+    />
+  );
+}

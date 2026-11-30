@@ -351,4 +351,4 @@ export const trustedClientLogos: ClientLogo[] = [
 
 export const trustedClientCount = trustedClientLogos.length;
 
-export const clientLogosHeading = 'Trusted by Lahore businesses';
+export const clientLogosHeading = 'Trusted by businesses';

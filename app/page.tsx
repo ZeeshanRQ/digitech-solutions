@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { CtaButton } from "@/components/cta-button";
 import { SectionHeading } from "@/components/section-heading";
 import { FaqList } from "@/components/faq-list";
@@ -7,12 +6,8 @@ import { JsonLd } from "@/components/json-ld";
 import { faqJsonLd } from "@/lib/json-ld";
 import { homeFaqs } from "@/lib/home-content";
 import { HomeInsightsSection } from "@/components/home-insights-section";
-import { HomeMeetTeam } from "@/components/home-meet-team";
 import { HomeTestimonials } from "@/components/home-testimonials";
 import { caseStudies } from "@/lib/case-studies";
-import { visibleCaseResults } from "@/lib/case-study-utils";
-import { caseCovers } from "@/lib/media";
-import { SiteImage } from "@/components/ui/site-image";
 import { HomeHero } from "@/components/home-hero";
 import { HomeTealBand } from "@/components/home-teal-band";
 import { StatsBand } from "@/components/stats-band";
@@ -20,9 +15,8 @@ import { LogoStrip } from "@/components/logo-strip";
 import { HomeServicesSection } from "@/components/home-services-section";
 import { HomeWhyChoose } from "@/components/home-why-choose";
 import { Reveal } from "@/components/motion/reveal";
-import { GlassCard } from "@/components/glass-card";
-import { sectionPhotos } from "@/lib/media";
-import { PhotoBand } from "@/components/photo-band";
+import { HomeProcessSteps } from "@/components/home-process-steps";
+import { HomeFeaturedCaseStudy } from "@/components/home-featured-case-study";
 
 export default function HomePage() {
   const featuredCase = caseStudies.find((c) => !c.isPlaceholder);
@@ -39,106 +33,15 @@ export default function HomePage() {
 
       <HomeWhyChoose />
 
-      <HomeMeetTeam />
-
       <HomeTestimonials />
 
       <HomeInsightsSection />
 
       <StatsBand />
 
-      <section className="section-pad mx-auto max-w-6xl">
-        <Reveal>
-          <SectionHeading title="How we work" description="Simple steps — from WhatsApp hello to measurable results." />
-        </Reveal>
-        <Reveal delay={0.05} className="mb-10">
-          <PhotoBand image={sectionPhotos.process} overlay="light" />
-        </Reveal>
-        <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            { n: "1", t: "Free quote", d: "Tell us your goal on WhatsApp or the contact form." },
-            { n: "2", t: "Scope", d: "We send deliverables, timeline, and a custom quote." },
-            { n: "3", t: "Build & run", d: "Design, code, campaigns — with regular check-ins." },
-            { n: "4", t: "Improve", d: "Reports you can read, then optimize what works." },
-          ].map((step, i) => (
-            <Reveal key={step.n} delay={i * 0.06}>
-              <li>
-                <GlassCard className="relative h-full p-6 pl-14 !bg-white/85">
-                  <span className="absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-accent-400 to-accent-600 text-sm font-bold text-brand-950 shadow-glow-accent">
-                    {step.n}
-                  </span>
-                  <h3 className="font-display font-bold text-brand-900">{step.t}</h3>
-                  <p className="mt-2 text-sm text-brand-600">{step.d}</p>
-                </GlassCard>
-              </li>
-            </Reveal>
-          ))}
-        </ol>
-      </section>
+      <HomeProcessSteps />
 
-      {featuredCase && (
-        <section className="relative overflow-hidden text-white">
-          <div className="absolute inset-0 bg-brand-950" />
-          <MeshBg />
-          <div className="section-pad relative mx-auto max-w-6xl">
-            <p className="text-xs font-bold uppercase tracking-widest text-accent-400">Case study</p>
-            <div className="grid items-center gap-10 lg:grid-cols-2">
-              <Reveal>
-                <div>
-                  <h2 className="font-display mt-2 text-3xl font-bold sm:text-4xl">{featuredCase.title}</h2>
-                  <p className="mt-4 text-brand-200 leading-relaxed">{featuredCase.summary}</p>
-                  <p className="mt-3 text-sm text-brand-300">
-                    Client site:{" "}
-                    <a
-                      href={featuredCase.url}
-                      className="text-accent-300 underline hover:text-accent-200"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {featuredCase.url}
-                    </a>
-                  </p>
-                  <Link
-                    href={`/portfolio/${featuredCase.slug}`}
-                    className="mt-6 inline-flex font-semibold text-accent-400 hover:underline"
-                  >
-                    Read the case study →
-                  </Link>
-                </div>
-              </Reveal>
-              <Reveal delay={0.1} className="space-y-4">
-                {caseCovers[featuredCase.slug] && (
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/15 shadow-xl">
-                    <SiteImage image={caseCovers[featuredCase.slug]} fill sizes="(max-width: 1024px) 100vw, 480px" />
-                  </div>
-                )}
-                <GlassCard dark className="p-7 !bg-white/10">
-                  <dl className="space-y-4 text-sm">
-                    <div>
-                      <dt className="text-xs font-bold uppercase tracking-widest text-accent-400">Problem</dt>
-                      <dd className="mt-1 text-brand-200">{featuredCase.challenge}</dd>
-                    </div>
-                    <div>
-                      <dt className="text-xs font-bold uppercase tracking-widest text-accent-400">Solution</dt>
-                      <dd className="mt-1 text-brand-200">{featuredCase.solution}</dd>
-                    </div>
-                    {visibleCaseResults(featuredCase.results).length > 0 && (
-                      <div>
-                        <dt className="text-xs font-bold uppercase tracking-widest text-accent-400">Result</dt>
-                        <ul className="mt-1 space-y-1 text-brand-100">
-                          {visibleCaseResults(featuredCase.results).map((r) => (
-                            <li key={r}>{r}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                  </dl>
-                </GlassCard>
-              </Reveal>
-            </div>
-          </div>
-        </section>
-      )}
+      {featuredCase && <HomeFeaturedCaseStudy study={featuredCase} />}
 
       <EngagementModelsSection compact />
 
@@ -155,19 +58,6 @@ export default function HomePage() {
         <FinalCta />
       </section>
     </>
-  );
-}
-
-function MeshBg() {
-  return (
-    <div
-      className="pointer-events-none absolute inset-0 opacity-60"
-      aria-hidden
-      style={{
-        background:
-          "radial-gradient(circle at 30% 40%, rgba(34,211,238,0.15), transparent 50%), radial-gradient(circle at 80% 60%, rgba(6,182,212,0.12), transparent 45%)",
-      }}
-    />
   );
 }
 

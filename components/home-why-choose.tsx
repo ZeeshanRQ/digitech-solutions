@@ -6,7 +6,6 @@ import { IntroFlowLoops } from "@/components/decor/intro-flow-loops";
 import { Reveal } from "@/components/motion/reveal";
 import { SiteImage } from "@/components/ui/site-image";
 import { whyChooseReasons } from "@/lib/home-why-choose";
-import { trustedClientCount } from "@/lib/clients";
 import { sectionPhotos } from "@/lib/media";
 
 export function HomeWhyChoose() {
@@ -41,9 +40,11 @@ export function HomeWhyChoose() {
                 hover={false}
                 className="absolute -bottom-4 left-4 z-10 max-w-[11rem] border-accent-200/50 !bg-white/92 px-4 py-3 shadow-lg backdrop-blur-xl sm:-bottom-5 sm:left-6"
               >
-                <p className="font-display text-2xl font-bold text-brand-900">{trustedClientCount}</p>
-                <p className="text-xs font-semibold text-brand-800">Brands served</p>
-                <p className="mt-0.5 text-[10px] leading-snug text-brand-500">TAAQ Solutions client network</p>
+                <p className="font-display text-2xl font-bold text-brand-900">
+                  100<span className="text-accent-500">+</span>
+                </p>
+                <p className="text-xs font-semibold text-brand-800">Projects delivered</p>
+                <p className="mt-0.5 text-[10px] leading-snug text-brand-500">Web, software &amp; marketing</p>
               </GlassCard>
             </div>
           </Reveal>
