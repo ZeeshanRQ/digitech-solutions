@@ -1,7 +1,10 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect } from "react";
 import { clientLogosHeading, trustedClientLogos } from "@/lib/clients";
 
-function LogoCard({ client }: { client: (typeof trustedClientLogos)[number] }) {
+function LogoCard({ client, eager }: { client: (typeof trustedClientLogos)[number]; eager?: boolean }) {
   const src = `/images/clients/${client.localFile}`;
 
   return (
@@ -14,9 +17,9 @@ function LogoCard({ client }: { client: (typeof trustedClientLogos)[number] }) {
             alt={client.alt}
             width={140}
             height={40}
-            loading="lazy"
+            loading={eager ? "eager" : "lazy"}
             decoding="async"
-            className="max-h-9 w-auto max-w-[7.5rem] object-contain grayscale transition duration-300 group-hover:grayscale-0"
+            className="max-h-9 min-h-8 min-w-[5rem] w-auto max-w-[7.5rem] object-contain grayscale transition duration-300 group-hover:grayscale-0"
           />
         ) : (
           <Image
@@ -24,8 +27,8 @@ function LogoCard({ client }: { client: (typeof trustedClientLogos)[number] }) {
             alt={client.alt}
             width={160}
             height={48}
-            loading="lazy"
-            className="max-h-9 w-auto max-w-[7.5rem] object-contain grayscale transition duration-300 group-hover:grayscale-0"
+            loading={eager ? "eager" : "lazy"}
+            className="max-h-9 min-h-8 min-w-[5rem] w-auto max-w-[7.5rem] object-contain grayscale transition duration-300 group-hover:grayscale-0"
           />
         )}
       </div>
@@ -35,6 +38,13 @@ function LogoCard({ client }: { client: (typeof trustedClientLogos)[number] }) {
 
 export function LogoStrip() {
   const track = [...trustedClientLogos, ...trustedClientLogos];
+
+  useEffect(() => {
+    trustedClientLogos.forEach((client) => {
+      const img = new window.Image();
+      img.src = `/images/clients/${client.localFile}`;
+    });
+  }, []);
 
   return (
     <section className="overflow-hidden bg-brand-50 py-12">
@@ -49,7 +59,7 @@ export function LogoStrip() {
       <div className="relative mt-8 mask-fade-x">
         <ul className="logo-marquee flex w-max items-center gap-3 px-4" aria-label="Client logos">
           {track.map((client, i) => (
-            <LogoCard key={`${client.id}-${i}`} client={client} />
+            <LogoCard key={`${client.id}-${i}`} client={client} eager />
           ))}
         </ul>
       </div>
