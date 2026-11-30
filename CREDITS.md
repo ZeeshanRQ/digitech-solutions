@@ -2,6 +2,12 @@
 
 All imagery is stored under `public/images/` as WebP. Replace or regenerate assets when you have official team photography.
 
+## Home why choose section
+
+| File | Used on | Notes |
+|------|---------|-------|
+| `public/images/sections/why-us-team.webp` | Home why choose (split photo) | See Unsplash table (`section-why-us`) |
+
 ## Home intro band
 
 | File | Used on | Notes |

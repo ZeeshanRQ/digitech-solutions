@@ -16,9 +16,9 @@ import { HomeTealBand } from "@/components/home-teal-band";
 import { StatsBand } from "@/components/stats-band";
 import { LogoStrip } from "@/components/logo-strip";
 import { HomeServicesSection } from "@/components/home-services-section";
+import { HomeWhyChoose } from "@/components/home-why-choose";
 import { Reveal } from "@/components/motion/reveal";
 import { GlassCard } from "@/components/glass-card";
-import { siteConfig } from "@/lib/site-config";
 import { sectionPhotos } from "@/lib/media";
 import { PhotoBand } from "@/components/photo-band";
 
@@ -34,45 +34,10 @@ export default function HomePage() {
 
       <HomeServicesSection />
 
+      <HomeWhyChoose />
+
       <StatsBand />
       <LogoStrip />
-
-      <section className="relative overflow-hidden border-y border-brand-100">
-        <div className="absolute inset-0 bg-gradient-to-b from-brand-50 via-white to-brand-50" aria-hidden />
-        <div className="section-pad relative mx-auto max-w-6xl">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Why Digitech"
-              title="More than a WordPress brochure site"
-              description="Typical Lahore agencies stop at posts and plugins. We build funnels, fast pages, and reliable automations."
-              align="center"
-            />
-          </Reveal>
-          <Reveal delay={0.05} className="mb-10">
-            <PhotoBand image={sectionPhotos.whyUs} overlay="light" />
-          </Reveal>
-          <div className="grid gap-6 md:grid-cols-3">
-            {[
-              { title: "Engineer-founded", body: siteConfig.founder.bio },
-              {
-                title: "Performance-first web",
-                body: "Static and Next.js builds targeting Lighthouse 90+ — faster loads, better SEO, higher conversion.",
-              },
-              {
-                title: "Transparent scope",
-                body: "Written deliverables in PKR. Starting prices on the site; final scopes after a discovery call.",
-              },
-            ].map((card, i) => (
-              <Reveal key={card.title} delay={i * 0.08}>
-                <GlassCard className="h-full p-7 !bg-white/90">
-                  <h3 className="font-display text-lg font-bold text-brand-900">{card.title}</h3>
-                  <p className="mt-3 text-sm text-brand-600 leading-relaxed">{card.body}</p>
-                </GlassCard>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <section className="section-pad mx-auto max-w-6xl">
         <Reveal>
