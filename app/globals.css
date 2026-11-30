@@ -163,9 +163,30 @@ body {
   }
 }
 
+.hero-curve-path {
+  animation: curve-drift 14s ease-in-out infinite;
+}
+
+.hero-curve-delay {
+  animation-delay: -4s;
+}
+
+@keyframes curve-drift {
+  0%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.65;
+  }
+  50% {
+    stroke-dashoffset: 24;
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-orb,
-  .logo-marquee {
+  .logo-marquee,
+  .hero-curve-path {
     animation: none;
   }
 }

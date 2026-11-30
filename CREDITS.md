@@ -8,7 +8,9 @@ Created November 2025 for Digitech Solutions. **Not photographs of real people o
 
 | File | Used on | creditId |
 |------|---------|----------|
-| `public/images/hero/agency-showcase.webp` | **Home hero (v4)** — boardroom showcase + glass metric cards | `hero-agency-showcase-v4` |
+| `public/images/hero/collage/designer.webp` | Home hero v5 collage | `collage-designer-ai` |
+| `public/images/hero/collage/handshake.webp` | Home hero v5 collage | `collage-handshake-ai` |
+| `public/images/hero/agency-showcase.webp` | *(v4 legacy)* copied to `collage/boardroom.webp` | `hero-agency-showcase-v4` |
 | `public/images/hero/collaboration-primary.webp` | *(unused v4)* — retained in repo only | `hero-collaboration-primary` |
 | `public/images/hero/collaboration-secondary.webp` | *(unused v4)* — retained in repo only | `hero-collaboration-secondary` |
 | `public/images/about/team-meeting.webp` | About hero | `about-team-meeting` |
@@ -20,6 +22,10 @@ Created November 2025 for Digitech Solutions. **Not photographs of real people o
 
 | File | creditId | Photographer | Source page |
 |------|----------|--------------|-------------|
+| `public/images/hero/collage/boardroom.webp` | `collage-boardroom` | *(AI — see above)* | — |
+| `public/images/hero/collage/developer.webp` | `collage-developer` | Danial Iglesias | https://unsplash.com/photos/silver-macbook-pro-on-white-table-b2H7sdDa2Bc |
+| `public/images/hero/collage/devices.webp` | `collage-devices` | Olia Gozha | https://unsplash.com/photos/person-using-macintosh-desk-Ihs1tj9-rGU |
+| `public/images/hero/collage/whiteboard.webp` | `collage-whiteboard` | Alexis Brown | https://unsplash.com/photos/people-sitting-down-near-table-with-assorted-laptop-computers-WEWTGkPUYZo |
 | `public/images/sections/why-us-team.webp` | `section-why-us` | Alexis Brown | https://unsplash.com/photos/people-sitting-down-near-table-with-assorted-laptop-computers-WEWTGkPUYZo |
 | `public/images/sections/process-workspace.webp` | `section-process` | krakenimages | https://unsplash.com/photos/person-in-black-long-sleeve-shirt-sitting-beside-woman-in-gray-long-sleeve-shirt-376KNIQpy0U |
 | `public/images/services/digital-marketing.webp` | `service-digital-marketing` | Carlos Muza | https://unsplash.com/photos/turned-on-gray-laptop-computer-QkFwdM4OLeE |
