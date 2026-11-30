@@ -8,9 +8,12 @@ const page = await browser.newPage({ viewport: { width: 1366, height: 900 } });
 await page.goto(url, { waitUntil: "networkidle" });
 const section = page.locator("#home-testimonials");
 await section.scrollIntoViewIfNeeded();
-// Show Rehan's slide (4th) with photo avatar for v14 QA
-await page.locator("#home-testimonials").getByRole("tab", { name: "Go to testimonial 4" }).click();
-await page.waitForTimeout(600);
+// Advance carousel until Rehan (4th) is active for v14 QA
+const next = page.locator("#home-testimonials").getByRole("button", { name: "Next testimonial" });
+for (let i = 0; i < 3; i++) {
+  await next.click();
+  await page.waitForTimeout(400);
+}
 await page.screenshot({ path: out, fullPage: false });
 await browser.close();
 console.log(out);
