@@ -1,5 +1,4 @@
 import { FaqSection } from "@/components/faq-section";
-import { HomeHowWeWorkTeaser } from "@/components/home-how-we-work-teaser";
 import { JsonLd } from "@/components/json-ld";
 import { faqJsonLd } from "@/lib/json-ld";
 import { homeFaqs } from "@/lib/home-content";
@@ -39,8 +38,6 @@ export default function HomePage() {
       <HomeProcessSteps />
 
       {featuredCase && <HomeFeaturedCaseStudy study={featuredCase} />}
-
-      <HomeHowWeWorkTeaser />
 
       <div className="border-t border-brand-100 bg-gradient-to-b from-brand-50/80 to-white">
         <FaqSection

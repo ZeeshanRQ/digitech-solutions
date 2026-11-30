@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
-import { ClipboardList, Code2, MessageCircle, TrendingUp } from "lucide-react";
+import { ArrowRight, ClipboardList, Code2, MessageCircle, TrendingUp } from "lucide-react";
 import { GlassCard } from "@/components/glass-card";
 import { SectionHeading } from "@/components/section-heading";
 import { Reveal } from "@/components/motion/reveal";
@@ -22,11 +23,18 @@ type HomeProcessStepsProps = {
 
 export function HomeProcessSteps({ compact }: HomeProcessStepsProps = {} as HomeProcessStepsProps) {
   return (
-    <section className={`mx-auto max-w-6xl ${compact ? "px-4 py-10 sm:px-6" : "section-pad"}`}>
+    <section
+      id={compact ? undefined : "home-how-we-work"}
+      className={`mx-auto max-w-6xl ${compact ? "px-4 py-10 sm:px-6" : "section-pad"}`}
+    >
       <div className="grid gap-6 lg:grid-cols-[3fr_2fr] lg:items-center lg:gap-8">
         <Reveal>
           <div className="[&>div]:mb-0">
-            <SectionHeading title="How we work" description="Simple steps — from WhatsApp hello to measurable results." />
+            <SectionHeading
+              eyebrow="How we work"
+              title="From WhatsApp hello to measurable results"
+              description="Four clear steps — we scope, quote, deliver, and improve with you."
+            />
           </div>
         </Reveal>
         <Reveal delay={0.05}>
@@ -77,6 +85,18 @@ export function HomeProcessSteps({ compact }: HomeProcessStepsProps = {} as Home
           );
         })}
       </ol>
+
+      {!compact ? (
+        <Reveal delay={0.08}>
+          <Link
+            href="/how-we-work"
+            className="mt-10 inline-flex items-center gap-2 text-sm font-bold text-accent-600 transition hover:text-accent-700 hover:underline"
+          >
+            See how we work
+            <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
+        </Reveal>
+      ) : null}
     </section>
   );
 }
