@@ -21,7 +21,6 @@ export function localBusinessJsonLd() {
       "@type": "City",
       name: "Lahore",
     },
-    priceRange: "$$",
   };
 }
 

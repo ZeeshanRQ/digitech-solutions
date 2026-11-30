@@ -2,14 +2,13 @@ import Link from "next/link";
 import { CtaButton } from "@/components/cta-button";
 import { SectionHeading } from "@/components/section-heading";
 import { FaqList } from "@/components/faq-list";
-import { PricingGrid } from "@/components/pricing-grid";
+import { EngagementModelsSection } from "@/components/engagement-models-section";
 import { JsonLd } from "@/components/json-ld";
 import { faqJsonLd } from "@/lib/json-ld";
 import { homeFaqs } from "@/lib/home-content";
 import { HomeInsightsSection } from "@/components/home-insights-section";
 import { HomeMeetTeam } from "@/components/home-meet-team";
 import { HomeTestimonials } from "@/components/home-testimonials";
-import { marketingPackages } from "@/lib/pricing";
 import { caseStudies } from "@/lib/case-studies";
 import { visibleCaseResults } from "@/lib/case-study-utils";
 import { caseCovers } from "@/lib/media";
@@ -58,7 +57,7 @@ export default function HomePage() {
         <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {[
             { n: "1", t: "Free quote", d: "Tell us your goal on WhatsApp or the contact form." },
-            { n: "2", t: "Scope", d: "We send deliverables, timeline, and PKR pricing." },
+            { n: "2", t: "Scope", d: "We send deliverables, timeline, and a custom quote." },
             { n: "3", t: "Build & run", d: "Design, code, campaigns — with regular check-ins." },
             { n: "4", t: "Improve", d: "Reports you can read, then optimize what works." },
           ].map((step, i) => (
@@ -141,23 +140,7 @@ export default function HomePage() {
         </section>
       )}
 
-      <section className="section-pad mx-auto max-w-6xl">
-        <Reveal>
-          <SectionHeading
-            eyebrow="Pricing"
-            title="Marketing packages (starting prices)"
-            description="Starting PKR packages on the pricing page — final quotes follow discovery."
-          />
-        </Reveal>
-        <Reveal delay={0.05}>
-          <PricingGrid tiers={marketingPackages} />
-        </Reveal>
-        <p className="mt-8 text-center">
-          <Link href="/pricing" className="font-semibold text-accent-600 hover:underline">
-            See website packages too →
-          </Link>
-        </p>
-      </section>
+      <EngagementModelsSection compact />
 
       <section className="section-pad mx-auto max-w-3xl">
         <Reveal>

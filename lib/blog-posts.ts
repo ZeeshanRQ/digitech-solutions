@@ -40,11 +40,11 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "website-cost-pakistan-2026",
     title: "How Much Does a Website Cost in Pakistan in 2026?",
-    metaTitle: "Website Cost in Pakistan (2026) — PKR Planning Bands for Lahore",
+    metaTitle: "Website Cost in Pakistan (2026) — Planning Guide for Lahore",
     metaDescription:
-      "Honest PKR ranges for marketing sites, e‑commerce, and custom builds in Pakistan—what drives price and how to scope a quote without fake stats.",
+      "What drives website cost in Pakistan—scope, content, integrations—and how to scope a custom quote without invented stats.",
     excerpt:
-      "Brochure sites, stores, and custom portals sit in different PKR bands. Here is how to budget and what to include in a written scope.",
+      "Brochure sites, stores, and custom portals need different scopes. Here is how to budget and what to include in a written brief.",
     category: "Web development",
     publishedAt: "2025-11-28",
     readMinutes: estimateReadMinutes(websiteCostPakistanBody),

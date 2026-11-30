@@ -1,39 +1,34 @@
 import { buildMetadata } from "@/lib/metadata";
-import { marketingPackages, websitePackages } from "@/lib/pricing";
-import { SectionHeading } from "@/components/section-heading";
-import { PricingGrid } from "@/components/pricing-grid";
+import { EngagementModelsSection } from "@/components/engagement-models-section";
 import { CtaButton } from "@/components/cta-button";
 
 export const metadata = buildMetadata({
-  title: "Pricing & Packages",
-  description: "Marketing and website package starting prices in PKR — Digitech Solutions Lahore.",
+  title: "How we work with you",
+  description:
+    "Fixed-scope projects, monthly retainers, and dedicated teams — custom quotes for Lahore and global clients. No fixed price list.",
   path: "/pricing",
 });
 
-export default function PricingPage() {
+export default function HowWeWorkPage() {
   return (
     <>
       <section className="bg-brand-900 text-white">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-          <h1 className="text-3xl sm:text-4xl font-bold">Pricing</h1>
-          <p className="mt-3 text-brand-200 max-w-2xl">
-            Transparent starting points in PKR. All figures below are <strong>placeholders</strong> — final quotes follow
-            discovery.
+          <h1 className="font-display text-3xl font-bold sm:text-4xl">How we work with you</h1>
+          <p className="mt-3 max-w-2xl text-brand-200">
+            We scope every engagement after a short discovery call or WhatsApp thread. There is no public price list — you get a
+            custom quote that matches your brief.
           </p>
         </div>
       </section>
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 space-y-16">
-        <div>
-          <SectionHeading title="Digital marketing packages" description="Monthly retainers — ad spend billed separately." />
-          <PricingGrid tiers={marketingPackages} />
-        </div>
-        <div>
-          <SectionHeading title="Website & e-commerce packages" description="One-time project fees unless noted." />
-          <PricingGrid tiers={websitePackages} />
-        </div>
-        <div className="text-center border-t border-brand-100 pt-10">
-          <p className="text-brand-600 mb-4">Need a custom scope? Engineering projects are quoted after a technical discovery call.</p>
-          <CtaButton />
+      <EngagementModelsSection />
+      <section className="mx-auto max-w-6xl px-4 pb-16 pt-4 text-center sm:px-6">
+        <p className="text-brand-600">Questions about which model fits? We&apos;ll help you choose.</p>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <CtaButton href="/contact" variant="primary">
+            Get a custom quote
+          </CtaButton>
+          <CtaButton variant="whatsapp" />
         </div>
       </section>
     </>

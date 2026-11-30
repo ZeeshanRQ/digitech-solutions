@@ -14,11 +14,11 @@ export const homeFaqs: ServiceFAQ[] = [
   {
     question: "What does a free quote include?",
     answer:
-      "A short call or WhatsApp thread, a written scope outline, timeline, and PKR pricing ranges. No obligation.",
+      "A short call or WhatsApp thread, a written scope outline, timeline, and a custom quote. No obligation.",
   },
   {
     question: "Are your prices final?",
     answer:
-      "Package pages show starting prices in PKR. Your final quote depends on scope after discovery.",
+      "We quote after discovery — no fixed public price list. Your quote depends on scope and engagement model.",
   },
 ];

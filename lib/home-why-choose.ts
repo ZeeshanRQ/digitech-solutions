@@ -43,7 +43,7 @@ export const whyChooseReasons: WhyChooseReason[] = [
   },
   {
     icon: Receipt,
-    title: "Transparent PKR pricing",
+    title: "Transparent custom quotes",
     lines: [
       "Written deliverables and starting packages on the site.",
       "Final quotes after discovery — scope you can read.",

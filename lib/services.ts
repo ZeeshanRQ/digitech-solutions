@@ -11,7 +11,7 @@ const defaultProcess = [
     step: "02",
     title: "Plan & proposal",
     description:
-      "Clear scope, timeline, and pricing in PKR. No vague “packages” without deliverables.",
+      "Clear scope, timeline, and custom quotes. No vague “packages” without deliverables.",
   },
   {
     step: "03",
@@ -49,7 +49,7 @@ export const services: ServiceDetail[] = [
       {
         question: "What budget do I need to start?",
         answer:
-          "Ad spend is separate from our management fee. Many Lahore SMBs start with PKR 30k–80k/month in ad spend — we’ll recommend a realistic range in your proposal.",
+          "Ad spend is separate from our management fee. We’ll recommend a realistic spend range in your proposal after discovery.",
       },
       {
         question: "Do you manage creative production?",
