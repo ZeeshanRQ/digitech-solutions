@@ -18,6 +18,7 @@ const ORDER = [
   "v31-unique-photos.mjs",
   "v32-relevant-photos.mjs",
   "v35-photos.mjs",
+  "v36-service-relevant-photos.mjs",
 ];
 
 const map = new Map();

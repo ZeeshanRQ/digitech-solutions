@@ -12,8 +12,8 @@
     "from": "v31-unique-photos.mjs"
   },
   "blog/ai-chatbots-pakistan-cover.webp": {
-    "sourceId": "photo-1677442136019-21780ecad995",
-    "from": "v32-relevant-photos.mjs"
+    "sourceId": "photo-1551836022-deb4988cc6c0",
+    "from": "v36-service-relevant-photos.mjs"
   },
   "blog/ai-marketing-cover.webp": {
     "sourceId": "pexels-8386440",
@@ -140,32 +140,32 @@
     "from": "v23-fix-photos.mjs"
   },
   "services/ai-development-integration.webp": {
-    "sourceId": "pexels-8439099",
-    "from": "v35-photos.mjs"
+    "sourceId": "photo-1677442136019-21780ecad995",
+    "from": "v36-service-relevant-photos.mjs"
   },
   "services/api-backend.webp": {
     "sourceId": "photo-1558494949-ef010cbdcc31",
     "from": "download-photos.sh"
   },
   "services/branding.webp": {
-    "sourceId": "pexels-6801874",
-    "from": "v32-relevant-photos.mjs"
+    "sourceId": "photo-1556761175-5973dc0f32e7",
+    "from": "v36-service-relevant-photos.mjs"
   },
   "services/content-writing.webp": {
     "sourceId": "photo-1455390572263-0448deaecc1f",
     "from": "download-photos.sh"
   },
   "services/custom-apps.webp": {
-    "sourceId": "photo-1555066931-4365d14bab8c",
-    "from": "download-photos.sh"
+    "sourceId": "photo-1559136555-9303baea8ebd",
+    "from": "v36-service-relevant-photos.mjs"
   },
   "services/digital-marketing.webp": {
     "sourceId": "photo-1460925895917-afdab827c52f",
     "from": "download-photos.sh"
   },
   "services/full-stack-web-development.webp": {
-    "sourceId": "pexels-1181244",
-    "from": "v35-photos.mjs"
+    "sourceId": "photo-1555066931-4365d14bab8c",
+    "from": "v36-service-relevant-photos.mjs"
   },
   "services/gohighlevel-crm.webp": {
     "sourceId": "photo-1551288049-bebda4e38f71",
@@ -180,8 +180,8 @@
     "from": "v23-fix-photos.mjs"
   },
   "services/hub/ai-development-integration.webp": {
-    "sourceId": "pexels-7561355",
-    "from": "v35-photos.mjs"
+    "sourceId": "photo-1498050108023-c5249f4df085",
+    "from": "v36-service-relevant-photos.mjs"
   },
   "services/hub/api-backend-development.webp": {
     "sourceId": "pexels-security-protection-anti-virus-software-60504.jpeg",
@@ -252,7 +252,7 @@
     "from": "v22-unique-photos.mjs"
   },
   "services/website-design.webp": {
-    "sourceId": "pexels-6802040",
-    "from": "v31-unique-photos.mjs"
+    "sourceId": "photo-1551650975-87deedd944c3",
+    "from": "v36-service-relevant-photos.mjs"
   }
 }

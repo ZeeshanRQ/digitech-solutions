@@ -22,20 +22,6 @@ const pexelsJobs = [
     750,
     "pexels-4974915",
   ],
-  [
-    "services/ai-development-integration.webp",
-    "https://images.pexels.com/photos/8439099/pexels-photo-8439099.jpeg",
-    800,
-    533,
-    "pexels-8439099",
-  ],
-  [
-    "services/hub/ai-development-integration.webp",
-    "https://images.pexels.com/photos/7561355/pexels-photo-7561355.jpeg",
-    1200,
-    750,
-    "pexels-7692623",
-  ],
 ];
 
 async function fetchWebp(rel, url, w, h) {

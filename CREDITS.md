@@ -88,10 +88,12 @@ Created November 2025 for Digitech Solutions. **Not photographs of real people o
 | `public/images/services/seo.webp` | `service-seo` | Kaboompics.com | https://www.pexels.com/photo/person-using-macbook-pro-on-white-table-265087/ |
 | `public/images/services/graphic-design.webp` | `service-graphic-design` | Alejandro Escamilla | https://www.pexels.com/photo/turned-off-macbook-196644/ |
 | `public/images/services/content-writing.webp` | `service-content-writing` | picjumbo.com | https://www.pexels.com/photo/person-writing-on-notebook-261763/ |
-| `public/images/services/full-stack-web-development.webp` | `service-full-stack-web-v35` | ThisIsEngineering | https://www.pexels.com/photo/1181244/ |
+| `public/images/services/full-stack-web-development.webp` | `service-full-stack-web-v36` | Markus Winkler | https://unsplash.com/photos/photo-1555066931-4365d14bab8c |
 | `public/images/services/hub/full-stack-web-development.webp` | `service-full-stack-web-v35-hub-v22` | ThisIsEngineering | https://www.pexels.com/photo/4974915/ |
-| `public/images/services/ai-development-integration.webp` | `service-ai-development-integration-v35` | Tara Winstead | https://www.pexels.com/photo/8439099/ |
-| `public/images/services/hub/ai-development-integration.webp` | `service-ai-development-integration-v35-hub-v22` | cottonbro studio | https://www.pexels.com/photo/7561355/ |
+| `public/images/services/ai-development-integration.webp` | `service-ai-development-integration-v36` | Google DeepMind | https://unsplash.com/photos/photo-1677442136019-21780ecad995 |
+| `public/images/services/hub/ai-development-integration.webp` | `service-ai-development-integration-v36-hub-v22` | Marvin Meyer | https://unsplash.com/photos/photo-1498050108023-c5249f4df085 |
+| `public/images/services/branding.webp` | `service-branding-v36` | Austin Distel | https://unsplash.com/photos/photo-1556761175-5973dc0f32e7 |
+| `public/images/services/website-design.webp` | `service-website-design-v36` | NordWood Themes | https://unsplash.com/photos/photo-1551650975-87deedd944c3 |
 | `public/images/blog/website-essentials-cover.webp` | `blog-website-essentials` | Christina Morillo | https://www.pexels.com/photo/photo-of-people-using-laptop-and-macbook-pro-1181677/ |
 | `public/images/blog/website-cost-pakistan-cover.webp` | `service-website-design` (re-export) | Olia Gozha | https://unsplash.com/photos/person-using-macintosh-desk-Ihs1tj9-rGU |
 | `public/images/blog/whatsapp-automation-cover.webp` | `service-social-media` (re-export) | Kaboompics.com | https://www.pexels.com/photo/social-media-icons-267350/ |
