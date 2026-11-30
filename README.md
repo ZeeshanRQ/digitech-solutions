@@ -21,7 +21,7 @@ Production-oriented static marketing site for **Digitech Solutions**, a Lahore-b
    npm run dev
    ```
 
-6. Open the site in your browser at **[http://127.0.0.1:43123](http://127.0.0.1:43123)** (same as `http://localhost:43123`). Leave the terminal window open while you edit; the page refreshes when you save files.
+6. Open the site in your browser at **[http://127.0.0.1:43126](http://127.0.0.1:43126)** (same as `http://localhost:43123`). Leave the terminal window open while you edit; the page refreshes when you save files.
 
 7. Production static build (optional):
 
@@ -35,7 +35,7 @@ Production-oriented static marketing site for **Digitech Solutions**, a Lahore-b
 
 ```bash
 npm install
-npm run dev    # http://127.0.0.1:43123
+npm run dev    # http://127.0.0.1:43126
 npm run build  # static export to out/
 ```
 
