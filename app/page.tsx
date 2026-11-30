@@ -7,16 +7,16 @@ import { JsonLd } from "@/components/json-ld";
 import { faqJsonLd } from "@/lib/json-ld";
 import { homeFaqs } from "@/lib/home-content";
 import { formatTestimonialAttribution, homeTestimonials } from "@/lib/testimonials";
-import { engineeringServices, marketingServices } from "@/lib/services";
 import { marketingPackages } from "@/lib/pricing";
 import { caseStudies } from "@/lib/case-studies";
 import { caseCovers } from "@/lib/media";
 import { SiteImage } from "@/components/ui/site-image";
 import { HomeHero } from "@/components/home-hero";
-import { HomeAboutIntro } from "@/components/home-about-intro";
+import { HomeTealBand } from "@/components/home-teal-band";
 import { StatsBand } from "@/components/stats-band";
 import { LogoStrip } from "@/components/logo-strip";
 import { ServiceCardLink } from "@/components/service-card-link";
+import { engineeringServices, marketingServices } from "@/lib/services";
 import { Reveal } from "@/components/motion/reveal";
 import { GlassCard } from "@/components/glass-card";
 import { siteConfig } from "@/lib/site-config";
@@ -31,53 +31,59 @@ export default function HomePage() {
       <JsonLd data={faqJsonLd(homeFaqs)} />
 
       <HomeHero />
-      <HomeAboutIntro />
+      <HomeTealBand />
+
+      <section
+        id="home-services-section"
+        className="relative border-b border-accent-200/20 bg-gradient-to-b from-[#eaf8fa] via-[#f3fbfc] to-white"
+      >
+        <div className="section-pad mx-auto max-w-6xl">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Services"
+              title="Marketing plus engineering — one team in Lahore"
+              description="Everything a typical digital agency offers, plus the software skills most don't."
+            />
+          </Reveal>
+          <div className="grid gap-12 lg:grid-cols-2">
+            <div>
+              <h3 className="font-display mb-5 text-lg font-bold text-brand-800">Marketing</h3>
+              <ul className="grid gap-4 sm:grid-cols-2">
+                {marketingServices.map((s, i) => (
+                  <Reveal key={s.slug} delay={i * 0.04}>
+                    <li className="h-full">
+                      <ServiceCardLink service={s} variant="light" index={i} />
+                    </li>
+                  </Reveal>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="font-display mb-5 text-lg font-bold text-accent-600">Engineering edge</h3>
+              <ul className="grid gap-4 sm:grid-cols-2">
+                {engineeringServices.map((s, i) => (
+                  <Reveal key={s.slug} delay={i * 0.04}>
+                    <li className="h-full">
+                      <ServiceCardLink service={s} variant="dark" index={i} />
+                    </li>
+                  </Reveal>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <Reveal className="mt-10 text-center">
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-2 font-semibold text-accent-600 hover:gap-3 transition-all"
+            >
+              View all services <span aria-hidden>→</span>
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
       <StatsBand />
       <LogoStrip />
-
-      <section className="section-pad mx-auto max-w-6xl">
-        <Reveal>
-          <SectionHeading
-            eyebrow="Services"
-            title="Marketing plus engineering — one team in Lahore"
-            description="Everything a typical digital agency offers, plus the software skills most don't."
-          />
-        </Reveal>
-        <div className="grid gap-12 lg:grid-cols-2">
-          <div>
-            <h3 className="font-display mb-5 text-lg font-bold text-brand-800">Marketing</h3>
-            <ul className="grid gap-4 sm:grid-cols-2">
-              {marketingServices.map((s, i) => (
-                <Reveal key={s.slug} delay={i * 0.04}>
-                  <li className="h-full">
-                    <ServiceCardLink service={s} variant="light" index={i} />
-                  </li>
-                </Reveal>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h3 className="font-display mb-5 text-lg font-bold text-accent-600">Engineering edge</h3>
-            <ul className="grid gap-4 sm:grid-cols-2">
-              {engineeringServices.map((s, i) => (
-                <Reveal key={s.slug} delay={i * 0.04}>
-                  <li className="h-full">
-                    <ServiceCardLink service={s} variant="dark" index={i} />
-                  </li>
-                </Reveal>
-              ))}
-            </ul>
-          </div>
-        </div>
-        <Reveal className="mt-10 text-center">
-          <Link
-            href="/services"
-            className="inline-flex items-center gap-2 font-semibold text-accent-600 hover:gap-3 transition-all"
-          >
-            View all services <span aria-hidden>→</span>
-          </Link>
-        </Reveal>
-      </section>
 
       <section className="relative overflow-hidden border-y border-brand-100">
         <div className="absolute inset-0 bg-gradient-to-b from-brand-50 via-white to-brand-50" aria-hidden />

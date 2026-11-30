@@ -13,8 +13,78 @@ const chips = [
   { icon: Bot, label: "QA automation & WhatsApp bots" },
 ] as const;
 
-export function HomeAboutIntro() {
+type HomeAboutIntroProps = {
+  /** Inside HomeTealBand — skip duplicate background and curves */
+  nested?: boolean;
+};
+
+export function HomeAboutIntro({ nested = false }: HomeAboutIntroProps) {
   const reduce = useReducedMotion();
+
+  const inner = (
+    <div className="relative z-10 mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-2 lg:items-center lg:gap-12 lg:py-16 xl:py-20">
+      <div>
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent-600">Grow your business with</p>
+        <h2
+          id="home-about-heading"
+          className="font-display mt-3 text-3xl font-bold tracking-tight text-brand-900 sm:text-4xl lg:text-[2.35rem] lg:leading-tight"
+        >
+          Lahore&apos;s Digital Marketing &amp; Software Agency
+        </h2>
+        <p className="mt-4 max-w-xl text-base leading-relaxed text-brand-700 lg:text-[1.05rem]">
+          Digitech Solutions is marketing and engineering under one roof in Lahore: strategic SEO, paid ads, and social
+          content alongside fast websites, custom apps, QA automation, and WhatsApp workflows — founded and led by a
+          software engineer, not a generic template shop.
+        </p>
+
+        <ul className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+          {chips.map(({ icon: Icon, label }) => (
+            <li
+              key={label}
+              className="inline-flex items-center gap-2 rounded-full border border-accent-400/25 bg-white/80 px-3.5 py-1.5 text-sm font-semibold text-brand-800 shadow-sm backdrop-blur-sm"
+            >
+              <Icon className="h-4 w-4 shrink-0 text-accent-600" aria-hidden />
+              {label}
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link
+            href="/about"
+            className="inline-flex items-center justify-center rounded-full bg-accent-600 px-6 py-2.5 text-sm font-bold text-white shadow-md shadow-accent-600/25 transition hover:bg-accent-500"
+          >
+            About us
+          </Link>
+          <Link
+            href="/services"
+            className="inline-flex items-center justify-center rounded-full border border-brand-300 bg-white px-6 py-2.5 text-sm font-bold text-brand-800 transition hover:border-accent-400 hover:text-accent-700"
+          >
+            Our services
+          </Link>
+        </div>
+
+        <ul className="mt-6 hidden gap-4 text-sm text-brand-600 sm:flex">
+          {["One team for campaigns and code", "Lahore studio, remote delivery", "WhatsApp-first project updates"].map(
+            (t) => (
+              <li key={t} className="flex items-center gap-1.5">
+                <Check className="h-4 w-4 text-accent-600" strokeWidth={2.5} aria-hidden />
+                {t}
+              </li>
+            ),
+          )}
+        </ul>
+      </div>
+
+      <div className="relative mx-auto w-full max-w-md lg:mx-0 lg:max-w-none lg:justify-self-end">
+        <IntroImageStack reduce={!!reduce} />
+      </div>
+    </div>
+  );
+
+  if (nested) {
+    return inner;
+  }
 
   return (
     <section
@@ -30,65 +100,7 @@ export function HomeAboutIntro() {
             "radial-gradient(ellipse 70% 50% at 0% 50%, rgba(34,211,238,0.12), transparent), radial-gradient(ellipse 60% 40% at 100% 30%, rgba(6,182,212,0.1), transparent)",
         }}
       />
-
-      <div className="relative z-10 mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-2 lg:items-center lg:gap-12 lg:py-16 xl:py-20">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent-600">Grow your business with</p>
-          <h2
-            id="home-about-heading"
-            className="font-display mt-3 text-3xl font-bold tracking-tight text-brand-900 sm:text-4xl lg:text-[2.35rem] lg:leading-tight"
-          >
-            Lahore&apos;s Digital Marketing &amp; Software Agency
-          </h2>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-brand-700 lg:text-[1.05rem]">
-            Digitech Solutions is marketing and engineering under one roof in Lahore: strategic SEO, paid ads, and
-            social content alongside fast websites, custom apps, QA automation, and WhatsApp workflows — founded and
-            led by a software engineer, not a generic template shop.
-          </p>
-
-          <ul className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
-            {chips.map(({ icon: Icon, label }) => (
-              <li
-                key={label}
-                className="inline-flex items-center gap-2 rounded-full border border-accent-400/25 bg-white/80 px-3.5 py-1.5 text-sm font-semibold text-brand-800 shadow-sm backdrop-blur-sm"
-              >
-                <Icon className="h-4 w-4 shrink-0 text-accent-600" aria-hidden />
-                {label}
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/about"
-              className="inline-flex items-center justify-center rounded-full bg-accent-600 px-6 py-2.5 text-sm font-bold text-white shadow-md shadow-accent-600/25 transition hover:bg-accent-500"
-            >
-              About us
-            </Link>
-            <Link
-              href="/services"
-              className="inline-flex items-center justify-center rounded-full border border-brand-300 bg-white px-6 py-2.5 text-sm font-bold text-brand-800 transition hover:border-accent-400 hover:text-accent-700"
-            >
-              Our services
-            </Link>
-          </div>
-
-          <ul className="mt-6 hidden gap-4 text-sm text-brand-600 sm:flex">
-            {["One team for campaigns and code", "Lahore studio, remote delivery", "WhatsApp-first project updates"].map(
-              (t) => (
-                <li key={t} className="flex items-center gap-1.5">
-                  <Check className="h-4 w-4 text-accent-600" strokeWidth={2.5} aria-hidden />
-                  {t}
-                </li>
-              ),
-            )}
-          </ul>
-        </div>
-
-        <div className="relative mx-auto w-full max-w-md lg:mx-0 lg:max-w-none lg:justify-self-end">
-          <IntroImageStack reduce={!!reduce} />
-        </div>
-      </div>
+      {inner}
     </section>
   );
 }

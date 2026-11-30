@@ -33,7 +33,7 @@ export function IntroFlowLoops({ className = "" }: IntroFlowLoopsProps) {
   return (
     <svg
       className={`pointer-events-none absolute inset-0 h-full w-full overflow-visible ${className}`}
-      viewBox="0 0 1200 480"
+      viewBox="0 0 1200 900"
       preserveAspectRatio="xMidYMid slice"
       fill="none"
       aria-hidden
