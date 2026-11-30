@@ -23,15 +23,15 @@ export const heroFeaturedTestimonial = taaqTestimonial;
 export const homeTestimonials: Testimonial[] = [
   taaqTestimonial,
   {
-    quote: "PLACEHOLDER TESTIMONIAL — Add a second real review when available.",
-    name: "[Placeholder client name]",
-    role: "[Placeholder role, company]",
+    quote: "We're adding another verified client review soon.",
+    name: "Client name",
+    role: "Role, company",
     isPlaceholder: true,
   },
   {
-    quote: "PLACEHOLDER TESTIMONIAL — Optionally add a third review from a marketing or engineering engagement.",
-    name: "[Placeholder client name]",
-    role: "[Placeholder role, company]",
+    quote: "Share your experience with Digitech — we're collecting more stories from Lahore teams.",
+    name: "Client name",
+    role: "Role, company",
     isPlaceholder: true,
   },
 ];

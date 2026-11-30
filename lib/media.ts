@@ -71,6 +71,19 @@ export const aboutPhotos = {
   },
 } satisfies Record<string, SiteImage>;
 
+/** Home about intro — poster SVG + workspace / branding photos */
+export const introPhotos = {
+  poster: {
+    src: "/images/home/intro-brand-poster.svg",
+    alt: "Digitech branded poster — We build brands that get found",
+    creditId: "intro-brand-poster-svg",
+    width: 400,
+    height: 520,
+  },
+  workspace: aboutPhotos.workspace,
+  branding: sectionPhotos.whyUs,
+} satisfies Record<string, SiteImage>;
+
 export const serviceImages: Record<string, SiteImage> = {
   "digital-marketing-paid-ads": {
     src: "/images/services/digital-marketing.webp",

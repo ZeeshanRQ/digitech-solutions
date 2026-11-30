@@ -70,6 +70,8 @@ All launch-critical placeholders live in **`lib/site-config.ts`**:
 | Blog posts | `lib/blog-posts.ts` |
 | Home FAQs | `lib/home-content.ts` |
 | Testimonials | `lib/testimonials.ts` |
+| Client logos (marquee) | `lib/clients.ts` |
+| Homepage stats | `lib/home-stats.ts` |
 | SEO defaults | `lib/site-config.ts` → `seo` |
 
 Service and blog routes are generated from these files via `generateStaticParams`.

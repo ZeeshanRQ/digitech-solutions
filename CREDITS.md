@@ -2,6 +2,18 @@
 
 All imagery is stored under `public/images/` as WebP. Replace or regenerate assets when you have official team photography.
 
+## Home intro band
+
+| File | Used on | Notes |
+|------|---------|-------|
+| `public/images/home/intro-brand-poster.svg` | Home about intro (right stack) | In-house Digitech poster graphic |
+| `public/images/about/workspace.webp` | Home about intro | See AI-generated table below (`about-workspace`) |
+| `public/images/sections/why-us-team.webp` | Home about intro | See Unsplash table (`section-why-us`) |
+
+## Client logos (TAAQ Solutions network)
+
+Raster logos are WebP conversions of assets listed on [taaqsols.com](https://www.taaqsols.com) (partners / brands section). SVG marks are copied unchanged. Full list and source URLs: `lib/clients.ts`. Used on the Digitech homepage logo marquee with owner permission via the TAAQ Solutions relationship.
+
 ## AI-generated (Cursor image generation)
 
 Created November 2025 for Digitech Solutions. **Not photographs of real people or locations** — synthetic editorial-style images tuned for natural lighting and South Asian / Lahore office aesthetics. Review before public launch.

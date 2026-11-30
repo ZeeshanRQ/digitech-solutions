@@ -19,24 +19,6 @@ export const homeFaqs: ServiceFAQ[] = [
   {
     question: "Are your prices final?",
     answer:
-      "Published packages use PLACEHOLDER starting prices in PKR. Final quotes depend on scope after discovery.",
+      "Package pages show starting prices in PKR. Your final quote depends on scope after discovery.",
   },
-];
-
-/** PLACEHOLDER stats — replace with verified numbers only */
-export const statsBand = [
-  { value: "—", suffix: "", label: "Projects shipped", note: "PLACEHOLDER — edit lib/home-content.ts" },
-  { value: "90", suffix: "+", label: "Lighthouse mobile target", note: "Performance-first builds" },
-  { value: "—", suffix: "", label: "Avg. WhatsApp reply", note: "PLACEHOLDER SLA" },
-  { value: "11", suffix: "", label: "Service lines", note: "Marketing + engineering" },
-];
-
-/** PLACEHOLDER logos — swap for approved client logos */
-export const logoStrip = [
-  { label: "[PLACEHOLDER LOGO]" },
-  { label: "[PLACEHOLDER LOGO]" },
-  { label: "TAAQ Solutions", real: true },
-  { label: "[PLACEHOLDER LOGO]" },
-  { label: "[PLACEHOLDER LOGO]" },
-  { label: "[PLACEHOLDER LOGO]" },
 ];

@@ -1,24 +1,55 @@
-import { logoStrip } from "@/lib/home-content";
+import Image from "next/image";
+import { clientLogosHeading, trustedClientLogos } from "@/lib/clients";
+
+function LogoCard({ client }: { client: (typeof trustedClientLogos)[number] }) {
+  const src = `/images/clients/${client.localFile}`;
+
+  return (
+    <li className="group shrink-0">
+      <div className="flex h-16 min-w-[8.5rem] items-center justify-center rounded-xl border border-brand-100 bg-white px-5 shadow-sm transition-shadow group-hover:shadow-md">
+        {client.format === "svg" ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={src}
+            alt={client.alt}
+            width={140}
+            height={40}
+            loading="lazy"
+            decoding="async"
+            className="max-h-9 w-auto max-w-[7.5rem] object-contain grayscale transition duration-300 group-hover:grayscale-0"
+          />
+        ) : (
+          <Image
+            src={src}
+            alt={client.alt}
+            width={160}
+            height={48}
+            loading="lazy"
+            className="max-h-9 w-auto max-w-[7.5rem] object-contain grayscale transition duration-300 group-hover:grayscale-0"
+          />
+        )}
+      </div>
+    </li>
+  );
+}
 
 export function LogoStrip() {
+  const track = [...trustedClientLogos, ...trustedClientLogos];
+
   return (
     <section className="overflow-hidden bg-brand-50 py-12">
-      <p className="text-center text-xs font-semibold uppercase tracking-widest text-brand-500">
-        Trusted by Lahore teams <span className="text-amber-700">(placeholder logos)</span>
+      <h2 className="text-center font-display text-lg font-bold text-brand-900 sm:text-xl">{clientLogosHeading}</h2>
+      <p className="mx-auto mt-2 max-w-xl text-center text-sm text-brand-600">
+        IT and web work for businesses in the TAAQ Solutions client network — logos from{" "}
+        <a href="https://www.taaqsols.com" className="font-semibold text-accent-600 hover:underline" target="_blank" rel="noopener noreferrer">
+          taaqsols.com
+        </a>
+        .
       </p>
       <div className="relative mt-8 mask-fade-x">
-        <ul className="logo-marquee flex w-max items-center gap-4 px-4">
-          {[...logoStrip, ...logoStrip].map((item, i) => (
-            <li
-              key={`${item.label}-${i}`}
-              className={`flex h-14 min-w-[9rem] items-center justify-center rounded-xl border px-6 text-sm font-semibold ${
-                "real" in item && item.real
-                  ? "border-accent-400/40 bg-white text-brand-800 shadow-sm"
-                  : "border-dashed border-amber-300/80 bg-white/60 text-brand-400"
-              }`}
-            >
-              {item.label}
-            </li>
+        <ul className="logo-marquee flex w-max items-center gap-3 px-4" aria-label="Client logos">
+          {track.map((client, i) => (
+            <LogoCard key={`${client.id}-${i}`} client={client} />
           ))}
         </ul>
       </div>

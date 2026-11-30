@@ -13,6 +13,7 @@ import { caseStudies } from "@/lib/case-studies";
 import { caseCovers } from "@/lib/media";
 import { SiteImage } from "@/components/ui/site-image";
 import { HomeHero } from "@/components/home-hero";
+import { HomeAboutIntro } from "@/components/home-about-intro";
 import { StatsBand } from "@/components/stats-band";
 import { LogoStrip } from "@/components/logo-strip";
 import { ServiceCardLink } from "@/components/service-card-link";
@@ -30,6 +31,7 @@ export default function HomePage() {
       <JsonLd data={faqJsonLd(homeFaqs)} />
 
       <HomeHero />
+      <HomeAboutIntro />
       <StatsBand />
       <LogoStrip />
 
@@ -100,7 +102,7 @@ export default function HomePage() {
               },
               {
                 title: "Transparent scope",
-                body: "Written deliverables in PKR. Placeholder package prices are labelled until you finalize rates.",
+                body: "Written deliverables in PKR. Starting prices on the site; final scopes after a discovery call.",
               },
             ].map((card, i) => (
               <Reveal key={card.title} delay={i * 0.08}>
@@ -203,7 +205,7 @@ export default function HomePage() {
           <SectionHeading
             eyebrow="Pricing"
             title="Marketing packages (starting prices)"
-            description="Placeholder PKR rates — edit in lib/pricing.ts before launch."
+            description="Starting PKR packages on the pricing page — final quotes follow discovery."
           />
         </Reveal>
         <Reveal delay={0.05}>
@@ -221,7 +223,7 @@ export default function HomePage() {
           <Reveal>
             <SectionHeading
               title="What clients say"
-              description="Verified TAAQ Solutions feedback plus placeholder quotes awaiting approval."
+              description="Verified TAAQ Solutions feedback; additional reviews added as clients approve them."
               align="center"
             />
           </Reveal>

@@ -150,19 +150,19 @@ function HeroTestimonialCard({ compact = false }: { compact?: boolean }) {
 function HeroKpiCardDesktop() {
   return (
     <div className="w-[7.75rem] rounded-lg border border-accent-400/45 bg-white/95 px-2.5 py-1.5 shadow-lg backdrop-blur-md">
-      <p className="text-[8px] font-bold uppercase tracking-wider text-accent-700">SEO traffic</p>
-      <p className="font-display text-lg font-bold leading-tight text-brand-900">+X%</p>
-      <p className="text-[7px] text-amber-700">PLACEHOLDER KPI</p>
+      <p className="text-[8px] font-bold uppercase tracking-wider text-accent-700">What we ship</p>
+      <p className="font-display text-[11px] font-bold leading-snug text-brand-900">Websites · SEO · Apps</p>
+      <p className="text-[7px] text-brand-500">Lighthouse 90+ target</p>
     </div>
   );
 }
 
 function HeroKpiCard() {
   return (
-    <div className="rounded-lg border border-accent-400/40 bg-white/92 px-3 py-2 shadow-lg backdrop-blur-md">
-      <p className="text-[9px] font-bold uppercase tracking-wider text-accent-700">SEO traffic</p>
-      <p className="font-display text-xl font-bold text-brand-900">+X%</p>
-      <p className="text-[8px] text-amber-700">PLACEHOLDER KPI</p>
+    <div className="rounded-lg border border-accent-400/40 bg-white/92 px-3 py-2 shadow-lg backdrop-blur-md lg:hidden">
+      <p className="text-[9px] font-bold uppercase tracking-wider text-accent-700">What we ship</p>
+      <p className="font-display text-sm font-bold text-brand-900">Websites · SEO · Apps</p>
+      <p className="text-[8px] text-brand-500">Lighthouse 90+ target</p>
     </div>
   );
 }
