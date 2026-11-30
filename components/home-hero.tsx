@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { CtaButton } from "@/components/cta-button";
 import { HeroMesh } from "@/components/decor/hero-mesh";
 import { HeroIllustration } from "@/components/decor/hero-illustration";
@@ -8,21 +9,36 @@ import { siteConfig } from "@/lib/site-config";
 
 export function HomeHero() {
   const reduce = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
 
-  const fade = reduce
-    ? {}
-    : {
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const animate = mounted && !reduce;
+
+  const textMotion = animate
+    ? {
         initial: { opacity: 0, y: 32 },
         animate: { opacity: 1, y: 0 },
         transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const },
-      };
+      }
+    : {};
+
+  const visualMotion = animate
+    ? {
+        initial: { opacity: 0, scale: 0.96, x: 24 },
+        animate: { opacity: 1, scale: 1, x: 0 },
+        transition: { duration: 0.85, delay: 0.15, ease: [0.22, 1, 0.36, 1] as const },
+      }
+    : {};
 
   return (
     <section className="relative overflow-hidden text-white">
       <div className="absolute inset-0 bg-brand-950" />
       <HeroMesh />
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-2 lg:py-32">
-        <motion.div {...fade}>
+        <motion.div {...textMotion}>
           <p className="inline-flex items-center gap-2 rounded-full border border-accent-400/30 bg-accent-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-accent-200">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent-400" />
             Lahore · Digital marketing & software house
@@ -37,7 +53,11 @@ export function HomeHero() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <CtaButton variant="primary" className="shadow-glow-accent" />
-            <CtaButton variant="secondary" href="/services" className="!border-white/25 !bg-white/10 !text-white hover:!bg-white/15">
+            <CtaButton
+              variant="secondary"
+              href="/services"
+              className="!border-white/25 !bg-white/10 !text-white hover:!bg-white/15"
+            >
               Explore services
             </CtaButton>
           </div>
@@ -49,22 +69,15 @@ export function HomeHero() {
             ))}
           </ul>
         </motion.div>
-        <motion.div
-          className="relative lg:justify-self-end"
-          {...(reduce
-            ? {}
-            : {
-                initial: { opacity: 0, scale: 0.96, x: 24 },
-                animate: { opacity: 1, scale: 1, x: 0 },
-                transition: { duration: 0.85, delay: 0.15, ease: [0.22, 1, 0.36, 1] as const },
-              })}
-        >
-          <motion.div
-            className="absolute -inset-4 rounded-3xl bg-accent-500/20 blur-3xl"
-            animate={reduce ? undefined : { opacity: [0.35, 0.55, 0.35] }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            aria-hidden
-          />
+        <motion.div className="relative lg:justify-self-end" {...visualMotion}>
+          {animate && (
+            <motion.div
+              className="absolute -inset-4 rounded-3xl bg-accent-500/20 blur-3xl"
+              animate={{ opacity: [0.35, 0.55, 0.35] }}
+              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+              aria-hidden
+            />
+          )}
           <HeroIllustration className="relative w-full max-w-md mx-auto lg:max-w-none drop-shadow-2xl" />
         </motion.div>
       </div>

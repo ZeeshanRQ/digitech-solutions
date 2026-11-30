@@ -46,10 +46,10 @@ export const testimonials = [
 
 /** PLACEHOLDER stats — replace with verified numbers only */
 export const statsBand = [
-  { value: "[PLACEHOLDER]", suffix: "+", label: "Projects shipped", note: "Edit in lib/home-content.ts" },
-  { value: "[90]", suffix: "+", label: "Lighthouse mobile target", note: "Performance-first builds" },
-  { value: "[PLACEHOLDER]", suffix: "", label: "Avg. WhatsApp reply", note: "Placeholder SLA" },
-  { value: "[11]", suffix: "", label: "Service lines", note: "Marketing + engineering" },
+  { value: "—", suffix: "", label: "Projects shipped", note: "PLACEHOLDER — edit lib/home-content.ts" },
+  { value: "90", suffix: "+", label: "Lighthouse mobile target", note: "Performance-first builds" },
+  { value: "—", suffix: "", label: "Avg. WhatsApp reply", note: "PLACEHOLDER SLA" },
+  { value: "11", suffix: "", label: "Service lines", note: "Marketing + engineering" },
 ];
 
 /** PLACEHOLDER logos — swap for approved client logos */
