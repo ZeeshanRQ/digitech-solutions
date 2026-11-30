@@ -58,7 +58,7 @@ export function PortfolioGithubGrid() {
       </ul>
 
       <p className="mt-8 text-center text-xs text-brand-500">
-        Open-source samples from our engineering team — descriptions match each repository README.
+        Selected engineering projects across web, APIs and QA automation.
       </p>
     </section>
   );

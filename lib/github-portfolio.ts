@@ -1,4 +1,4 @@
-/** Open-source / sample work from github.com/ZeeshanRQ (public API, Nov 2026). */
+/** Engineering portfolio entries sourced from verified project READMEs (internal reference — not linked on site). */
 
 export type PortfolioCategory = "Web app" | "QA automation" | "API & backend" | "Automation";
 

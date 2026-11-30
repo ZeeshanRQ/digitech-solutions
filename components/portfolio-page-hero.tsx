@@ -1,4 +1,5 @@
 import { CtaButton } from "@/components/cta-button";
+import { HeroCheckList } from "@/components/hero-check-list";
 import { Reveal } from "@/components/motion/reveal";
 import { SiteImage } from "@/components/ui/site-image";
 import { sectionPhotos } from "@/lib/media";
@@ -19,7 +20,11 @@ export function PortfolioPageHero() {
           <p className="text-xs font-bold uppercase tracking-widest text-accent-600">Our work</p>
           <h1 className="font-display mt-2 text-3xl font-bold tracking-tight text-brand-900 sm:text-4xl">Portfolio</h1>
           <p className="mt-4 max-w-lg text-base leading-relaxed text-brand-700 sm:text-lg">
-            Websites, software and QA automation we have built, for clients and as open-source work.
+            Websites, software and QA automation we have built, for businesses in Pakistan and worldwide.
+          </p>
+          <p className="mt-3 max-w-lg text-sm text-brand-600 sm:text-base">
+            From marketing websites to APIs and automated test suites, every project is scoped clearly, built to last and
+            handed over with full ownership.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <CtaButton variant="primary" className="shadow-glow-accent">
@@ -29,6 +34,9 @@ export function PortfolioPageHero() {
               Let&apos;s talk
             </CtaButton>
           </div>
+          <HeroCheckList
+            items={["Clear scope and timelines", "Built mobile-first", "You own the code"]}
+          />
         </Reveal>
         <Reveal delay={0.08}>
           <div className="relative">
@@ -41,7 +49,7 @@ export function PortfolioPageHero() {
               />
             </div>
             <span className="absolute -bottom-3 left-4 z-10 rounded-full border border-white/80 bg-white/95 px-3 py-1.5 text-xs font-semibold text-brand-800 shadow-lg backdrop-blur-sm sm:left-6">
-              Client work · Open source
+              Web · Software · QA automation
             </span>
           </div>
         </Reveal>

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { siteConfig, whatsappUrl } from "@/lib/site-config";
+import { Mail, Phone } from "lucide-react";
+import { siteConfig } from "@/lib/site-config";
 import { Logo } from "./logo";
 import { services } from "@/lib/services";
 import { CtaButton } from "./cta-button";
@@ -13,32 +14,78 @@ export function SiteFooter() {
         className="pointer-events-none absolute -top-32 left-1/2 h-64 w-[120%] -translate-x-1/2 rounded-full bg-accent-500/10 blur-3xl"
         aria-hidden
       />
-      <div className="relative border-b border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-12 sm:flex-row sm:items-center sm:px-6">
-          <div>
-            <h2 className="font-display text-2xl font-bold text-white">Ready for a free quote?</h2>
-            <p className="mt-2 max-w-md text-sm text-brand-300">
-              Marketing, websites or software, for clients in Pakistan and worldwide. We&apos;ll reply on WhatsApp with
-              clear next steps.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <CtaButton variant="whatsapp" />
-            <CtaButton variant="secondary" href="/contact" className="!border-white/20 !bg-white/10 !text-white">
-              Let&apos;s talk
-            </CtaButton>
+      <div className="relative mx-auto max-w-6xl px-4 pt-14 sm:px-6">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-accent-500 via-cyan-600 to-brand-800 p-8 shadow-2xl shadow-brand-950/40 sm:p-10">
+          <div
+            className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-white/15 blur-2xl"
+            aria-hidden
+          />
+          <div
+            className="pointer-events-none absolute -bottom-20 left-1/4 h-56 w-56 rounded-full bg-cyan-300/20 blur-3xl"
+            aria-hidden
+          />
+          <div className="relative grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-10">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white ring-1 ring-white/25">
+                <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden />
+                Free quote, no obligation
+              </span>
+              <h2 className="font-display mt-4 text-2xl font-bold text-white sm:text-3xl">
+                Have a project in mind? Let&apos;s build it together.
+              </h2>
+              <p className="mt-3 max-w-lg text-sm leading-relaxed text-white/90 sm:text-base">
+                Marketing, websites or software, for clients in Pakistan and worldwide. Tell us your goal and we&apos;ll
+                reply on WhatsApp with clear next steps.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <CtaButton variant="whatsapp" />
+                <CtaButton
+                  variant="secondary"
+                  href="/contact"
+                  className="!border-white/30 !bg-white !text-brand-900 hover:!bg-brand-50"
+                >
+                  Let&apos;s talk
+                </CtaButton>
+              </div>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+              <a
+                href={siteConfig.contact.phoneHref}
+                className="flex items-center gap-4 rounded-2xl bg-white/10 p-4 ring-1 ring-white/20 transition hover:bg-white/15"
+              >
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white">
+                  <Phone className="h-5 w-5" aria-hidden />
+                </span>
+                <span>
+                  <span className="block text-xs font-semibold uppercase tracking-wider text-white/70">Call or WhatsApp</span>
+                  <span className="mt-0.5 block text-sm font-bold text-white">{siteConfig.contact.phone}</span>
+                </span>
+              </a>
+              <a
+                href={`mailto:${siteConfig.contact.email}`}
+                className="flex items-center gap-4 rounded-2xl bg-white/10 p-4 ring-1 ring-white/20 transition hover:bg-white/15"
+              >
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white">
+                  <Mail className="h-5 w-5" aria-hidden />
+                </span>
+                <span>
+                  <span className="block text-xs font-semibold uppercase tracking-wider text-white/70">Email us</span>
+                  <span className="mt-0.5 block text-sm font-bold text-white break-all">{siteConfig.contact.email}</span>
+                </span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
-      <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
         <div className="sm:col-span-2 lg:col-span-1">
           <Logo className="[&_span]:text-white [&_.fill-brand-900]:fill-brand-800" />
-          <p className="mt-4 text-sm text-brand-300 leading-relaxed max-w-xs">
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-brand-300">
             {siteConfig.tagline}. Marketing plus engineering — based in {siteConfig.contact.address.full}.
           </p>
         </div>
         <div>
-          <h3 className="text-xs font-bold uppercase tracking-widest text-accent-400 mb-4">Company</h3>
+          <h3 className="mb-4 text-xs font-bold uppercase tracking-widest text-accent-400">Company</h3>
           <ul className="space-y-2.5 text-sm">
             {[
               { href: "/about", label: "About" },
@@ -48,7 +95,7 @@ export function SiteFooter() {
               { href: "/contact", label: "Contact" },
             ].map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="text-brand-200 hover:text-white transition-colors">
+                <Link href={l.href} className="text-brand-200 transition-colors hover:text-white">
                   {l.label}
                 </Link>
               </li>
@@ -56,24 +103,27 @@ export function SiteFooter() {
           </ul>
         </div>
         <div>
-          <h3 className="text-xs font-bold uppercase tracking-widest text-accent-400 mb-4">Services</h3>
+          <h3 className="mb-4 text-xs font-bold uppercase tracking-widest text-accent-400">Services</h3>
           <ul className="space-y-2.5 text-sm">
             {services.slice(0, 6).map((s) => (
               <li key={s.slug}>
-                <Link href={`/services/${s.slug}`} className="text-brand-200 hover:text-white transition-colors line-clamp-1">
+                <Link
+                  href={`/services/${s.slug}`}
+                  className="line-clamp-1 text-brand-200 transition-colors hover:text-white"
+                >
                   {s.title}
                 </Link>
               </li>
             ))}
             <li>
-              <Link href="/services" className="text-accent-300 font-semibold hover:underline">
+              <Link href="/services" className="font-semibold text-accent-300 hover:underline">
                 View all →
               </Link>
             </li>
           </ul>
         </div>
         <div>
-          <h3 className="text-xs font-bold uppercase tracking-widest text-accent-400 mb-4">Contact</h3>
+          <h3 className="mb-4 text-xs font-bold uppercase tracking-widest text-accent-400">Contact</h3>
           <ul className="space-y-2.5 text-sm text-brand-200">
             <li>
               <a href={siteConfig.contact.phoneHref} className="hover:text-white">
@@ -87,9 +137,9 @@ export function SiteFooter() {
             </li>
             <li>{siteConfig.contact.address.full}</li>
             <li>
-              <a href={whatsappUrl()} className="text-[#25D366] font-semibold hover:underline">
+              <Link href="/contact" className="font-semibold text-[#25D366] hover:underline">
                 WhatsApp us
-              </a>
+              </Link>
             </li>
           </ul>
         </div>

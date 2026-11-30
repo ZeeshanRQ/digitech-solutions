@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
 import type { GithubPortfolioProject } from "@/lib/github-portfolio";
 import { GithubProjectCover } from "@/components/github-project-cover";
 
@@ -44,26 +43,10 @@ export function GithubProjectCard({ project }: { project: GithubPortfolioProject
               {t}
             </span>
           ))}
-          <div className="mt-3 flex w-full flex-wrap gap-3">
-            <Link
-              href={project.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-600 hover:underline"
-            >
-              View on GitHub
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+          <div className="mt-3 w-full">
+            <Link href="/contact" className="text-sm font-semibold text-accent-600 hover:underline">
+              Discuss a similar project →
             </Link>
-            {project.demoUrl ? (
-              <Link
-                href={project.demoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm font-semibold text-brand-600 hover:underline"
-              >
-                Live demo →
-              </Link>
-            ) : null}
           </div>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import { CtaButton } from "@/components/cta-button";
+import { HeroCheckList } from "@/components/hero-check-list";
 import { Reveal } from "@/components/motion/reveal";
 import { SiteImage } from "@/components/ui/site-image";
 import { sectionPhotos } from "@/lib/media";
@@ -21,6 +22,10 @@ export function ServicesPageHero() {
           <p className="mt-4 max-w-lg text-base leading-relaxed text-brand-700 sm:text-lg">
             Digital marketing and software engineering for businesses in Pakistan and worldwide.
           </p>
+          <p className="mt-3 max-w-lg text-sm text-brand-600 sm:text-base">
+            One team for campaigns, SEO, design and engineering, so your marketing and your product move together
+            instead of across three vendors.
+          </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <CtaButton variant="primary" className="shadow-glow-accent">
               Get a free quote
@@ -29,6 +34,13 @@ export function ServicesPageHero() {
               Let&apos;s talk
             </CtaButton>
           </div>
+          <HeroCheckList
+            items={[
+              "Custom quotes, no fixed packages",
+              "24/7 WhatsApp support",
+              "Reporting you can read",
+            ]}
+          />
         </Reveal>
         <Reveal delay={0.08}>
           <div className="relative">
