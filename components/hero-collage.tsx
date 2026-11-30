@@ -19,7 +19,7 @@ export function HeroCollage() {
 
   return (
     <div className="relative w-full px-1 sm:px-2">
-      <div className="relative mx-auto min-h-[18rem] w-full sm:min-h-[21rem] lg:min-h-[22rem] xl:min-h-[24rem]">
+      <div className="relative mx-auto min-h-[18rem] w-full sm:min-h-[21rem] lg:min-h-[19rem] xl:min-h-[22rem] 2xl:min-h-[24rem]">
         <HeroCurves className="z-0 opacity-70" />
 
         <ul className="relative z-10 flex gap-3 overflow-x-auto pb-2 pl-1 pr-3 snap-x snap-mandatory lg:hidden">
@@ -31,7 +31,7 @@ export function HeroCollage() {
         </ul>
 
         <div className="relative z-10 hidden lg:block">
-          <ul className="grid grid-cols-4 grid-rows-4 gap-2.5 sm:gap-3 min-h-[22rem] xl:gap-3.5 xl:min-h-[24rem]">
+          <ul className="grid grid-cols-4 grid-rows-4 gap-2 min-h-[19rem] xl:gap-2.5 xl:min-h-[22rem] 2xl:min-h-[24rem] 2xl:gap-3">
             {heroCollageTiles.map((tile) => (
               <li key={tile.id} className={`min-h-0 ${tile.gridClass}`}>
                 <CollageTile

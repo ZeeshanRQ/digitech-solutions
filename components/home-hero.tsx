@@ -42,7 +42,7 @@ export function HomeHero() {
             "radial-gradient(circle at 15% 20%, rgba(34,211,238,0.12), transparent 45%), radial-gradient(circle at 85% 10%, rgba(6,182,212,0.08), transparent 40%)",
         }}
       />
-      <div className="relative mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12 lg:grid lg:grid-cols-2 lg:items-center lg:gap-10 lg:py-14">
+      <div className="relative mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:grid lg:grid-cols-2 lg:items-center lg:gap-8 lg:py-10 xl:gap-10 xl:py-12">
         <motion.div {...textMotion}>
           <p className="inline-flex items-center gap-2 rounded-full border border-accent-500/25 bg-white/70 px-3 py-1 text-xs font-bold uppercase tracking-widest text-accent-700 shadow-sm backdrop-blur-sm">
             <span className="h-1.5 w-1.5 rounded-full bg-accent-500" />
