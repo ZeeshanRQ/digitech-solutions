@@ -7,7 +7,8 @@ import Autoplay from "embla-carousel-autoplay";
 import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
 import { GlassCard } from "@/components/glass-card";
 import { Reveal } from "@/components/motion/reveal";
-import { homeTestimonials, testimonialInitials, type Testimonial } from "@/lib/testimonials";
+import { TestimonialAvatar } from "@/components/testimonial-avatar";
+import { homeTestimonials, type Testimonial } from "@/lib/testimonials";
 
 export function HomeTestimonials() {
   return (
@@ -153,8 +154,6 @@ function CarouselNavButton({
 }
 
 function TestimonialCard({ testimonial: t, isActive }: { testimonial: Testimonial; isActive?: boolean }) {
-  const initials = testimonialInitials(t.name);
-
   return (
     <GlassCard
       className={`group flex h-full min-h-[18.5rem] flex-col p-7 !bg-white/95 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent-500/10 ${
@@ -165,12 +164,7 @@ function TestimonialCard({ testimonial: t, isActive }: { testimonial: Testimonia
       <TestimonialStars />
       <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-brand-700 line-clamp-6">&ldquo;{t.quote}&rdquo;</blockquote>
       <footer className="mt-6 flex items-center gap-3 border-t border-brand-100 pt-5">
-        <span
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-accent-400 to-accent-700 text-sm font-bold text-white shadow-md shadow-accent-600/25"
-          aria-hidden
-        >
-          {initials}
-        </span>
+        <TestimonialAvatar name={t.name} photo={t.photo} size="sm" />
         <div className="min-w-0 flex-1">
           <p className="font-display font-bold text-brand-900">{t.name}</p>
           <p className="text-sm text-brand-600">

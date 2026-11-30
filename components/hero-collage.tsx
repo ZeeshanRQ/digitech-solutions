@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { heroCollageTiles } from "@/lib/hero-collage";
+import { TestimonialAvatar } from "@/components/testimonial-avatar";
 import {
   formatTestimonialAttribution,
   heroFeaturedTestimonial,
@@ -140,9 +141,17 @@ function HeroTestimonialCard({ compact = false }: { compact?: boolean }) {
       >
         &ldquo;{t.quote}&rdquo;
       </p>
-      <p className={`mt-1 font-medium text-accent-200 ${compact ? "text-[10px]" : "text-[8px] xl:text-[9px]"}`}>
-        {formatTestimonialAttribution(t)}
-      </p>
+      <div className={`mt-1.5 flex items-center gap-1.5 ${compact ? "gap-2" : ""}`}>
+        <TestimonialAvatar
+          name={t.name}
+          photo={t.photo}
+          size="md"
+          className="!ring-accent-400 !ring-offset-brand-950"
+        />
+        <p className={`font-medium text-accent-200 ${compact ? "text-[10px]" : "text-[8px] xl:text-[9px]"}`}>
+          {formatTestimonialAttribution(t)}
+        </p>
+      </div>
     </div>
   );
 }

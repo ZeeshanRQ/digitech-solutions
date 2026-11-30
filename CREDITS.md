@@ -16,6 +16,14 @@ All imagery is stored under `public/images/` as WebP. Replace or regenerate asse
 | `public/images/about/workspace.webp` | Home about intro | See AI-generated table below (`about-workspace`) |
 | `public/images/sections/why-us-team.webp` | Home about intro | See Unsplash table (`section-why-us`) |
 
+## Testimonial founder headshots
+
+| File | Person | Source (verify before publish) |
+|------|--------|--------------------------------|
+| `public/images/testimonials/rehan-adnan-qureshi.webp` | Rehan Adnan Qureshi, Enabling Solutions | [Mint Solutions client testimonials](https://mintsols.com/) — slider lists “Rehan Adnan”, CEO Enabling Solutions, with `rehan-adnan.jpg` |
+
+Additional owner-review candidates (not in repo): `/opt/cursor/artifacts/candidate-<slug>-<n>.jpg`.
+
 ## Client logos (TAAQ Solutions network)
 
 Raster logos are WebP conversions of assets listed on [taaqsols.com](https://www.taaqsols.com) (partners / brands section). SVG marks are copied unchanged. Full list and source URLs: `lib/clients.ts`. Used on the Digitech homepage logo marquee with owner permission via the TAAQ Solutions relationship.

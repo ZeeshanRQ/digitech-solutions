@@ -6,6 +6,8 @@ export type Testimonial = {
   role: string;
   company: string;
   url?: string;
+  /** Optional headshot in public/images/testimonials/ */
+  photo?: string;
   /** Optional file in public/images/clients/ */
   logoFile?: string;
 };
@@ -44,9 +46,12 @@ export const homeTestimonials: Testimonial[] = [
   {
     quote:
       "Digitech bridged our marketing site with engineering support — QA checks before launches and a WhatsApp handoff our sales team actually uses. Updates feel controlled during busy expo seasons.",
-    name: "Rehan",
+    name: "Rehan Adnan Qureshi",
     role: "Founder",
     company: "Enabling Solutions",
+    url: "https://www.e-sols.com",
+    // Source: https://mintsols.com/ — testimonials slider lists Rehan Adnan as CEO, Enabling Solutions with this headshot
+    photo: "/images/testimonials/rehan-adnan-qureshi.webp",
     logoFile: "enabling-solutions.webp",
   },
 ];
