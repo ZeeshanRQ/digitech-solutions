@@ -1,0 +1,242 @@
+{
+  "about/team-meeting.webp": {
+    "sourceId": "pexels-7688336",
+    "from": "v22-unique-photos.mjs"
+  },
+  "about/workspace.webp": {
+    "sourceId": "pexels-1438081",
+    "from": "v22-unique-photos.mjs"
+  },
+  "blog/agents-vs-automation-cover.webp": {
+    "sourceId": "pexels-8692582",
+    "from": "v31-unique-photos.mjs"
+  },
+  "blog/ai-chatbots-pakistan-cover.webp": {
+    "sourceId": "pexels-8860519",
+    "from": "v31-unique-photos.mjs"
+  },
+  "blog/ai-marketing-cover.webp": {
+    "sourceId": "pexels-8386440",
+    "from": "v31-unique-photos.mjs"
+  },
+  "blog/ai-n8n-whatsapp-cover.webp": {
+    "sourceId": "photo-1518432031374-f6bf46155137",
+    "from": "v30-photos.mjs"
+  },
+  "blog/building-agents-n8n-cover.webp": {
+    "sourceId": "photo-1504639725590-34d0984388bd",
+    "from": "v30-photos.mjs"
+  },
+  "blog/chatgpt-vs-custom-cover.webp": {
+    "sourceId": "photo-1676299081847-c1a69934ffea",
+    "from": "v30-photos.mjs"
+  },
+  "blog/gohighlevel-vs-hubspot-cover.webp": {
+    "sourceId": "pexels-8849295",
+    "from": "v31-unique-photos.mjs"
+  },
+  "blog/local-seo-cover.webp": {
+    "sourceId": "photo-1486406146926-c627a92ad1ab",
+    "from": "download-photos.sh"
+  },
+  "blog/n8n-ideas-pakistan-cover.webp": {
+    "sourceId": "pexels-7567537",
+    "from": "v31-unique-photos.mjs"
+  },
+  "blog/qa-launch-cover.webp": {
+    "sourceId": "photo-1581092160562-40aa08e78837",
+    "from": "v30-photos.mjs"
+  },
+  "blog/website-cost-pakistan-cover.webp": {
+    "sourceId": "pexels-macbook-apple-imac-computer-39284.jpeg",
+    "from": "v22-unique-photos.mjs"
+  },
+  "blog/website-essentials-cover.webp": {
+    "sourceId": "photo-1519389950473-47ba0277781b",
+    "from": "download-photos.sh"
+  },
+  "blog/what-are-ai-agents-cover.webp": {
+    "sourceId": "photo-1620712943543-bcc4688e7485",
+    "from": "v30-photos.mjs"
+  },
+  "blog/whatsapp-automation-cover.webp": {
+    "sourceId": "pexels-twitter-facebook-together-exchange-of-information-147413.jpeg",
+    "from": "v22-unique-photos.mjs"
+  },
+  "cases/placeholder-retail.webp": {
+    "sourceId": "photo-1441986300917-64674bd600d8",
+    "from": "download-photos.sh"
+  },
+  "cases/placeholder-saas.webp": {
+    "sourceId": "pexels-5473369",
+    "from": "v31-unique-photos.mjs"
+  },
+  "cases/taaq-exhibition.webp": {
+    "sourceId": "photo-1540575467064-4a9524192710",
+    "from": "download-photos.sh"
+  },
+  "hero/collage/boardroom.webp": {
+    "sourceId": "pexels-3184292",
+    "from": "v22-unique-photos.mjs"
+  },
+  "hero/collage/designer.webp": {
+    "sourceId": "photo-1573496359142-b8d87734a5a2",
+    "from": "v23-fix-photos.mjs"
+  },
+  "hero/collage/developer.webp": {
+    "sourceId": "photo-1516321318423-f06f85e504b3",
+    "from": "v23-fix-photos.mjs"
+  },
+  "hero/collage/devices.webp": {
+    "sourceId": "pexels-265087",
+    "from": "v22-unique-photos.mjs"
+  },
+  "hero/collage/handshake.webp": {
+    "sourceId": "photo-1521791136064-7986c2920216",
+    "from": "v23-fix-photos.mjs"
+  },
+  "hero/collage/whiteboard.webp": {
+    "sourceId": "pexels-startup-photos",
+    "from": "v22-unique-photos.mjs"
+  },
+  "home/intro-branding.webp": {
+    "sourceId": "pexels-hands-people-woman-working",
+    "from": "v22-unique-photos.mjs"
+  },
+  "home/intro-workspace.webp": {
+    "sourceId": "pexels-3184291",
+    "from": "v22-unique-photos.mjs"
+  },
+  "sections/about-page-hero.webp": {
+    "sourceId": "pexels-3183150",
+    "from": "v31-unique-photos.mjs"
+  },
+  "sections/blog-page-hero.webp": {
+    "sourceId": "pexels-590041",
+    "from": "v31-unique-photos.mjs"
+  },
+  "sections/contact-page-hero.webp": {
+    "sourceId": "photo-1556761175-b413da4baf72",
+    "from": "v30-photos.mjs"
+  },
+  "sections/how-we-work-hero.webp": {
+    "sourceId": "photo-1522071820081-009f0129c71c",
+    "from": "v29-how-we-work-hero.mjs"
+  },
+  "sections/process-workspace.webp": {
+    "sourceId": "photo-1552664730-d307ca884978",
+    "from": "download-photos.sh"
+  },
+  "sections/services-hero.webp": {
+    "sourceId": "pexels-3184465",
+    "from": "v22-unique-photos.mjs"
+  },
+  "sections/why-us-team.webp": {
+    "sourceId": "photo-1522202176988-66273c2fd55f",
+    "from": "download-photos.sh"
+  },
+  "services/ai-chatbots.webp": {
+    "sourceId": "photo-1555949963-aa79dcee981c",
+    "from": "v23-fix-photos.mjs"
+  },
+  "services/api-backend.webp": {
+    "sourceId": "photo-1558494949-ef010cbdcc31",
+    "from": "download-photos.sh"
+  },
+  "services/branding.webp": {
+    "sourceId": "photo-1561070791-2526d30994b5",
+    "from": "download-photos.sh"
+  },
+  "services/content-writing.webp": {
+    "sourceId": "photo-1455390572263-0448deaecc1f",
+    "from": "download-photos.sh"
+  },
+  "services/custom-apps.webp": {
+    "sourceId": "photo-1555066931-4365d14bab8c",
+    "from": "download-photos.sh"
+  },
+  "services/digital-marketing.webp": {
+    "sourceId": "photo-1460925895917-afdab827c52f",
+    "from": "download-photos.sh"
+  },
+  "services/gohighlevel-crm.webp": {
+    "sourceId": "photo-1551288049-bebda4e38f71",
+    "from": "v26-service-photos.mjs"
+  },
+  "services/graphic-design.webp": {
+    "sourceId": "photo-1626785774573-4b799bcad2b6",
+    "from": "download-photos.sh"
+  },
+  "services/hub/ai-chatbots-whatsapp-automation.webp": {
+    "sourceId": "photo-1600880292203-757bb62b4baf",
+    "from": "v23-fix-photos.mjs"
+  },
+  "services/hub/api-backend-development.webp": {
+    "sourceId": "pexels-security-protection-anti-virus-software-60504.jpeg",
+    "from": "v22-unique-photos.mjs"
+  },
+  "services/hub/branding-business-naming.webp": {
+    "sourceId": "photo-1542744173-8e7e53415bb0",
+    "from": "v23-fix-photos.mjs"
+  },
+  "services/hub/content-writing.webp": {
+    "sourceId": "pexels-261763",
+    "from": "v22-unique-photos.mjs"
+  },
+  "services/hub/custom-web-apps-saas.webp": {
+    "sourceId": "pexels-1181677",
+    "from": "v22-unique-photos.mjs"
+  },
+  "services/hub/digital-marketing-paid-ads.webp": {
+    "sourceId": "pexels-590022",
+    "from": "v22-unique-photos.mjs"
+  },
+  "services/hub/gohighlevel-crm.webp": {
+    "sourceId": "photo-1504868584819-f8e8b4b6d7e3",
+    "from": "v27-service-hero-photos.mjs"
+  },
+  "services/hub/graphic-design-3d-modelling.webp": {
+    "sourceId": "pexels-5474294",
+    "from": "v31-unique-photos.mjs"
+  },
+  "services/hub/n8n-automation.webp": {
+    "sourceId": "photo-1454165804606-c3d57bc86b40",
+    "from": "v27-service-hero-photos.mjs"
+  },
+  "services/hub/qa-test-automation.webp": {
+    "sourceId": "pexels-3861979",
+    "from": "v31-unique-photos.mjs"
+  },
+  "services/hub/seo.webp": {
+    "sourceId": "pexels-6476589",
+    "from": "v22-unique-photos.mjs"
+  },
+  "services/hub/social-media-management.webp": {
+    "sourceId": "pexels-7567444",
+    "from": "v31-unique-photos.mjs"
+  },
+  "services/hub/website-ecommerce-design.webp": {
+    "sourceId": "pexels-196644",
+    "from": "v22-unique-photos.mjs"
+  },
+  "services/n8n-automation.webp": {
+    "sourceId": "photo-1517077304055-6e89abbf09b0",
+    "from": "v27-service-hero-photos.mjs"
+  },
+  "services/qa-automation.webp": {
+    "sourceId": "photo-1581091226825-a6a2a5aee158",
+    "from": "download-photos.sh"
+  },
+  "services/seo.webp": {
+    "sourceId": "photo-1432888622747-0eb33fd77392",
+    "from": "download-photos.sh"
+  },
+  "services/social-media.webp": {
+    "sourceId": "pexels-267350",
+    "from": "v22-unique-photos.mjs"
+  },
+  "services/website-design.webp": {
+    "sourceId": "pexels-6802040",
+    "from": "v31-unique-photos.mjs"
+  }
+}

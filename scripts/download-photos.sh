@@ -18,7 +18,7 @@ fetch "https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&h=700&fi
 fetch "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=533&fit=crop&q=82&fm=webp" "$IMG/services/digital-marketing.webp"
 fetch "https://images.unsplash.com/photo-1611162617474-5b21e939e113?w=800&h=533&fit=crop&q=82&fm=webp" "$IMG/services/social-media.webp"
 fetch "https://images.unsplash.com/photo-1432888622747-0eb33fd77392?w=800&h=533&fit=crop&q=82&fm=webp" "$IMG/services/seo.webp"
-fetch "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=533&fit=crop&q=82&fm=webp" "$IMG/services/website-design.webp"
+fetch "https://images.pexels.com/photos/6802040/pexels-photo-6802040.jpeg?auto=compress&cs=tinysrgb&w=800&h=533&fit=crop" "$IMG/services/website-design.webp"
 fetch "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=533&fit=crop&q=82&fm=webp" "$IMG/services/branding.webp"
 fetch "https://images.unsplash.com/photo-1626785774573-4b799bcad2b6?w=800&h=533&fit=crop&q=82&fm=webp" "$IMG/services/graphic-design.webp"
 fetch "https://images.unsplash.com/photo-1455390572263-0448deaecc1f?w=800&h=533&fit=crop&q=82&fm=webp" "$IMG/services/content-writing.webp"
@@ -32,4 +32,4 @@ fetch "https://images.unsplash.com/photo-1519389950473-47ba0277781b?w=1200&h=630
 
 fetch "https://images.unsplash.com/photo-1540575467064-4a9524192710?w=1200&h=675&fit=crop&q=82&fm=webp" "$IMG/cases/taaq-exhibition.webp"
 fetch "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&h=675&fit=crop&q=82&fm=webp" "$IMG/cases/placeholder-retail.webp"
-fetch "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1200&h=675&fit=crop&q=82&fm=webp" "$IMG/cases/placeholder-saas.webp"
+fetch "https://images.pexels.com/photos/5473369/pexels-photo-5473369.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" "$IMG/cases/placeholder-saas.webp"

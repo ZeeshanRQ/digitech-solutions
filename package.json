@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 43126",
+    "prebuild": "node scripts/build-image-sources.mjs && node scripts/check-unique-images.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
