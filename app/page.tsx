@@ -5,7 +5,8 @@ import { FaqList } from "@/components/faq-list";
 import { PricingGrid } from "@/components/pricing-grid";
 import { JsonLd } from "@/components/json-ld";
 import { faqJsonLd } from "@/lib/json-ld";
-import { homeFaqs, testimonials } from "@/lib/home-content";
+import { homeFaqs } from "@/lib/home-content";
+import { formatTestimonialAttribution, homeTestimonials } from "@/lib/testimonials";
 import { engineeringServices, marketingServices } from "@/lib/services";
 import { marketingPackages } from "@/lib/pricing";
 import { caseStudies } from "@/lib/case-studies";
@@ -220,18 +221,21 @@ export default function HomePage() {
           <Reveal>
             <SectionHeading
               title="What clients say"
-              description="PLACEHOLDER testimonials — replace with approved quotes only."
+              description="Verified TAAQ Solutions feedback plus placeholder quotes awaiting approval."
               align="center"
             />
           </Reveal>
           <div className="grid gap-6 md:grid-cols-3">
-            {testimonials.map((t, i) => (
+            {homeTestimonials.map((t, i) => (
               <Reveal key={i} delay={i * 0.08}>
-                <GlassCard hover={false} className="h-full border-dashed border-amber-300/70 !bg-white/90 p-6 text-sm">
+                <GlassCard
+                  hover={false}
+                  className={`h-full !bg-white/90 p-6 text-sm ${
+                    t.isPlaceholder ? "border-dashed border-amber-300/70" : "border border-accent-200/60 ring-1 ring-accent-400/10"
+                  }`}
+                >
                   <p className="text-brand-700 italic leading-relaxed">&ldquo;{t.quote}&rdquo;</p>
-                  <footer className="mt-4 font-medium text-brand-500">
-                    — {t.name}, {t.role}
-                  </footer>
+                  <footer className="mt-4 font-medium text-brand-500">{formatTestimonialAttribution(t)}</footer>
                 </GlassCard>
               </Reveal>
             ))}

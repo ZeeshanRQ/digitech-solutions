@@ -5,6 +5,8 @@ import { buildMetadata } from "@/lib/metadata";
 import { CtaButton } from "@/components/cta-button";
 import { caseCovers } from "@/lib/media";
 import { SiteImage } from "@/components/ui/site-image";
+import { formatTestimonialAttribution, taaqTestimonial } from "@/lib/testimonials";
+import { GlassCard } from "@/components/glass-card";
 
 export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
@@ -87,6 +89,25 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
             ))}
           </ul>
         </section>
+        {slug === "taaq-solutions" && (
+          <section>
+            <h2 className="text-xl font-bold text-brand-900">Client feedback</h2>
+            <GlassCard hover={false} className="mt-3 border border-accent-200/60 !bg-white/95 p-6">
+              <p className="text-brand-700 italic leading-relaxed">&ldquo;{taaqTestimonial.quote}&rdquo;</p>
+              <p className="mt-4 font-medium text-brand-600">{formatTestimonialAttribution(taaqTestimonial)}</p>
+              {taaqTestimonial.url && (
+                <a
+                  href={taaqTestimonial.url}
+                  className="mt-2 inline-block text-sm font-semibold text-accent-600 hover:underline"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {taaqTestimonial.url.replace("https://", "")}
+                </a>
+              )}
+            </GlassCard>
+          </section>
+        )}
         <CtaButton />
       </article>
     </>

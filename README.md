@@ -68,7 +68,8 @@ All launch-critical placeholders live in **`lib/site-config.ts`**:
 | Pricing (PKR placeholders) | `lib/pricing.ts` |
 | Case studies | `lib/case-studies.ts` |
 | Blog posts | `lib/blog-posts.ts` |
-| Home FAQs & testimonials | `lib/home-content.ts` |
+| Home FAQs | `lib/home-content.ts` |
+| Testimonials | `lib/testimonials.ts` |
 | SEO defaults | `lib/site-config.ts` → `seo` |
 
 Service and blog routes are generated from these files via `generateStaticParams`.
@@ -97,7 +98,7 @@ Update `siteConfig.url` when the domain is live so sitemap, canonical, and Open 
 - Phone: `+92 3XX XXXXXXX`
 - WhatsApp number in `site-config.ts`
 - All **pricing** amounts in `lib/pricing.ts` (marked PLACEHOLDER)
-- **Testimonials** in `lib/home-content.ts`
+- **Testimonials** in `lib/testimonials.ts` (TAAQ verified; others placeholder)
 - **Two case studies** in `lib/case-studies.ts` (TAAQ Solutions is real)
 - **Map embed** on Contact page
 - Domain purchase / DNS for `digitechsolutions.pk`

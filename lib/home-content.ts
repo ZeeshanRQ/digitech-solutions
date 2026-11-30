@@ -23,27 +23,6 @@ export const homeFaqs: ServiceFAQ[] = [
   },
 ];
 
-export const testimonials = [
-  {
-    quote:
-      "PLACEHOLDER TESTIMONIAL — Replace with an approved client quote, name, and company.",
-    name: "[Placeholder client name]",
-    role: "[Placeholder role, company]",
-  },
-  {
-    quote:
-      "PLACEHOLDER TESTIMONIAL — Add a second real review when available.",
-    name: "[Placeholder client name]",
-    role: "[Placeholder role, company]",
-  },
-  {
-    quote:
-      "PLACEHOLDER TESTIMONIAL — Optionally add a third review from a marketing or engineering engagement.",
-    name: "[Placeholder client name]",
-    role: "[Placeholder role, company]",
-  },
-];
-
 /** PLACEHOLDER stats — replace with verified numbers only */
 export const statsBand = [
   { value: "—", suffix: "", label: "Projects shipped", note: "PLACEHOLDER — edit lib/home-content.ts" },

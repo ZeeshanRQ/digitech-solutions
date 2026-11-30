@@ -2,12 +2,13 @@ import type { SiteImage } from "./media";
 
 export type CollageTile = SiteImage & {
   id: string;
-  /** lg:grid placement */
   gridClass: string;
   floatDelay: number;
   floatY: number;
+  aspect?: "tall" | "wide";
 };
 
+/** 4-column balanced grid — inset from edges, room for glass cards top-right */
 export const heroCollageTiles: CollageTile[] = [
   {
     id: "boardroom",
@@ -16,9 +17,10 @@ export const heroCollageTiles: CollageTile[] = [
     creditId: "collage-boardroom",
     width: 480,
     height: 600,
-    gridClass: "lg:col-span-3 lg:col-start-1 lg:row-span-4 lg:row-start-2",
+    gridClass: "col-start-1 row-start-1 row-span-4",
     floatDelay: 0,
-    floatY: 10,
+    floatY: 6,
+    aspect: "tall",
   },
   {
     id: "devices",
@@ -27,9 +29,10 @@ export const heroCollageTiles: CollageTile[] = [
     creditId: "collage-devices",
     width: 520,
     height: 340,
-    gridClass: "lg:col-span-4 lg:col-start-4 lg:row-span-2 lg:row-start-1",
-    floatDelay: 0.4,
-    floatY: 8,
+    gridClass: "col-start-2 col-span-2 row-start-1 row-span-1",
+    floatDelay: 0.35,
+    floatY: 5,
+    aspect: "wide",
   },
   {
     id: "designer",
@@ -38,20 +41,10 @@ export const heroCollageTiles: CollageTile[] = [
     creditId: "collage-designer-ai",
     width: 440,
     height: 560,
-    gridClass: "lg:col-span-2 lg:col-start-8 lg:row-span-3 lg:row-start-1",
-    floatDelay: 0.6,
-    floatY: 11,
-  },
-  {
-    id: "whiteboard",
-    src: "/images/hero/collage/whiteboard.webp",
-    alt: "Agency team planning a campaign at a table with sticky notes",
-    creditId: "collage-whiteboard",
-    width: 560,
-    height: 380,
-    gridClass: "lg:col-span-4 lg:col-start-3 lg:row-span-2 lg:row-start-4",
-    floatDelay: 0.8,
-    floatY: 12,
+    gridClass: "col-start-4 row-start-1 row-span-2",
+    floatDelay: 0.55,
+    floatY: 7,
+    aspect: "tall",
   },
   {
     id: "developer",
@@ -60,9 +53,22 @@ export const heroCollageTiles: CollageTile[] = [
     creditId: "collage-developer",
     width: 420,
     height: 520,
-    gridClass: "lg:col-span-2 lg:col-start-7 lg:row-span-3 lg:row-start-3",
+    gridClass: "col-start-2 row-start-2 row-span-2",
+    floatDelay: 0.9,
+    floatY: 6,
+    aspect: "tall",
+  },
+  {
+    id: "whiteboard",
+    src: "/images/hero/collage/whiteboard.webp",
+    alt: "Agency team planning a campaign at a table with sticky notes",
+    creditId: "collage-whiteboard",
+    width: 560,
+    height: 380,
+    gridClass: "col-start-4 row-start-3 row-span-2",
     floatDelay: 1.1,
-    floatY: 9,
+    floatY: 5,
+    aspect: "tall",
   },
   {
     id: "handshake",
@@ -71,8 +77,9 @@ export const heroCollageTiles: CollageTile[] = [
     creditId: "collage-handshake-ai",
     width: 500,
     height: 320,
-    gridClass: "lg:col-span-3 lg:col-start-10 lg:row-span-2 lg:row-start-4",
-    floatDelay: 1.4,
-    floatY: 7,
+    gridClass: "col-start-2 col-span-2 row-start-4 row-span-1",
+    floatDelay: 1.3,
+    floatY: 4,
+    aspect: "wide",
   },
 ];
