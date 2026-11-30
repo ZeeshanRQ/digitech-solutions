@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { SiteShell } from "@/components/site-shell";
 import { JsonLd } from "@/components/json-ld";
@@ -13,6 +13,12 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const outfit = Outfit({
+  variable: "--font-outfit",
+  subsets: ["latin"],
+  display: "swap",
+});
+
 export const metadata: Metadata = buildMetadata({
   title: siteConfig.name,
   description: siteConfig.seo.defaultDescription,
@@ -21,7 +27,7 @@ export const metadata: Metadata = buildMetadata({
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${jakarta.variable} h-full scroll-smooth`}>
+    <html lang="en" className={`${jakarta.variable} ${outfit.variable} h-full scroll-smooth`}>
       <body className="min-h-full flex flex-col antialiased text-brand-900">
         <JsonLd data={localBusinessJsonLd()} />
         <SiteShell>{children}</SiteShell>

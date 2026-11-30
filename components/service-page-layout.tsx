@@ -2,10 +2,14 @@ import Link from "next/link";
 import type { ServiceDetail } from "@/lib/types";
 import { siteConfig } from "@/lib/site-config";
 import { serviceJsonLd, faqJsonLd } from "@/lib/json-ld";
+import { serviceIconBySlug } from "@/lib/service-icons";
+import { Layers } from "lucide-react";
 import { JsonLd } from "./json-ld";
 import { SectionHeading } from "./section-heading";
 import { FaqList } from "./faq-list";
 import { CtaButton } from "./cta-button";
+import { HeroMesh } from "./decor/hero-mesh";
+import { GlassCard } from "./glass-card";
 
 type ServicePageLayoutProps = {
   service: ServiceDetail;
@@ -13,83 +17,124 @@ type ServicePageLayoutProps = {
 
 export function ServicePageLayout({ service }: ServicePageLayoutProps) {
   const url = `${siteConfig.url}/services/${service.slug}`;
+  const Icon = serviceIconBySlug[service.slug] ?? Layers;
 
   return (
-  <>
-    <JsonLd
-      data={[
-        serviceJsonLd(service.title, service.metaDescription, url),
-        faqJsonLd(service.faqs),
-      ]}
-    />
-    <section className="bg-gradient-to-br from-brand-900 via-brand-800 to-brand-900 text-white">
-      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-        <Link href="/services" className="text-sm text-accent-300 hover:text-accent-200">
-          ← All services
-        </Link>
-        <p className="mt-4 text-xs font-semibold uppercase tracking-widest text-accent-400">
-          {service.category === "marketing" ? "Marketing" : "Engineering"}
-        </p>
-        <h1 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight max-w-3xl">{service.title}</h1>
-        <p className="mt-4 text-lg text-brand-100 max-w-2xl leading-relaxed">{service.shortDescription}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <CtaButton />
-          <CtaButton variant="secondary" href="/contact">
-            Contact form
-          </CtaButton>
+    <>
+      <JsonLd data={[serviceJsonLd(service.title, service.metaDescription, url), faqJsonLd(service.faqs)]} />
+      <section className="relative overflow-hidden text-white">
+        <div className="absolute inset-0 bg-brand-950" />
+        <HeroMesh />
+        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-22">
+          <Link href="/services" className="text-sm font-semibold text-accent-300 hover:text-accent-200">
+            ← All services
+          </Link>
+          <ServiceHeroContent service={service} Icon={Icon} />
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-      <div className="grid lg:grid-cols-2 gap-10">
-        <div>
-          <SectionHeading title="Overview" />
-          <p className="text-brand-700 leading-relaxed text-lg">{service.overview}</p>
+      <section className="section-pad mx-auto max-w-6xl">
+        <div className="grid gap-10 lg:grid-cols-2">
+          <OverviewBlock service={service} />
+          <GlassCard className="p-7 !bg-white/90">
+            <SectionHeading title="What's included" />
+            <ul className="space-y-3 -mt-4">
+              {service.includes.map((item) => (
+                <li key={item} className="flex gap-3 text-brand-700">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-500" aria-hidden />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </GlassCard>
         </div>
-        <div>
-          <SectionHeading title="What's included" />
-          <ul className="space-y-3">
-            {service.includes.map((item) => (
-              <li key={item} className="flex gap-3 text-brand-700">
-                <span className="mt-1 h-2 w-2 rounded-full bg-accent-500 shrink-0" aria-hidden />
-                {item}
-              </li>
-            ))}
-          </ul>
+      </section>
+
+      <section className="border-y border-brand-100 bg-gradient-to-b from-brand-50 to-white">
+        <ProcessBlock service={service} />
+      </section>
+
+      <section className="section-pad mx-auto max-w-3xl">
+        <SectionHeading title="FAQs" align="center" />
+        <FaqList items={service.faqs} />
+      </section>
+
+      <section className="relative overflow-hidden text-white">
+        <div className="absolute inset-0 bg-brand-950" />
+        <HeroMesh />
+        <div className="relative mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-14 sm:flex-row sm:items-center sm:px-6">
+          <div>
+            <h2 className="font-display text-2xl font-bold sm:text-3xl">Ready for {service.title.toLowerCase()}?</h2>
+            <p className="mt-2 text-brand-200">Get a free quote — usually same-day on WhatsApp.</p>
+          </div>
+          <CtaButton variant="whatsapp" className="shadow-glow-accent" />
         </div>
-      </div>
-    </section>
+      </section>
+    </>
+  );
+}
 
-    <section className="bg-brand-50 border-y border-brand-100">
-      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <SectionHeading title="Our process" description="The same disciplined flow for marketing and engineering engagements." align="center" />
-        <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
-          {service.process.map((step) => (
-            <li key={step.step} className="bg-white rounded-xl p-5 border border-brand-100">
-              <span className="text-accent-600 font-mono text-sm font-bold">{step.step}</span>
-              <h3 className="font-semibold text-brand-900 mt-2">{step.title}</h3>
-              <p className="text-sm text-brand-600 mt-2">{step.description}</p>
-            </li>
-          ))}
-        </ol>
+function ServiceHeroContent({
+  service,
+  Icon,
+}: {
+  service: ServiceDetail;
+  Icon: typeof Layers;
+}) {
+  return (
+    <>
+      <div className="mt-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-500/20 text-accent-300 ring-1 ring-accent-400/40">
+        <Icon className="h-7 w-7" strokeWidth={2} aria-hidden />
       </div>
-    </section>
-
-    <section className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
-      <SectionHeading title="FAQs" align="center" />
-      <FaqList items={service.faqs} />
-    </section>
-
-    <section className="bg-brand-900 text-white">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
-        <div>
-          <h2 className="text-2xl font-bold">Ready for {service.title.toLowerCase()}?</h2>
-          <p className="text-brand-200 mt-2">Get a free quote — usually same-day on WhatsApp.</p>
-        </div>
-        <CtaButton variant="whatsapp" />
+      <p className="mt-4 text-xs font-bold uppercase tracking-widest text-accent-400">
+        {service.category === "marketing" ? "Marketing" : "Engineering"}
+      </p>
+      <h1 className="font-display mt-2 max-w-3xl text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+        {service.title}
+      </h1>
+      <p className="mt-4 max-w-2xl text-lg leading-relaxed text-brand-100">{service.shortDescription}</p>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <CtaButton className="shadow-glow-accent" />
+        <CtaButton
+          variant="secondary"
+          href="/contact"
+          className="!border-white/20 !bg-white/10 !text-white hover:!bg-white/15"
+        >
+          Contact form
+        </CtaButton>
       </div>
-    </section>
-  </>
+    </>
+  );
+}
+
+function OverviewBlock({ service }: { service: ServiceDetail }) {
+  return (
+    <div>
+      <SectionHeading title="Overview" />
+      <p className="-mt-6 text-lg leading-relaxed text-brand-700">{service.overview}</p>
+    </div>
+  );
+}
+
+function ProcessBlock({ service }: { service: ServiceDetail }) {
+  return (
+    <div className="section-pad mx-auto max-w-6xl">
+      <SectionHeading
+        title="Our process"
+        description="The same disciplined flow for marketing and engineering engagements."
+        align="center"
+      />
+      <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {service.process.map((step) => (
+          <li key={step.step}>
+            <GlassCard className="h-full p-5 !bg-white/90">
+              <span className="font-mono text-sm font-bold text-accent-600">{step.step}</span>
+              <h3 className="font-display mt-2 font-bold text-brand-900">{step.title}</h3>
+              <p className="mt-2 text-sm text-brand-600">{step.description}</p>
+            </GlassCard>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }

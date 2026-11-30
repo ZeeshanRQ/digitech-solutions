@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8fafc;
+  --background: #f4f8fb;
   --foreground: #0f2940;
 }
 
@@ -9,6 +9,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-jakarta);
+  --font-display: var(--font-outfit);
   --color-brand-50: #f0f7fa;
   --color-brand-100: #dce8ef;
   --color-brand-200: #b8d0de;
@@ -37,4 +38,138 @@ body {
   :focus-visible {
     outline-offset: 2px;
   }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  }
+}
+
+.text-gradient-light {
+  background: linear-gradient(120deg, #a5f3fc 0%, #22d3ee 45%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-dark {
+  background: linear-gradient(120deg, #0891b2 0%, #06b6d4 50%, #0f2940 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.shadow-glow-accent {
+  box-shadow: 0 0 40px rgba(34, 211, 238, 0.35);
+}
+
+.hero-mesh-base {
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 20%, rgba(34, 211, 238, 0.22), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 85% 30%, rgba(6, 182, 212, 0.18), transparent 50%),
+    radial-gradient(ellipse 60% 40% at 50% 90%, rgba(56, 189, 248, 0.12), transparent 55%),
+    linear-gradient(160deg, #081a28 0%, #0f2940 45%, #1a3344 100%);
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.hero-orb-a {
+  width: 280px;
+  height: 280px;
+  left: -5%;
+  top: 10%;
+  background: rgba(34, 211, 238, 0.35);
+  animation: float-a 14s ease-in-out infinite;
+}
+
+.hero-orb-b {
+  width: 360px;
+  height: 360px;
+  right: -8%;
+  top: 20%;
+  background: rgba(6, 182, 212, 0.28);
+  animation: float-b 18s ease-in-out infinite;
+}
+
+.hero-orb-c {
+  width: 200px;
+  height: 200px;
+  left: 40%;
+  bottom: 5%;
+  background: rgba(56, 189, 248, 0.22);
+  animation: float-c 12s ease-in-out infinite;
+}
+
+@keyframes float-a {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(30px, 20px) scale(1.08);
+  }
+}
+
+@keyframes float-b {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-24px, 32px) scale(1.05);
+  }
+}
+
+@keyframes float-c {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(16px, -20px);
+  }
+}
+
+.glass-card-interactive {
+  @apply rounded-2xl border backdrop-blur-xl transition-all duration-300;
+}
+
+.glass-card-interactive:hover {
+  box-shadow: 0 20px 50px rgba(15, 41, 64, 0.12);
+}
+
+.mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.logo-marquee {
+  animation: marquee 32s linear infinite;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-orb,
+  .logo-marquee {
+    animation: none;
+  }
+}
+
+.section-pad {
+  @apply px-4 py-20 sm:px-6 sm:py-24;
 }

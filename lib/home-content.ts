@@ -9,7 +9,7 @@ export const homeFaqs: ServiceFAQ[] = [
   {
     question: "Do you work with businesses outside Lahore?",
     answer:
-      "Yes. We’re based in Lahore and serve clients across Pakistan and overseas — remote discovery and delivery are standard.",
+      "Yes. We're based in Lahore and serve clients across Pakistan and overseas — remote discovery and delivery are standard.",
   },
   {
     question: "What does a free quote include?",
@@ -42,4 +42,22 @@ export const testimonials = [
     name: "[Placeholder client name]",
     role: "[Placeholder role, company]",
   },
+];
+
+/** PLACEHOLDER stats — replace with verified numbers only */
+export const statsBand = [
+  { value: "[PLACEHOLDER]", suffix: "+", label: "Projects shipped", note: "Edit in lib/home-content.ts" },
+  { value: "[90]", suffix: "+", label: "Lighthouse mobile target", note: "Performance-first builds" },
+  { value: "[PLACEHOLDER]", suffix: "", label: "Avg. WhatsApp reply", note: "Placeholder SLA" },
+  { value: "[11]", suffix: "", label: "Service lines", note: "Marketing + engineering" },
+];
+
+/** PLACEHOLDER logos — swap for approved client logos */
+export const logoStrip = [
+  { label: "[PLACEHOLDER LOGO]" },
+  { label: "[PLACEHOLDER LOGO]" },
+  { label: "TAAQ Solutions", real: true },
+  { label: "[PLACEHOLDER LOGO]" },
+  { label: "[PLACEHOLDER LOGO]" },
+  { label: "[PLACEHOLDER LOGO]" },
 ];

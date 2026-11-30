@@ -3,17 +3,38 @@ type SectionHeadingProps = {
   title: string;
   description?: string;
   align?: "left" | "center";
+  light?: boolean;
 };
 
-export function SectionHeading({ eyebrow, title, description, align = "left" }: SectionHeadingProps) {
+export function SectionHeading({
+  eyebrow,
+  title,
+  description,
+  align = "left",
+  light = false,
+}: SectionHeadingProps) {
   const alignClass = align === "center" ? "text-center mx-auto max-w-2xl" : "max-w-2xl";
   return (
-    <div className={`mb-10 ${alignClass}`}>
+    <div className={`mb-12 ${alignClass}`}>
       {eyebrow && (
-        <p className="text-accent-600 font-semibold text-sm uppercase tracking-wider mb-2">{eyebrow}</p>
+        <p
+          className={`mb-3 inline-block text-xs font-bold uppercase tracking-[0.2em] ${
+            light ? "text-accent-300" : "text-accent-600"
+          }`}
+        >
+          {eyebrow}
+        </p>
       )}
-      <h2 className="text-2xl sm:text-3xl font-bold text-brand-900 tracking-tight text-balance">{title}</h2>
-      {description && <p className="mt-3 text-brand-600 text-lg leading-relaxed">{description}</p>}
+      <h2
+        className={`font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl ${
+          light ? "text-white" : "text-brand-900"
+        }`}
+      >
+        {title}
+      </h2>
+      {description && (
+        <p className={`mt-4 text-lg leading-relaxed ${light ? "text-brand-200" : "text-brand-600"}`}>{description}</p>
+      )}
     </div>
   );
 }
