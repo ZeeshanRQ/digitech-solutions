@@ -31,6 +31,15 @@ Displayed avatars are 256×256 WebP (face-centred, Lanczos upscale + light sharp
 
 Additional owner-review candidates: `/opt/cursor/artifacts/candidate-<slug>-*.jpg|png`.
 
+## Testimonial card company logos
+
+| File | Company | Source |
+|------|---------|--------|
+| `public/images/clients/taaq-solutions.webp` | TAAQ Solutions | Existing client asset (TAAQ network) |
+| `public/images/testimonials/logos/arghavan.webp` | Arghavan | Header logo from [arghavan.com.pk](https://arghavan.com.pk/wp-content/uploads/2025/07/arghavan-logo.svg) |
+| `public/images/testimonials/logos/mint-solutions.webp` | Mint Solutions | WordPress site icon from [mintsols.com](https://mintsols.com/wp-content/uploads/2024/10/site-icon.png) — full `mintsols-logo-retina.svg` returns 406 to hotlinking bots |
+| `public/images/clients/enabling-solutions.webp` | Enabling Solutions | Existing client asset |
+
 ## Client logos (TAAQ Solutions network)
 
 Raster logos are WebP conversions of assets listed on [taaqsols.com](https://www.taaqsols.com) (partners / brands section). SVG marks are copied unchanged. Full list and source URLs: `lib/clients.ts`. Used on the Digitech homepage logo marquee with owner permission via the TAAQ Solutions relationship.

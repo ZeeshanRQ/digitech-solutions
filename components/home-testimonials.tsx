@@ -8,7 +8,7 @@ import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
 import { GlassCard } from "@/components/glass-card";
 import { Reveal } from "@/components/motion/reveal";
 import { TestimonialAvatar } from "@/components/testimonial-avatar";
-import { homeTestimonials, type Testimonial } from "@/lib/testimonials";
+import { homeTestimonials, testimonialLogoSrc, type Testimonial } from "@/lib/testimonials";
 
 export function HomeTestimonials() {
   return (
@@ -33,16 +33,28 @@ function TestimonialsCarousel() {
   );
 
   const [emblaRef, emblaApi] = useEmblaCarousel(
-    { loop: true, align: "start", skipSnaps: false, dragFree: false },
+    {
+      loop: true,
+      align: "start",
+      skipSnaps: false,
+      dragFree: false,
+      slidesToScroll: 1,
+      containScroll: "trimSnaps",
+    },
     [autoplay.current],
   );
 
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
   const [paused, setPaused] = useState(false);
 
-  const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
-  const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
+  const scrollPrev = useCallback(() => {
+    emblaApi?.scrollPrev();
+  }, [emblaApi]);
+
+  const scrollNext = useCallback(() => {
+    emblaApi?.scrollNext();
+  }, [emblaApi]);
+
   const scrollTo = useCallback((i: number) => emblaApi?.scrollTo(i), [emblaApi]);
 
   const onSelect = useCallback(() => {
@@ -52,7 +64,6 @@ function TestimonialsCarousel() {
 
   useEffect(() => {
     if (!emblaApi) return;
-    setScrollSnaps(emblaApi.scrollSnapList());
     onSelect();
     emblaApi.on("select", onSelect);
     emblaApi.on("reInit", onSelect);
@@ -61,6 +72,15 @@ function TestimonialsCarousel() {
       emblaApi.off("reInit", onSelect);
     };
   }, [emblaApi, onSelect]);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+    const ro = new ResizeObserver(() => emblaApi.reInit());
+    const node = emblaApi.rootNode();
+    if (node) ro.observe(node);
+    emblaApi.reInit();
+    return () => ro.disconnect();
+  }, [emblaApi]);
 
   const liveName = homeTestimonials[selectedIndex]?.name ?? "";
 
@@ -86,22 +106,24 @@ function TestimonialsCarousel() {
         }
       }}
     >
-      <div className="flex items-center gap-2 sm:gap-4">
+      <div className="flex items-stretch gap-2 sm:gap-4">
         <CarouselNavButton label="Previous testimonial" onClick={scrollPrev}>
           <ChevronLeft className="h-5 w-5" aria-hidden />
         </CarouselNavButton>
 
-        <div className="min-w-0 flex-1 overflow-hidden" ref={emblaRef}>
-          <ul className="-ml-4 flex items-stretch touch-pan-y">
-            {homeTestimonials.map((t, i) => (
-              <li
-                key={t.name}
-                className="flex min-w-0 flex-[0_0_100%] pl-4 sm:flex-[0_0_50%] xl:flex-[0_0_33.333%]"
-              >
-                <TestimonialCard testimonial={t} isActive={i === selectedIndex} />
-              </li>
-            ))}
-          </ul>
+        <div className="min-w-0 w-full flex-1 py-2">
+          <div className="@container overflow-hidden" ref={emblaRef}>
+            <ul className="flex items-stretch">
+              {homeTestimonials.map((t, i) => (
+                <li
+                  key={t.name}
+                  className="box-border min-w-0 shrink-0 grow-0 flex-[0_0_100cqw] pl-4 pr-1 @[28rem]:flex-[0_0_50cqw] @[60rem]:flex-[0_0_33.333cqw]"
+                >
+                  <TestimonialCard testimonial={t} isActive={i === selectedIndex} />
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         <CarouselNavButton label="Next testimonial" onClick={scrollNext}>
@@ -114,13 +136,13 @@ function TestimonialsCarousel() {
       </p>
 
       <div className="mt-6 flex justify-center gap-2" role="tablist" aria-label="Testimonial slides">
-        {scrollSnaps.map((_, i) => (
+        {homeTestimonials.map((t, i) => (
           <button
-            key={i}
+            key={t.name}
             type="button"
             role="tab"
             aria-selected={i === selectedIndex}
-            aria-label={`Go to testimonial ${i + 1}`}
+            aria-label={`Go to testimonial ${i + 1}: ${t.name}`}
             onClick={() => scrollTo(i)}
             className={`h-2.5 rounded-full transition-all duration-300 ${
               i === selectedIndex ? "w-8 bg-accent-500" : "w-2.5 bg-brand-300 hover:bg-accent-400"
@@ -146,7 +168,7 @@ function CarouselNavButton({
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-accent-300/50 bg-white text-accent-700 shadow-sm transition hover:border-accent-500 hover:bg-accent-50 hover:text-accent-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500 sm:h-11 sm:w-11"
+      className="z-[1] flex h-10 w-10 shrink-0 items-center justify-center self-center rounded-full border border-accent-300/50 bg-white text-accent-700 shadow-sm transition hover:border-accent-500 hover:bg-accent-50 hover:text-accent-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500 sm:h-11 sm:w-11"
     >
       {children}
     </button>
@@ -156,8 +178,11 @@ function CarouselNavButton({
 function TestimonialCard({ testimonial: t, isActive }: { testimonial: Testimonial; isActive?: boolean }) {
   return (
     <GlassCard
+      hover={false}
       className={`group flex h-full min-h-[18.5rem] flex-col p-7 !bg-white/95 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent-500/10 ${
-        isActive ? "scale-[1.02] border-accent-400/40 ring-2 ring-accent-400/25 shadow-md" : "border-brand-100/80"
+        isActive
+          ? "border-accent-400/40 ring-2 ring-accent-400/25 shadow-md"
+          : "border-brand-100/80"
       }`}
     >
       <Quote className="h-10 w-10 text-accent-400/90" strokeWidth={1.5} aria-hidden />
@@ -182,13 +207,13 @@ function TestimonialCard({ testimonial: t, isActive }: { testimonial: Testimonia
           ) : null}
         </div>
         {t.logoFile ? (
-          <div className="relative h-9 w-16 shrink-0">
+          <div className="relative flex h-9 w-16 shrink-0 items-center justify-end">
             <Image
-              src={`/images/clients/${t.logoFile}`}
+              src={testimonialLogoSrc(t.logoFile)}
               alt=""
               width={64}
               height={36}
-              className="max-h-9 w-auto object-contain opacity-80 grayscale transition group-hover:grayscale-0"
+              className="max-h-9 w-auto max-w-16 object-contain opacity-80 grayscale transition group-hover:grayscale-0"
             />
           </div>
         ) : null}

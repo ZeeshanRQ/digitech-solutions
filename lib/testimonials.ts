@@ -21,7 +21,7 @@ export const taaqTestimonial: Testimonial = {
   url: "https://www.taaqsols.com",
   // Owner-confirmed (Facebook). No higher-res public source found — upscaled from 62×62; fallback: ahmed-raza-fallback.webp
   photo: "/images/testimonials/ahmed-raza.webp",
-  logoFile: "taaq-solutions.webp",
+  logoFile: "clients/taaq-solutions.webp",
 };
 
 /** Shown on the home hero glass card */
@@ -36,6 +36,7 @@ export const homeTestimonials: Testimonial[] = [
     role: "Founder",
     company: "Arghavan",
     url: "https://www.arghavan.com.pk",
+    logoFile: "testimonials/logos/arghavan.webp",
   },
   {
     quote:
@@ -46,6 +47,7 @@ export const homeTestimonials: Testimonial[] = [
     url: "https://www.mintsols.com",
     // Hi-res: https://unavatar.io/linkedin/imranadnan (200×200, matches owner LinkedIn). Fallback: imran-adnan-fallback.webp (145×146 owner crop)
     photo: "/images/testimonials/imran-adnan.webp",
+    logoFile: "testimonials/logos/mint-solutions.webp",
   },
   {
     quote:
@@ -56,12 +58,17 @@ export const homeTestimonials: Testimonial[] = [
     url: "https://www.e-sols.com",
     // Hi-res: https://unavatar.io/linkedin/rehan-adnan-qureshi-25062416 (200×200, navy suit / arms crossed). Fallback: rehan-adnan-fallback.webp
     photo: "/images/testimonials/rehan-adnan.webp",
-    logoFile: "enabling-solutions.webp",
+    logoFile: "clients/enabling-solutions.webp",
   },
 ];
 
 export function formatTestimonialAttribution(t: Testimonial): string {
   return `— ${t.name}, ${t.role}, ${t.company}`;
+}
+
+/** `clients/foo.webp` or `testimonials/logos/foo.webp` (path relative to `public/images/`). */
+export function testimonialLogoSrc(logoFile: string): string {
+  return `/images/${logoFile}`;
 }
 
 export function testimonialInitials(name: string): string {
