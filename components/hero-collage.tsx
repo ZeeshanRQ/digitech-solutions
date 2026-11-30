@@ -15,7 +15,7 @@ export function HeroCollage() {
 
   return (
     <div className="relative w-full">
-      <div className="relative mx-auto min-h-[22rem] max-w-6xl sm:min-h-[28rem] lg:min-h-[34rem]">
+      <div className="relative mx-auto min-h-[20rem] max-w-6xl sm:min-h-[24rem] lg:min-h-[22rem]">
         <HeroCurves className="z-0 opacity-80" />
 
         {/* Mobile & tablet: horizontal swipe */}
@@ -28,7 +28,7 @@ export function HeroCollage() {
         </ul>
 
         {/* Desktop: staggered absolute collage */}
-        <ul className="relative z-10 hidden h-full min-h-[34rem] lg:block">
+        <ul className="relative z-10 hidden h-full min-h-[22rem] lg:block">
           {heroCollageTiles.map((tile) => (
             <li key={tile.id} className={`absolute w-[24%] ${tile.desktopClass}`}>
               <CollageTile tile={tile} animate={animate} floatDelay={tile.floatDelay} floatY={tile.floatY} priority={tile.id === "boardroom"} />
