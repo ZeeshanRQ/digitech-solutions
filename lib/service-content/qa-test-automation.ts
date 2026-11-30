@@ -2,7 +2,7 @@ import type { ServiceExtendedContent } from "./types";
 import { pricingFaqAnswer } from "./shared";
 
 export const serviceContent: ServiceExtendedContent = {
-  seoTitle: "QA & Test Automation Services",
+  seoTitle: "QA & Test Automation in Lahore",
   metaDescription:
     "QA and test automation from Lahore: manual testing, Playwright and Cypress suites, API checks and CI pipelines for confident software releases.",
   overviewParagraphs: [

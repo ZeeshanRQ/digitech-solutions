@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { getServiceBySlug, services } from "@/lib/services";
+import { getServiceContent } from "@/lib/service-content";
 import { buildMetadata } from "@/lib/metadata";
 import { ServicePageLayout } from "@/components/service-page-layout";
 
@@ -10,10 +11,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/services/[slug]">) {
   const { slug } = await params;
   const service = getServiceBySlug(slug);
-  if (!service) return {};
+  const content = getServiceContent(slug);
+  if (!service || !content) return {};
   return buildMetadata({
-    title: service.title,
-    description: service.metaDescription,
+    title: content.seoTitle,
+    description: content.metaDescription,
     path: `/services/${slug}`,
   });
 }

@@ -1,0 +1,192 @@
+"use client";
+
+import Link from "next/link";
+import { AlertTriangle, CheckCircle2, Users } from "lucide-react";
+import type { ServiceExtendedContent } from "@/lib/service-content/types";
+import { getServiceBySlug } from "@/lib/services";
+import { Reveal } from "@/components/motion/reveal";
+import { SectionHeading } from "@/components/section-heading";
+import { FaqList } from "@/components/faq-list";
+import { GlassCard } from "@/components/glass-card";
+
+type ServiceLongFormProps = {
+  content: ServiceExtendedContent;
+};
+
+export function ServiceLongForm({ content }: ServiceLongFormProps) {
+  const related = content.relatedSlugs
+    .map((slug) => getServiceBySlug(slug))
+    .filter((s): s is NonNullable<typeof s> => Boolean(s));
+
+  return (
+  <>
+    <section className="section-pad mx-auto max-w-6xl">
+      <Reveal>
+        <h2 className="font-display text-2xl font-bold tracking-tight text-brand-900 sm:text-3xl">
+          In-depth overview
+        </h2>
+      </Reveal>
+      <Reveal className="mt-6 max-w-3xl space-y-4 text-base leading-relaxed text-brand-700 sm:text-lg">
+        {content.overviewParagraphs.map((para) => (
+          <p key={para.slice(0, 48)}>{para}</p>
+        ))}
+      </Reveal>
+    </section>
+
+    <section className="border-y border-brand-100 bg-gradient-to-b from-brand-50 to-white">
+      <div className="section-pad mx-auto max-w-6xl">
+        <Reveal>
+          <SectionHeading
+            title="Who it's for"
+            description="Teams and situations where this service makes the most difference."
+          />
+        </Reveal>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {content.whoItsFor.map((card, i) => (
+            <Reveal key={card.title} delay={i * 0.04}>
+              <li className="h-full">
+                <GlassCard className="flex h-full flex-col gap-3 p-6 !bg-white/95">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent-500/15 text-accent-700">
+                    <Users className="h-5 w-5" aria-hidden />
+                  </span>
+                  <h3 className="font-display text-base font-bold text-brand-900">{card.title}</h3>
+                  <p className="text-sm leading-relaxed text-brand-600">{card.description}</p>
+                </GlassCard>
+              </li>
+            </Reveal>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section className="section-pad mx-auto max-w-6xl">
+      <Reveal>
+        <SectionHeading title="What's included" description="Deliverables you receive, documented and handed over clearly." />
+      </Reveal>
+      <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+        {content.deliverables.map((item, i) => (
+          <Reveal key={item.title} delay={i * 0.03}>
+            <li>
+              <GlassCard className="h-full p-6 !bg-white/90">
+                <h3 className="font-display text-base font-bold text-brand-900">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-brand-600">{item.description}</p>
+              </GlassCard>
+            </li>
+          </Reveal>
+        ))}
+      </ul>
+    </section>
+
+    <section className="border-y border-accent-200/25 bg-gradient-to-b from-[#eaf8fa] via-white to-brand-50">
+      <div className="section-pad mx-auto max-w-6xl">
+        <Reveal>
+          <SectionHeading title="Tools & platforms we use" description="Logo-free list — we configure what fits your stack." align="center" />
+        </Reveal>
+        <ul className="mt-8 flex flex-wrap justify-center gap-2">
+          {content.tools.map((tool) => (
+            <li
+              key={tool}
+              className="rounded-full border border-brand-200 bg-white px-4 py-2 text-sm font-semibold text-brand-800 shadow-sm"
+            >
+              {tool}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section className="section-pad mx-auto max-w-6xl">
+      <Reveal>
+        <SectionHeading title="Our process" description="How we run the engagement from first call to handover." align="center" />
+      </Reveal>
+      <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {content.process.map((step, i) => (
+          <Reveal key={step.step} delay={i * 0.04}>
+            <li>
+              <GlassCard className="h-full p-6 !bg-white/90">
+                <span className="font-mono text-sm font-bold text-accent-600">{step.step}</span>
+                <h3 className="font-display mt-2 text-lg font-bold text-brand-900">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-brand-600">{step.description}</p>
+              </GlassCard>
+            </li>
+          </Reveal>
+        ))}
+      </ol>
+    </section>
+
+    <section className="border-y border-brand-100 bg-white">
+      <div className="section-pad mx-auto max-w-6xl">
+        <Reveal>
+          <SectionHeading title="Benefits & outcomes" description="What improves when the work is done properly — without inflated promises." />
+        </Reveal>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {content.benefits.map((item, i) => (
+            <Reveal key={item.title} delay={i * 0.03}>
+              <li>
+                <GlassCard className="flex h-full gap-3 p-5 !bg-white/95">
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-accent-600" aria-hidden />
+                  <div>
+                    <h3 className="font-display text-sm font-bold text-brand-900">{item.title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-brand-600">{item.description}</p>
+                  </div>
+                </GlassCard>
+              </li>
+            </Reveal>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section className="section-pad mx-auto max-w-6xl">
+      <Reveal>
+        <SectionHeading title="Common mistakes we help you avoid" />
+      </Reveal>
+      <ul className="mt-8 space-y-4">
+        {content.mistakes.map((item, i) => (
+          <Reveal key={item.title} delay={i * 0.03}>
+            <li>
+              <GlassCard className="flex gap-4 p-5 !bg-brand-50/80">
+                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" aria-hidden />
+                <div>
+                  <h3 className="font-display text-base font-bold text-brand-900">{item.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-brand-600">{item.description}</p>
+                </div>
+              </GlassCard>
+            </li>
+          </Reveal>
+        ))}
+      </ul>
+    </section>
+
+    <section className="border-y border-brand-100 bg-gradient-to-b from-brand-50 to-white">
+      <div className="section-pad mx-auto max-w-3xl">
+        <Reveal>
+          <SectionHeading title="FAQs" align="center" description="Answers to questions we hear on discovery calls." />
+        </Reveal>
+        <div className="mt-8">
+          <FaqList items={content.faqs} />
+        </div>
+      </div>
+    </section>
+
+    <section className="section-pad mx-auto max-w-6xl">
+      <Reveal>
+        <SectionHeading title="Related services" description="Other ways we can support your marketing and product." />
+      </Reveal>
+      <ul className="mt-6 grid gap-4 sm:grid-cols-3">
+        {related.map((s) => (
+          <li key={s.slug}>
+            <Link
+              href={`/services/${s.slug}`}
+              className="block rounded-2xl border border-brand-100 bg-white p-5 text-sm font-semibold text-brand-800 shadow-sm transition hover:border-accent-300 hover:text-accent-700"
+            >
+              {s.title}
+              <span className="mt-2 block text-xs font-normal text-brand-500 line-clamp-2">{s.shortDescription}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </>
+  );
+}

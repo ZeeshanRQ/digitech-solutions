@@ -1,31 +1,45 @@
 import Link from "next/link";
 import type { ServiceDetail } from "@/lib/types";
 import { siteConfig } from "@/lib/site-config";
-import { serviceJsonLd, faqJsonLd } from "@/lib/json-ld";
+import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from "@/lib/json-ld";
 import { serviceIconBySlug } from "@/lib/service-icons";
+import { getServiceContent } from "@/lib/service-content";
 import { Layers } from "lucide-react";
 import { JsonLd } from "./json-ld";
-import { SectionHeading } from "./section-heading";
-import { FaqList } from "./faq-list";
 import { CtaButton } from "./cta-button";
 import { HeroMesh } from "./decor/hero-mesh";
 import { FlowLines } from "./decor/flow-lines";
-import { GlassCard } from "./glass-card";
 import { SiteImage } from "./ui/site-image";
 import { serviceHubImages } from "@/lib/media";
+import { ServiceLongForm } from "./service-long-form";
+import { notFound } from "next/navigation";
 
 type ServicePageLayoutProps = {
   service: ServiceDetail;
 };
 
 export function ServicePageLayout({ service }: ServicePageLayoutProps) {
+  const content = getServiceContent(service.slug);
+  if (!content) notFound();
+
   const url = `${siteConfig.url}/services/${service.slug}`;
   const Icon = serviceIconBySlug[service.slug] ?? Layers;
   const headerImage = serviceHubImages[service.slug];
+  const description = content.metaDescription;
 
   return (
     <>
-      <JsonLd data={[serviceJsonLd(service.title, service.metaDescription, url), faqJsonLd(service.faqs)]} />
+      <JsonLd
+        data={[
+          serviceJsonLd(service.title, description, url),
+          faqJsonLd(content.faqs),
+          breadcrumbJsonLd([
+            { name: "Home", url: siteConfig.url },
+            { name: "Services", url: `${siteConfig.url}/services` },
+            { name: service.title, url },
+          ]),
+        ]}
+      />
       <section className="relative overflow-hidden text-white">
         <div className="absolute inset-0 bg-brand-950" />
         <HeroMesh />
@@ -33,31 +47,7 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
         <ServiceHeroGrid service={service} Icon={Icon} headerImage={headerImage} />
       </section>
 
-      <section className="section-pad mx-auto max-w-6xl">
-        <div className="grid gap-10 lg:grid-cols-2">
-          <OverviewBlock service={service} />
-          <GlassCard className="p-7 !bg-white/90">
-            <SectionHeading title="What's included" />
-            <ul className="space-y-3 -mt-4">
-              {service.includes.map((item) => (
-                <li key={item} className="flex gap-3 text-brand-700">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-500" aria-hidden />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </GlassCard>
-        </div>
-      </section>
-
-      <section className="border-y border-brand-100 bg-gradient-to-b from-brand-50 to-white">
-        <ProcessBlock service={service} />
-      </section>
-
-      <section className="section-pad mx-auto max-w-3xl">
-        <SectionHeading title="FAQs" align="center" />
-        <FaqList items={service.faqs} />
-      </section>
+      <ServiceLongForm content={content} />
 
       <section className="relative overflow-hidden text-white">
         <div className="absolute inset-0 bg-brand-950" />
@@ -116,9 +106,7 @@ function ServiceHeroGrid({
           </CtaButton>
         </div>
       </div>
-      {headerImage && (
-        <ServiceHeroImage headerImage={headerImage} />
-      )}
+      {headerImage ? <ServiceHeroImage headerImage={headerImage} /> : null}
     </div>
   );
 }
@@ -129,38 +117,6 @@ function ServiceHeroImage({ headerImage }: { headerImage: (typeof serviceHubImag
       <div className="relative aspect-[4/3] w-full">
         <SiteImage image={headerImage} priority fill sizes="(max-width: 1024px) 100vw, 480px" />
       </div>
-    </div>
-  );
-}
-
-function OverviewBlock({ service }: { service: ServiceDetail }) {
-  return (
-    <div>
-      <SectionHeading title="Overview" />
-      <p className="-mt-6 text-lg leading-relaxed text-brand-700">{service.overview}</p>
-    </div>
-  );
-}
-
-function ProcessBlock({ service }: { service: ServiceDetail }) {
-  return (
-    <div className="section-pad mx-auto max-w-6xl">
-      <SectionHeading
-        title="Our process"
-        description="The same disciplined flow for marketing and engineering engagements."
-        align="center"
-      />
-      <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {service.process.map((step) => (
-          <li key={step.step}>
-            <GlassCard className="h-full p-5 !bg-white/90">
-              <span className="font-mono text-sm font-bold text-accent-600">{step.step}</span>
-              <h3 className="font-display mt-2 font-bold text-brand-900">{step.title}</h3>
-              <p className="mt-2 text-sm text-brand-600">{step.description}</p>
-            </GlassCard>
-          </li>
-        ))}
-      </ol>
     </div>
   );
 }

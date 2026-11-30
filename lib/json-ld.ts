@@ -31,12 +31,28 @@ export function serviceJsonLd(name: string, description: string, url: string) {
     name,
     description,
     provider: {
-      "@type": "LocalBusiness",
+      "@type": "Organization",
       name: siteConfig.name,
       url: siteConfig.url,
     },
-    areaServed: "Lahore, Pakistan",
+    areaServed: [
+      { "@type": "Country", name: "Pakistan" },
+      { "@type": "Place", name: "Worldwide" },
+    ],
     url,
+  };
+}
+
+export function breadcrumbJsonLd(items: { name: string; url: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      item: item.url,
+    })),
   };
 }
 
