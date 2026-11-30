@@ -17,8 +17,8 @@ export const homeFaqs: ServiceFAQ[] = [
       "A short call or WhatsApp thread, a written scope outline, timeline, and a custom quote. No obligation.",
   },
   {
-    question: "Are your prices final?",
+    question: "How do you price projects?",
     answer:
-      "We quote after discovery — no fixed public price list. Your quote depends on scope and engagement model.",
+      "Every quote is custom after discovery — we do not publish fixed prices. Your proposal reflects scope, deliverables, and the engagement model (project, retainer, or team) you choose.",
   },
 ];

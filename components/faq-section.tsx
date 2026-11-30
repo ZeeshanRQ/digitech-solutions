@@ -9,12 +9,22 @@ import { CtaButton } from "@/components/cta-button";
 
 type FaqSectionProps = {
   subject: string;
+  /** Overrides default “Questions about {subject}” heading */
+  title?: string;
   intro?: string;
   items: ServiceFAQ[];
   id?: string;
+  className?: string;
 };
 
-export function FaqSection({ subject, intro, items, id = "faq-section" }: FaqSectionProps) {
+export function FaqSection({
+  subject,
+  title,
+  intro,
+  items,
+  id = "faq-section",
+  className = "",
+}: FaqSectionProps) {
   const [openIndex, setOpenIndex] = useState(0);
 
   const defaultIntro =
@@ -22,12 +32,12 @@ export function FaqSection({ subject, intro, items, id = "faq-section" }: FaqSec
     "Straight answers from how we scope work, communicate, and hand projects over — without a sales script.";
 
   return (
-    <section id={id} className="section-pad mx-auto max-w-6xl px-4 sm:px-6">
+    <section id={id} className={`section-pad mx-auto max-w-6xl px-4 sm:px-6 ${className}`.trim()}>
       <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-12">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <p className="text-xs font-bold uppercase tracking-widest text-accent-600">FAQs</p>
           <h2 className="font-display mt-2 text-2xl font-bold tracking-tight text-brand-900 sm:text-3xl">
-            Questions about {subject}
+            {title ?? `Questions about ${subject}`}
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-brand-600 sm:text-base">{defaultIntro}</p>
           <div className="mt-6 rounded-2xl border border-brand-100 bg-white p-5 shadow-sm ring-1 ring-brand-100/80">

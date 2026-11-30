@@ -1,5 +1,4 @@
-import { SectionHeading } from "@/components/section-heading";
-import { FaqList } from "@/components/faq-list";
+import { FaqSection } from "@/components/faq-section";
 import { HomeHowWeWorkTeaser } from "@/components/home-how-we-work-teaser";
 import { JsonLd } from "@/components/json-ld";
 import { faqJsonLd } from "@/lib/json-ld";
@@ -13,7 +12,6 @@ import { StatsBand } from "@/components/stats-band";
 import { LogoStrip } from "@/components/logo-strip";
 import { HomeServicesSection } from "@/components/home-services-section";
 import { HomeWhyChoose } from "@/components/home-why-choose";
-import { Reveal } from "@/components/motion/reveal";
 import { HomeProcessSteps } from "@/components/home-process-steps";
 import { HomeFeaturedCaseStudy } from "@/components/home-featured-case-study";
 
@@ -44,14 +42,15 @@ export default function HomePage() {
 
       <HomeHowWeWorkTeaser />
 
-      <section className="section-pad mx-auto max-w-3xl">
-        <Reveal>
-          <SectionHeading title="Frequently asked questions" align="center" />
-        </Reveal>
-        <Reveal delay={0.05}>
-          <FaqList items={homeFaqs} />
-        </Reveal>
-      </section>
+      <div className="border-t border-brand-100 bg-gradient-to-b from-brand-50/80 to-white">
+        <FaqSection
+          id="home-faq"
+          title="Questions businesses ask us"
+          subject="working with Digitech"
+          intro="Straight answers on how we quote, deliver, and support marketing and software work — without a fixed public price list."
+          items={homeFaqs}
+        />
+      </div>
     </>
   );
 }

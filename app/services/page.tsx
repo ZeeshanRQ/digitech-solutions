@@ -4,9 +4,11 @@ import { SectionHeading } from "@/components/section-heading";
 import { ServicesPageHero } from "@/components/services-page-hero";
 import { ServicesIndexCard } from "@/components/services-index-card";
 import { HomeProcessSteps } from "@/components/home-process-steps";
-import { FaqList } from "@/components/faq-list";
 import { servicesPageFaqs } from "@/lib/services-page-content";
 import { Reveal } from "@/components/motion/reveal";
+import { FaqSection } from "@/components/faq-section";
+import { JsonLd } from "@/components/json-ld";
+import { faqJsonLd } from "@/lib/json-ld";
 
 export const metadata = buildMetadata({
   title: "Services",
@@ -18,6 +20,7 @@ export const metadata = buildMetadata({
 export default function ServicesIndexPage() {
   return (
     <>
+      <JsonLd data={faqJsonLd(servicesPageFaqs)} />
       <ServicesPageHero />
 
       <section className="section-pad mx-auto max-w-6xl space-y-14">
@@ -59,14 +62,9 @@ export default function ServicesIndexPage() {
         <HomeProcessSteps compact />
       </div>
 
-      <section className="section-pad mx-auto max-w-3xl">
-        <Reveal>
-          <SectionHeading title="Services FAQ" align="center" />
-        </Reveal>
-        <Reveal delay={0.05}>
-          <FaqList items={servicesPageFaqs} />
-        </Reveal>
-      </section>
+      <div className="border-t border-brand-100 bg-white">
+        <FaqSection id="services-faq" subject="our services" items={servicesPageFaqs} />
+      </div>
     </>
   );
 }

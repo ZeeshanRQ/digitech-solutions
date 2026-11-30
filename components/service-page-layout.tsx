@@ -47,7 +47,7 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
         <ServiceHeroGrid service={service} Icon={Icon} headerImage={headerImage} />
       </section>
 
-      <ServiceLongForm content={content} serviceName={service.title} />
+      <ServiceLongForm content={content} serviceName={service.title} serviceSlug={service.slug} />
 
       <section className="relative overflow-hidden text-white">
         <div className="absolute inset-0 bg-brand-950" />

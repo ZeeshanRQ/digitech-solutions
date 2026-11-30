@@ -12,9 +12,10 @@ import { GlassCard } from "@/components/glass-card";
 type ServiceLongFormProps = {
   content: ServiceExtendedContent;
   serviceName: string;
+  serviceSlug: string;
 };
 
-export function ServiceLongForm({ content, serviceName }: ServiceLongFormProps) {
+export function ServiceLongForm({ content, serviceName, serviceSlug }: ServiceLongFormProps) {
   const related = content.relatedSlugs
     .map((slug) => getServiceBySlug(slug))
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
@@ -160,7 +161,11 @@ export function ServiceLongForm({ content, serviceName }: ServiceLongFormProps) 
     </section>
 
     <section className="border-y border-brand-100 bg-gradient-to-b from-brand-50 to-white">
-      <FaqSection subject={serviceName.toLowerCase()} items={content.faqs} />
+      <FaqSection
+        id={`service-${serviceSlug}-faq`}
+        subject={serviceName.toLowerCase()}
+        items={content.faqs}
+      />
     </section>
 
     <section className="section-pad mx-auto max-w-6xl">
