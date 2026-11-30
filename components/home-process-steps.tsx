@@ -5,6 +5,8 @@ import { ClipboardList, Code2, MessageCircle, TrendingUp } from "lucide-react";
 import { GlassCard } from "@/components/glass-card";
 import { SectionHeading } from "@/components/section-heading";
 import { Reveal } from "@/components/motion/reveal";
+import { SiteImage } from "@/components/ui/site-image";
+import { sectionPhotos } from "@/lib/media";
 
 const steps: { num: string; title: string; description: string; icon: LucideIcon }[] = [
   { num: "01", title: "Free quote", description: "Tell us your goal on WhatsApp or the contact form.", icon: MessageCircle },
@@ -16,9 +18,23 @@ const steps: { num: string; title: string; description: string; icon: LucideIcon
 export function HomeProcessSteps() {
   return (
     <section className="section-pad mx-auto max-w-6xl">
-      <Reveal>
-        <SectionHeading title="How we work" description="Simple steps — from WhatsApp hello to measurable results." />
-      </Reveal>
+      <div className="grid gap-6 lg:grid-cols-[3fr_2fr] lg:items-center lg:gap-8">
+        <Reveal>
+          <div className="[&>div]:mb-0">
+            <SectionHeading title="How we work" description="Simple steps — from WhatsApp hello to measurable results." />
+          </div>
+        </Reveal>
+        <Reveal delay={0.05}>
+          <div className="relative h-[200px] w-full overflow-hidden rounded-2xl shadow-lg shadow-brand-900/10 ring-1 ring-brand-100 lg:h-[260px] lg:max-h-[260px]">
+            <SiteImage
+              image={sectionPhotos.process}
+              fill
+              sizes="(max-width: 1024px) 100vw, 40vw"
+              className="object-cover"
+            />
+          </div>
+        </Reveal>
+      </div>
 
       <ol className="relative mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
         {/* Desktop connector — dotted gradient line through card centers */}
