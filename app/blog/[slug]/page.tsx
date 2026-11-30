@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { blogPosts, getPostBySlug } from "@/lib/blog-posts";
+import { blogPosts, getPostBySlug, type BlogPost } from "@/lib/blog-posts";
 import { buildMetadata } from "@/lib/metadata";
 import { CtaButton } from "@/components/cta-button";
+import { blogCovers, type SiteImage } from "@/lib/media";
+import { SiteImage as SiteImageComponent } from "@/components/ui/site-image";
 
 export function generateStaticParams() {
   return blogPosts.map((p) => ({ slug: p.slug }));
@@ -38,27 +40,46 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) notFound();
+  const cover = blogCovers[slug];
 
   return (
     <>
-      <section className="bg-brand-50 border-b border-brand-100">
+      {cover && <BlogCoverHero cover={cover} />}
+      <section className="border-b border-brand-100 bg-brand-50">
         <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-          <Link href="/blog" className="text-sm text-accent-600 font-medium hover:underline">
+          <Link href="/blog" className="text-sm font-medium text-accent-600 hover:underline">
             ← Blog
           </Link>
-          <time dateTime={post.publishedAt} className="block mt-4 text-sm text-brand-500">
-            {post.publishedAt} · {post.readMinutes} min read
-          </time>
-          <h1 className="mt-2 text-3xl font-bold text-brand-900 tracking-tight">{post.title}</h1>
-          <p className="mt-3 text-lg text-brand-600">{post.excerpt}</p>
+          <ArticleMeta post={post} />
         </div>
       </section>
-      <article className="mx-auto max-w-3xl px-4 py-10 sm:px-6 space-y-4">
+      <article className="mx-auto max-w-3xl space-y-4 px-4 py-10 sm:px-6">
         {post.body.map((block, i) => renderParagraph(block, i))}
-        <div className="pt-8 border-t border-brand-100">
+        <div className="border-t border-brand-100 pt-8">
           <CtaButton />
         </div>
       </article>
+    </>
+  );
+}
+
+function BlogCoverHero({ cover }: { cover: SiteImage }) {
+  return (
+    <div className="relative aspect-[1.91/1] max-h-[22rem] w-full overflow-hidden bg-brand-950">
+      <SiteImageComponent image={cover} priority fill sizes="100vw" className="object-cover opacity-90" />
+      <div className="absolute inset-0 bg-gradient-to-t from-brand-950/70 to-transparent" aria-hidden />
+    </div>
+  );
+}
+
+function ArticleMeta({ post }: { post: BlogPost }) {
+  return (
+    <>
+      <time dateTime={post.publishedAt} className="mt-4 block text-sm text-brand-500">
+        {post.publishedAt} · {post.readMinutes} min read
+      </time>
+      <h1 className="font-display mt-2 text-3xl font-bold tracking-tight text-brand-900">{post.title}</h1>
+      <p className="mt-3 text-lg text-brand-600">{post.excerpt}</p>
     </>
   );
 }

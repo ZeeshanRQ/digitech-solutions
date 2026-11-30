@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { caseStudies, getCaseStudyBySlug } from "@/lib/case-studies";
 import { buildMetadata } from "@/lib/metadata";
 import { CtaButton } from "@/components/cta-button";
+import { caseCovers } from "@/lib/media";
+import { SiteImage } from "@/components/ui/site-image";
 
 export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
@@ -23,9 +25,16 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
   const { slug } = await params;
   const study = getCaseStudyBySlug(slug);
   if (!study) notFound();
+  const cover = caseCovers[slug];
 
   return (
     <>
+      {cover && (
+        <div className="relative aspect-[21/9] max-h-80 w-full bg-brand-950">
+          <SiteImage image={cover} priority fill sizes="100vw" />
+          <div className="absolute inset-0 bg-brand-950/50" aria-hidden />
+        </div>
+      )}
       <section className="bg-brand-900 text-white">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
           <Link href="/portfolio" className="text-sm text-accent-300 hover:text-accent-200">

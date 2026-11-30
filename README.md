@@ -45,6 +45,12 @@ Serve the export locally:
 npx serve out
 ```
 
+## Images & credits
+
+Photography lives in `public/images/` (WebP). Paths and alt text are in `lib/media.ts`. **AI-generated** hero/about shots vs **Unsplash/Pexels** stock are listed in **`CREDITS.md`**.
+
+To re-download stock assets: `bash scripts/download-photos.sh` (then fix any 404s per CREDITS).
+
 ## Edit contact & business info
 
 All launch-critical placeholders live in **`lib/site-config.ts`**:

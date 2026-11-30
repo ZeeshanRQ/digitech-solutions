@@ -1,0 +1,54 @@
+# Image credits
+
+All imagery is stored under `public/images/` as WebP. Replace or regenerate assets when you have official team photography.
+
+## AI-generated (Cursor image generation)
+
+Created November 2025 for Digitech Solutions. **Not photographs of real people or locations** — synthetic editorial-style images tuned for natural lighting and South Asian / Lahore office aesthetics. Review before public launch.
+
+| File | Used on | creditId |
+|------|---------|----------|
+| `public/images/hero/collaboration-primary.webp` | Home hero (primary portrait) | `hero-collaboration-primary` |
+| `public/images/hero/collaboration-secondary.webp` | Home hero (offset portrait) | `hero-collaboration-secondary` |
+| `public/images/about/team-meeting.webp` | About hero | `about-team-meeting` |
+| `public/images/about/workspace.webp` | About — workspace section | `about-workspace` |
+
+## Unsplash License
+
+[Unsplash License](https://unsplash.com/license) — free use with optional attribution appreciated.
+
+| File | creditId | Photographer | Source page |
+|------|----------|--------------|-------------|
+| `public/images/sections/why-us-team.webp` | `section-why-us` | Alexis Brown | https://unsplash.com/photos/people-sitting-down-near-table-with-assorted-laptop-computers-WEWTGkPUYZo |
+| `public/images/sections/process-workspace.webp` | `section-process` | krakenimages | https://unsplash.com/photos/person-in-black-long-sleeve-shirt-sitting-beside-woman-in-gray-long-sleeve-shirt-376KNIQpy0U |
+| `public/images/services/digital-marketing.webp` | `service-digital-marketing` | Carlos Muza | https://unsplash.com/photos/turned-on-gray-laptop-computer-QkFwdM4OLeE |
+| `public/images/services/website-design.webp` | `service-website-design` | Olia Gozha | https://unsplash.com/photos/person-using-macintosh-desk-Ihs1tj9-rGU |
+| `public/images/services/branding.webp` | `service-branding` | Andrew Neel | https://unsplash.com/photos/person-holding-iphone-6-in-focus-photography-TLRzJ0RHmvo |
+| `public/images/services/custom-apps.webp` | `service-custom-apps` | Danial Iglesias | https://unsplash.com/photos/silver-macbook-pro-on-white-table-b2H7sdDa2Bc |
+| `public/images/services/qa-automation.webp` | `service-qa-automation` | Markus Winkler | https://unsplash.com/photos/woman-in-black-jacket-sitting-on-chair-in-front-of-computer-IS5RAfg6itc |
+| `public/images/services/ai-chatbots.webp` | `service-ai-chatbots` | Levart_Photographer | https://unsplash.com/photos/an-image-of-a-brain-with-a-bunch-of-different-things-on-it-91GH0URXy7c |
+| `public/images/services/api-backend.webp` | `service-api-backend` | Markus Winkler | https://unsplash.com/photos/black-computer-keyboard-on-white-table-nSqDg_5Un2o |
+| `public/images/blog/local-seo-cover.webp` | `blog-local-seo` | Benjamin Child | https://unsplash.com/photos/low-angle-photo-of-city-expressway-at-night--feRVLux-Ew |
+
+## Pexels License
+
+[Pexels License](https://www.pexels.com/license/) — free use, no attribution required.
+
+| File | creditId | Photographer | Source page |
+|------|----------|--------------|-------------|
+| `public/images/services/social-media.webp` | `service-social-media` | Kaboompics.com | https://www.pexels.com/photo/social-media-icons-267350/ |
+| `public/images/services/seo.webp` | `service-seo` | Kaboompics.com | https://www.pexels.com/photo/person-using-macbook-pro-on-white-table-265087/ |
+| `public/images/services/graphic-design.webp` | `service-graphic-design` | Alejandro Escamilla | https://www.pexels.com/photo/turned-off-macbook-196644/ |
+| `public/images/services/content-writing.webp` | `service-content-writing` | picjumbo.com | https://www.pexels.com/photo/person-writing-on-notebook-261763/ |
+| `public/images/blog/website-essentials-cover.webp` | `blog-website-essentials` | Christina Morillo | https://www.pexels.com/photo/photo-of-people-using-laptop-and-macbook-pro-1181677/ |
+| `public/images/cases/taaq-exhibition.webp` | `case-taaq-exhibition` | Hrvoje Romac | https://www.pexels.com/photo/people-in-exhibition-176851/ |
+| `public/images/cases/placeholder-retail.webp` | `case-placeholder-retail` | Bagus Pangestu | https://unsplash.com/photos/people-inside-store-1441986300917-64674bd600d8 |
+| `public/images/cases/placeholder-saas.webp` | `case-placeholder-saas` | Rebrand Cities | https://unsplash.com/photos/person-using-laptop-computer-1553877522-43269d4ea984 |
+
+> **Note:** `placeholder-retail` and `placeholder-saas` were downloaded from Unsplash mirrors when Pexels/Unsplash direct URLs were used interchangeably during build — verify links in Unsplash if migrating credits.
+
+## Refreshing assets
+
+- AI hero/about: regenerate and replace WebP, update this file.
+- Stock: run `scripts/download-photos.sh` (Unsplash) and/or use `scripts/download-photos.sh` + Pexels URLs documented above.
+- Map paths and alt text in `lib/media.ts`.

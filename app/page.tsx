@@ -9,6 +9,8 @@ import { homeFaqs, testimonials } from "@/lib/home-content";
 import { engineeringServices, marketingServices } from "@/lib/services";
 import { marketingPackages } from "@/lib/pricing";
 import { caseStudies } from "@/lib/case-studies";
+import { caseCovers } from "@/lib/media";
+import { SiteImage } from "@/components/ui/site-image";
 import { HomeHero } from "@/components/home-hero";
 import { StatsBand } from "@/components/stats-band";
 import { LogoStrip } from "@/components/logo-strip";
@@ -16,6 +18,8 @@ import { ServiceCardLink } from "@/components/service-card-link";
 import { Reveal } from "@/components/motion/reveal";
 import { GlassCard } from "@/components/glass-card";
 import { siteConfig } from "@/lib/site-config";
+import { sectionPhotos } from "@/lib/media";
+import { PhotoBand } from "@/components/photo-band";
 
 export default function HomePage() {
   const featuredCase = caseStudies.find((c) => !c.isPlaceholder);
@@ -83,6 +87,9 @@ export default function HomePage() {
               align="center"
             />
           </Reveal>
+          <Reveal delay={0.05} className="mb-10">
+            <PhotoBand image={sectionPhotos.whyUs} overlay="light" />
+          </Reveal>
           <div className="grid gap-6 md:grid-cols-3">
             {[
               { title: "Engineer-founded", body: siteConfig.founder.bio },
@@ -109,6 +116,9 @@ export default function HomePage() {
       <section className="section-pad mx-auto max-w-6xl">
         <Reveal>
           <SectionHeading title="How we work" description="Simple steps — from WhatsApp hello to measurable results." />
+        </Reveal>
+        <Reveal delay={0.05} className="mb-10">
+          <PhotoBand image={sectionPhotos.process} overlay="light" />
         </Reveal>
         <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {[
@@ -162,7 +172,12 @@ export default function HomePage() {
                   </Link>
                 </div>
               </Reveal>
-              <Reveal delay={0.1}>
+              <Reveal delay={0.1} className="space-y-4">
+                {caseCovers[featuredCase.slug] && (
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/15 shadow-xl">
+                    <SiteImage image={caseCovers[featuredCase.slug]} fill sizes="(max-width: 1024px) 100vw, 480px" />
+                  </div>
+                )}
                 <GlassCard dark className="p-7 !bg-white/10">
                   <p className="text-xs font-bold uppercase tracking-widest text-brand-300">Outcomes</p>
                   <ul className="mt-4 space-y-3">

@@ -4,7 +4,9 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { CtaButton } from "@/components/cta-button";
 import { HeroMesh } from "@/components/decor/hero-mesh";
-import { HeroIllustration } from "@/components/decor/hero-illustration";
+import { FlowLines } from "@/components/decor/flow-lines";
+import { SiteImage } from "@/components/ui/site-image";
+import { heroPhotos } from "@/lib/media";
 import { siteConfig } from "@/lib/site-config";
 
 export function HomeHero() {
@@ -37,6 +39,7 @@ export function HomeHero() {
     <section className="relative overflow-hidden text-white">
       <div className="absolute inset-0 bg-brand-950" />
       <HeroMesh />
+      <FlowLines className="right-0 top-10 h-48 w-64 sm:w-96 opacity-60" />
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-2 lg:py-32">
         <motion.div {...textMotion}>
           <p className="inline-flex items-center gap-2 rounded-full border border-accent-400/30 bg-accent-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-accent-200">
@@ -69,7 +72,8 @@ export function HomeHero() {
             ))}
           </ul>
         </motion.div>
-        <motion.div className="relative lg:justify-self-end" {...visualMotion}>
+
+        <motion.div className="relative mx-auto w-full max-w-lg lg:max-w-none" {...visualMotion}>
           {animate && (
             <motion.div
               className="absolute -inset-4 rounded-3xl bg-accent-500/20 blur-3xl"
@@ -78,9 +82,38 @@ export function HomeHero() {
               aria-hidden
             />
           )}
-          <HeroIllustration className="relative w-full max-w-md mx-auto lg:max-w-none drop-shadow-2xl" />
+          <FlowLines className="left-[-10%] top-[-5%] h-40 w-56 text-accent-300/40" />
+          <HeroPhotoPrimary />
         </motion.div>
       </div>
     </section>
+  );
+}
+
+function HeroPhotoPrimary() {
+  return (
+    <div className="relative">
+      <div className="relative z-10 ml-auto w-[78%] overflow-hidden rounded-2xl border border-white/20 shadow-2xl shadow-black/40 ring-1 ring-accent-400/25">
+        <SiteImage
+          image={heroPhotos.primary}
+          priority
+          sizes="(max-width: 1024px) 70vw, 360px"
+          className="h-auto w-full object-cover aspect-[4/5]"
+        />
+      </div>
+      <HeroPhotoSecondary />
+    </div>
+  );
+}
+
+function HeroPhotoSecondary() {
+  return (
+    <div className="absolute -left-2 bottom-6 z-20 w-[55%] overflow-hidden rounded-2xl border-2 border-accent-400/40 shadow-xl shadow-black/30 sm:-left-6">
+      <SiteImage
+        image={heroPhotos.secondary}
+        sizes="(max-width: 1024px) 45vw, 260px"
+        className="h-auto w-full object-cover aspect-[4/5]"
+      />
+    </div>
   );
 }

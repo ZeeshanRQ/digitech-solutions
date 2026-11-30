@@ -9,7 +9,10 @@ import { SectionHeading } from "./section-heading";
 import { FaqList } from "./faq-list";
 import { CtaButton } from "./cta-button";
 import { HeroMesh } from "./decor/hero-mesh";
+import { FlowLines } from "./decor/flow-lines";
 import { GlassCard } from "./glass-card";
+import { SiteImage } from "./ui/site-image";
+import { serviceImages } from "@/lib/media";
 
 type ServicePageLayoutProps = {
   service: ServiceDetail;
@@ -18,6 +21,7 @@ type ServicePageLayoutProps = {
 export function ServicePageLayout({ service }: ServicePageLayoutProps) {
   const url = `${siteConfig.url}/services/${service.slug}`;
   const Icon = serviceIconBySlug[service.slug] ?? Layers;
+  const headerImage = serviceImages[service.slug];
 
   return (
     <>
@@ -25,12 +29,8 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
       <section className="relative overflow-hidden text-white">
         <div className="absolute inset-0 bg-brand-950" />
         <HeroMesh />
-        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-22">
-          <Link href="/services" className="text-sm font-semibold text-accent-300 hover:text-accent-200">
-            ← All services
-          </Link>
-          <ServiceHeroContent service={service} Icon={Icon} />
-        </div>
+        <FlowLines className="right-8 top-16 w-72 opacity-40" />
+        <ServiceHeroGrid service={service} Icon={Icon} headerImage={headerImage} />
       </section>
 
       <section className="section-pad mx-auto max-w-6xl">
@@ -74,36 +74,56 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
   );
 }
 
-function ServiceHeroContent({
+function ServiceHeroGrid({
   service,
   Icon,
+  headerImage,
 }: {
   service: ServiceDetail;
   Icon: typeof Layers;
+  headerImage?: (typeof serviceImages)[string];
 }) {
   return (
-    <>
-      <div className="mt-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-500/20 text-accent-300 ring-1 ring-accent-400/40">
-        <Icon className="h-7 w-7" strokeWidth={2} aria-hidden />
+    <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-2">
+      <div>
+        <Link href="/services" className="text-sm font-semibold text-accent-300 hover:text-accent-200">
+          ← All services
+        </Link>
+        <div className="mt-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-500/20 text-accent-300 ring-1 ring-accent-400/40">
+          <Icon className="h-7 w-7" strokeWidth={2} aria-hidden />
+        </div>
+        <p className="mt-4 text-xs font-bold uppercase tracking-widest text-accent-400">
+          {service.category === "marketing" ? "Marketing" : "Engineering"}
+        </p>
+        <h1 className="font-display mt-2 max-w-3xl text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+          {service.title}
+        </h1>
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-brand-100">{service.shortDescription}</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <CtaButton className="shadow-glow-accent" />
+          <CtaButton
+            variant="secondary"
+            href="/contact"
+            className="!border-white/20 !bg-white/10 !text-white hover:!bg-white/15"
+          >
+            Contact form
+          </CtaButton>
+        </div>
       </div>
-      <p className="mt-4 text-xs font-bold uppercase tracking-widest text-accent-400">
-        {service.category === "marketing" ? "Marketing" : "Engineering"}
-      </p>
-      <h1 className="font-display mt-2 max-w-3xl text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-        {service.title}
-      </h1>
-      <p className="mt-4 max-w-2xl text-lg leading-relaxed text-brand-100">{service.shortDescription}</p>
-      <div className="mt-8 flex flex-wrap gap-3">
-        <CtaButton className="shadow-glow-accent" />
-        <CtaButton
-          variant="secondary"
-          href="/contact"
-          className="!border-white/20 !bg-white/10 !text-white hover:!bg-white/15"
-        >
-          Contact form
-        </CtaButton>
+      {headerImage && (
+        <ServiceHeroImage headerImage={headerImage} />
+      )}
+    </div>
+  );
+}
+
+function ServiceHeroImage({ headerImage }: { headerImage: (typeof serviceImages)[string] }) {
+  return (
+    <div className="relative overflow-hidden rounded-2xl border border-white/15 shadow-2xl ring-1 ring-accent-400/20">
+      <div className="relative aspect-[4/3] w-full">
+        <SiteImage image={headerImage} priority fill sizes="(max-width: 1024px) 100vw, 480px" />
       </div>
-    </>
+    </div>
   );
 }
 
