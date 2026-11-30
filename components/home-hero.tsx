@@ -39,7 +39,7 @@ export function HomeHero() {
       <div className="absolute inset-0 bg-brand-950" />
       <HeroMesh />
       <FlowLines className="right-0 top-10 h-48 w-64 sm:w-96 opacity-60" />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-2 lg:py-32">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 py-14 sm:gap-12 sm:px-6 sm:py-28 lg:grid-cols-2 lg:py-32">
         <motion.div {...textMotion}>
           <p className="inline-flex items-center gap-2 rounded-full border border-accent-400/30 bg-accent-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-accent-200">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent-400" />
@@ -63,7 +63,7 @@ export function HomeHero() {
               Explore services
             </CtaButton>
           </div>
-          <ul className="mt-10 flex flex-wrap gap-x-5 gap-y-2 text-sm text-brand-200">
+          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-brand-200 sm:mt-10">
             {["SEO & paid ads", "Fast websites", "Custom apps & QA", siteConfig.contact.address.full].map((item) => (
               <li key={item} className="flex items-center gap-2">
                 <span className="text-accent-400">✓</span> {item}
