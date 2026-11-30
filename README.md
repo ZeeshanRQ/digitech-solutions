@@ -4,7 +4,34 @@ Production-oriented static marketing site for **Digitech Solutions**, a Lahore-b
 
 **Stack:** Next.js 16 (App Router), TypeScript, Tailwind CSS v4, `output: "export"` for static hosting.
 
-## Quick start
+## Windows setup (edit locally)
+
+1. **Install Node.js LTS** (includes npm): download the **LTS** Windows installer from [https://nodejs.org](https://nodejs.org) and run it (leave “Add to PATH” enabled).
+2. **Get the project folder** — unzip the source archive, or clone the repo with Git.
+3. Open **PowerShell** or **Command Prompt**, `cd` into the project folder (the one that contains `package.json`).
+4. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+5. Start the dev server:
+
+   ```bash
+   npm run dev
+   ```
+
+6. Open the site in your browser at **[http://127.0.0.1:43123](http://127.0.0.1:43123)** (same as `http://localhost:43123`). Leave the terminal window open while you edit; the page refreshes when you save files.
+
+7. Production static build (optional):
+
+   ```bash
+   npm run build
+   ```
+
+   Output goes to `out/` — upload that folder to your host.
+
+## Quick start (macOS / Linux)
 
 ```bash
 npm install
