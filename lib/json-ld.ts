@@ -83,6 +83,26 @@ export function articleJsonLd(post: BlogPost, imageUrl?: string) {
   };
 }
 
+export function contactPageJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    name: `Contact ${siteConfig.name}`,
+    url: `${siteConfig.url}/contact`,
+    mainEntity: {
+      "@type": "LocalBusiness",
+      name: siteConfig.name,
+      telephone: siteConfig.contact.phone,
+      email: siteConfig.contact.email,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Lahore",
+        addressCountry: "PK",
+      },
+    },
+  };
+}
+
 export function faqJsonLd(faqs: ServiceFAQ[]) {
   return {
     "@context": "https://schema.org",
