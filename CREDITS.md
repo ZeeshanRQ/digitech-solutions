@@ -18,12 +18,18 @@ All imagery is stored under `public/images/` as WebP. Replace or regenerate asse
 
 ## Testimonial founder headshots
 
-| File | Person | Source (verify before publish) |
-|------|--------|--------------------------------|
-| `public/images/testimonials/imran-adnan.webp` | Imran Adnan Qureshi, Mint Solutions | Owner-confirmed from [LinkedIn /in/imranadnan](https://www.linkedin.com/in/imranadnan) (Founder, Mint Solutions) |
-| `public/images/testimonials/rehan-adnan.webp` | Rehan Adnan Qureshi, Enabling Solutions | Owner-confirmed from [LinkedIn /in/rehan-adnan-qureshi-25062416](https://www.linkedin.com/in/rehan-adnan-qureshi-25062416) (CEO, Enabling Solutions) |
+Displayed avatars are 256×256 WebP (face-centred, Lanczos upscale + light sharpen). UI renders at 48×48.
 
-Additional owner-review candidates (not in repo): `/opt/cursor/artifacts/candidate-<slug>-<n>.jpg`.
+| File | Person | Source URL | Source resolution | Face match | Notes |
+|------|--------|------------|-------------------|------------|-------|
+| `public/images/testimonials/ahmed-raza.webp` | Ahmed Raza, TAAQ Solutions | Owner Facebook profile (Marketing Director at Taaq Solutions); searched Facebook page [taaq.solutions](https://www.facebook.com/taaq.solutions), Instagram @taaq.sols, [taaqsols.com](https://www.taaqsols.com), image search — no higher-res public headshot verified | 62×62 | Yes (owner crop) | No upgrade; primary = upscale of owner crop |
+| `public/images/testimonials/ahmed-raza-fallback.webp` | *(same)* | Same as primary | 62×62 → 256 | Yes | Duplicate of owner crop (kept for rollback) |
+| `public/images/testimonials/imran-adnan.webp` | Imran Adnan Qureshi, Mint Solutions | [unavatar.io/linkedin/imranadnan](https://unavatar.io/linkedin/imranadnan) → LinkedIn [in/imranadnan](https://www.linkedin.com/in/imranadnan) | 200×200 | Yes (grey moustache, suit, striped tie) | Replaced 145×146 owner crop; mintsols.com team JPG was not this portrait |
+| `public/images/testimonials/imran-adnan-fallback.webp` | *(same)* | Owner-confirmed low-res crop | 145×146 → 256 | Yes | Fallback if LinkedIn/unavatar unavailable |
+| `public/images/testimonials/rehan-adnan.webp` | Rehan Adnan Qureshi, Enabling Solutions | [unavatar.io/linkedin/rehan-adnan-qureshi-25062416](https://unavatar.io/linkedin/rehan-adnan-qureshi-25062416) → [in/rehan-adnan-qureshi-25062416](https://www.linkedin.com/in/rehan-adnan-qureshi-25062416) | 200×200 | Yes (navy suit, arms crossed, beard) | Replaced owner crop; mintsols.com `rehan-adnan.jpg` (300×300) was a different person |
+| `public/images/testimonials/rehan-adnan-fallback.webp` | *(same)* | Owner-confirmed low-res crop | 166×146 → 256 | Yes | Fallback |
+
+Additional owner-review candidates: `/opt/cursor/artifacts/candidate-<slug>-*.jpg|png`.
 
 ## Client logos (TAAQ Solutions network)
 

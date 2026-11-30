@@ -19,6 +19,8 @@ export const taaqTestimonial: Testimonial = {
   role: "Founder",
   company: "TAAQ Solutions",
   url: "https://www.taaqsols.com",
+  // Owner-confirmed (Facebook). No higher-res public source found — upscaled from 62×62; fallback: ahmed-raza-fallback.webp
+  photo: "/images/testimonials/ahmed-raza.webp",
   logoFile: "taaq-solutions.webp",
 };
 
@@ -42,7 +44,7 @@ export const homeTestimonials: Testimonial[] = [
     role: "Founder",
     company: "Mint Solutions",
     url: "https://www.mintsols.com",
-    // Owner-confirmed: https://www.linkedin.com/in/imranadnan (Founder, Mint Solutions)
+    // Hi-res: https://unavatar.io/linkedin/imranadnan (200×200, matches owner LinkedIn). Fallback: imran-adnan-fallback.webp (145×146 owner crop)
     photo: "/images/testimonials/imran-adnan.webp",
   },
   {
@@ -52,7 +54,7 @@ export const homeTestimonials: Testimonial[] = [
     role: "CEO",
     company: "Enabling Solutions",
     url: "https://www.e-sols.com",
-    // Owner-confirmed: https://www.linkedin.com/in/rehan-adnan-qureshi-25062416 (CEO, Enabling Solutions)
+    // Hi-res: https://unavatar.io/linkedin/rehan-adnan-qureshi-25062416 (200×200, navy suit / arms crossed). Fallback: rehan-adnan-fallback.webp
     photo: "/images/testimonials/rehan-adnan.webp",
     logoFile: "enabling-solutions.webp",
   },
