@@ -1,0 +1,31 @@
+import type { Metadata } from "next";
+import { Plus_Jakarta_Sans } from "next/font/google";
+import "./globals.css";
+import { SiteShell } from "@/components/site-shell";
+import { JsonLd } from "@/components/json-ld";
+import { localBusinessJsonLd } from "@/lib/json-ld";
+import { buildMetadata } from "@/lib/metadata";
+import { siteConfig } from "@/lib/site-config";
+
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+export const metadata: Metadata = buildMetadata({
+  title: siteConfig.name,
+  description: siteConfig.seo.defaultDescription,
+  path: "",
+});
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="en" className={`${jakarta.variable} h-full scroll-smooth`}>
+      <body className="min-h-full flex flex-col antialiased text-brand-900">
+        <JsonLd data={localBusinessJsonLd()} />
+        <SiteShell>{children}</SiteShell>
+      </body>
+    </html>
+  );
+}

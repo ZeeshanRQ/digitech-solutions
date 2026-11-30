@@ -1,0 +1,85 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { caseStudies, getCaseStudyBySlug } from "@/lib/case-studies";
+import { buildMetadata } from "@/lib/metadata";
+import { CtaButton } from "@/components/cta-button";
+
+export function generateStaticParams() {
+  return caseStudies.map((c) => ({ slug: c.slug }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/portfolio/[slug]">) {
+  const { slug } = await params;
+  const study = getCaseStudyBySlug(slug);
+  if (!study) return {};
+  return buildMetadata({
+    title: study.title,
+    description: study.summary,
+    path: `/portfolio/${slug}`,
+  });
+}
+
+export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[slug]">) {
+  const { slug } = await params;
+  const study = getCaseStudyBySlug(slug);
+  if (!study) notFound();
+
+  return (
+    <>
+      <section className="bg-brand-900 text-white">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+          <Link href="/portfolio" className="text-sm text-accent-300 hover:text-accent-200">
+            ← All case studies
+          </Link>
+          {study.isPlaceholder && (
+            <p className="mt-4 inline-block text-xs font-bold uppercase tracking-wider text-amber-900 bg-amber-300 px-2 py-1 rounded">
+              Placeholder case study
+            </p>
+          )}
+          <h1 className="mt-4 text-3xl sm:text-4xl font-bold max-w-3xl">{study.title}</h1>
+          <p className="mt-2 text-brand-300">
+            {study.client} · {study.industry}
+          </p>
+          {study.url && (
+            <a href={study.url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-accent-400 hover:underline">
+              Visit live site →
+            </a>
+          )}
+        </div>
+      </section>
+      <article className="mx-auto max-w-3xl px-4 py-14 sm:px-6 prose-custom space-y-8">
+        <section>
+          <h2 className="text-xl font-bold text-brand-900">Summary</h2>
+          <p className="mt-2 text-brand-700 leading-relaxed">{study.summary}</p>
+        </section>
+        <section>
+          <h2 className="text-xl font-bold text-brand-900">Challenge</h2>
+          <p className="mt-2 text-brand-700 leading-relaxed">{study.challenge}</p>
+        </section>
+        <section>
+          <h2 className="text-xl font-bold text-brand-900">Solution</h2>
+          <p className="mt-2 text-brand-700 leading-relaxed">{study.solution}</p>
+        </section>
+        <section>
+          <h2 className="text-xl font-bold text-brand-900">Results</h2>
+          <ul className="mt-2 list-disc pl-5 text-brand-700 space-y-1">
+            {study.results.map((r) => (
+              <li key={r}>{r}</li>
+            ))}
+          </ul>
+        </section>
+        <section>
+          <h2 className="text-xl font-bold text-brand-900">Services</h2>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {study.services.map((s) => (
+              <li key={s} className="text-sm bg-brand-100 text-brand-800 px-3 py-1 rounded-full">
+                {s}
+              </li>
+            ))}
+          </ul>
+        </section>
+        <CtaButton />
+      </article>
+    </>
+  );
+}
