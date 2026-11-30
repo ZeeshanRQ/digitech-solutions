@@ -2,13 +2,16 @@ import type { SiteImage } from "./media";
 
 export type CollageTile = SiteImage & {
   id: string;
+  /** Desktop 3-column bento placement */
   gridClass: string;
   floatDelay: number;
   floatY: number;
-  aspect?: "tall" | "wide";
 };
 
-/** 4-column balanced grid — inset from edges, room for glass cards top-right */
+/**
+ * Tight 3×3 bento — col 1 tall boardroom; col 2 devices / developer / handshake;
+ * col 3 designer (2 rows) + whiteboard. No empty cells.
+ */
 export const heroCollageTiles: CollageTile[] = [
   {
     id: "boardroom",
@@ -17,10 +20,9 @@ export const heroCollageTiles: CollageTile[] = [
     creditId: "collage-boardroom",
     width: 480,
     height: 600,
-    gridClass: "col-start-1 row-start-1 row-span-4",
+    gridClass: "col-start-1 row-start-1 row-span-3",
     floatDelay: 0,
-    floatY: 6,
-    aspect: "tall",
+    floatY: 4,
   },
   {
     id: "devices",
@@ -29,22 +31,9 @@ export const heroCollageTiles: CollageTile[] = [
     creditId: "collage-devices",
     width: 520,
     height: 340,
-    gridClass: "col-start-2 col-span-2 row-start-1 row-span-1",
-    floatDelay: 0.35,
-    floatY: 5,
-    aspect: "wide",
-  },
-  {
-    id: "designer",
-    src: "/images/hero/collage/designer.webp",
-    alt: "Brand designer reviewing color and typography boards in a studio",
-    creditId: "collage-designer-ai",
-    width: 440,
-    height: 560,
-    gridClass: "col-start-4 row-start-1 row-span-2",
-    floatDelay: 0.55,
-    floatY: 7,
-    aspect: "tall",
+    gridClass: "col-start-2 row-start-1",
+    floatDelay: 0.3,
+    floatY: 3,
   },
   {
     id: "developer",
@@ -53,22 +42,9 @@ export const heroCollageTiles: CollageTile[] = [
     creditId: "collage-developer",
     width: 420,
     height: 520,
-    gridClass: "col-start-2 row-start-2 row-span-2",
-    floatDelay: 0.9,
-    floatY: 6,
-    aspect: "tall",
-  },
-  {
-    id: "whiteboard",
-    src: "/images/hero/collage/whiteboard.webp",
-    alt: "Agency team planning a campaign at a table with sticky notes",
-    creditId: "collage-whiteboard",
-    width: 560,
-    height: 380,
-    gridClass: "col-start-4 row-start-3 row-span-2",
-    floatDelay: 1.1,
-    floatY: 5,
-    aspect: "tall",
+    gridClass: "col-start-2 row-start-2",
+    floatDelay: 0.55,
+    floatY: 3,
   },
   {
     id: "handshake",
@@ -77,9 +53,30 @@ export const heroCollageTiles: CollageTile[] = [
     creditId: "collage-handshake-ai",
     width: 500,
     height: 320,
-    gridClass: "col-start-2 col-span-2 row-start-4 row-span-1",
-    floatDelay: 1.3,
+    gridClass: "col-start-2 row-start-3",
+    floatDelay: 0.75,
+    floatY: 3,
+  },
+  {
+    id: "designer",
+    src: "/images/hero/collage/designer.webp",
+    alt: "Brand designer reviewing color and typography boards in a studio",
+    creditId: "collage-designer-ai",
+    width: 440,
+    height: 560,
+    gridClass: "col-start-3 row-start-1 row-span-2",
+    floatDelay: 0.45,
     floatY: 4,
-    aspect: "wide",
+  },
+  {
+    id: "whiteboard",
+    src: "/images/hero/collage/whiteboard.webp",
+    alt: "Agency team planning a campaign at a table with sticky notes",
+    creditId: "collage-whiteboard",
+    width: 560,
+    height: 380,
+    gridClass: "col-start-3 row-start-3",
+    floatDelay: 0.95,
+    floatY: 3,
   },
 ];

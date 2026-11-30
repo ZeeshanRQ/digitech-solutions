@@ -42,17 +42,17 @@ export function HomeHero() {
             "radial-gradient(circle at 15% 20%, rgba(34,211,238,0.12), transparent 45%), radial-gradient(circle at 85% 10%, rgba(6,182,212,0.08), transparent 40%)",
         }}
       />
-      <div className="relative mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:grid lg:grid-cols-2 lg:items-center lg:gap-8 lg:py-10 xl:gap-10 xl:py-12">
+      <div className="relative mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-9 lg:grid lg:grid-cols-2 lg:items-center lg:gap-7 lg:py-7 xl:gap-10 xl:py-10 2xl:py-12">
         <motion.div {...textMotion}>
           <p className="inline-flex items-center gap-2 rounded-full border border-accent-500/25 bg-white/70 px-3 py-1 text-xs font-bold uppercase tracking-widest text-accent-700 shadow-sm backdrop-blur-sm">
             <span className="h-1.5 w-1.5 rounded-full bg-accent-500" />
             Lahore · Digital marketing & software house
           </p>
-          <h1 className="font-display mt-4 text-3xl font-bold tracking-tight text-balance sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
+          <h1 className="font-display mt-4 text-3xl font-bold tracking-tight text-balance sm:text-4xl lg:text-[2.15rem] lg:leading-[1.14] xl:text-[2.5rem] 2xl:text-[2.65rem] 2xl:leading-[1.12]">
             Grow faster with <span className="text-gradient-dark">marketing that ships</span> — and engineering that
             holds up
           </h1>
-          <p className="mt-3 text-base leading-relaxed text-brand-700 sm:text-lg">
+          <p className="mt-3 text-base leading-relaxed text-brand-700 lg:text-[0.95rem] lg:leading-snug xl:text-lg">
             Digitech Solutions combines campaigns, SEO, and design with QA automation, APIs, and WhatsApp automation.
             Built by a software engineer — not a generic agency template.
           </p>
@@ -62,7 +62,7 @@ export function HomeHero() {
               Explore services
             </CtaButton>
           </div>
-          <ul className="mt-4 hidden flex-wrap gap-x-4 gap-y-1 text-sm text-brand-600 sm:flex">
+          <ul className="mt-3 hidden flex-wrap gap-x-4 gap-y-1 text-sm text-brand-600 xl:mt-4 xl:flex">
             {["SEO & paid ads", "Fast websites", "Custom apps & QA", siteConfig.contact.address.full].map((item) => (
               <li key={item} className="flex items-center gap-2">
                 <span className="text-accent-600">✓</span> {item}

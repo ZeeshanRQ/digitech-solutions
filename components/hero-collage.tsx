@@ -10,6 +10,10 @@ import {
 } from "@/lib/testimonials";
 import { HeroCurves } from "./decor/hero-curves";
 
+/** Locked bento height so collage + cards fit above fold at 1280×800 */
+const BENTO_HEIGHT =
+  "h-[16.5rem] min-h-[16.5rem] lg:h-[17rem] lg:min-h-[17rem] xl:h-[18.5rem] xl:min-h-[18.5rem] 2xl:h-[20rem] 2xl:min-h-[20rem]";
+
 export function HeroCollage() {
   const reduce = useReducedMotion();
   const [mounted, setMounted] = useState(false);
@@ -18,22 +22,25 @@ export function HeroCollage() {
   const animate = mounted && !reduce;
 
   return (
-    <div className="relative w-full px-1 sm:px-2">
-      <div className="relative mx-auto min-h-[18rem] w-full sm:min-h-[21rem] lg:min-h-[19rem] xl:min-h-[22rem] 2xl:min-h-[24rem]">
-        <HeroCurves className="z-0 opacity-70" />
+    <div className="relative w-full">
+      <div className={`relative mx-auto w-full ${BENTO_HEIGHT} lg:max-w-none`}>
+        <HeroCurves className="absolute inset-0 z-0 opacity-75" />
 
-        <ul className="relative z-10 flex gap-3 overflow-x-auto pb-2 pl-1 pr-3 snap-x snap-mandatory lg:hidden">
+        <ul className="relative z-10 flex h-full gap-3 overflow-x-auto pb-2 snap-x snap-mandatory lg:hidden">
           {heroCollageTiles.map((tile) => (
-            <li key={tile.id} className="w-[42%] shrink-0 snap-center sm:w-[34%]">
-              <CollageTile tile={tile} animate={false} priority={tile.id === "boardroom"} />
+            <li key={tile.id} className="aspect-[4/5] h-full w-[38%] shrink-0 snap-center sm:w-[32%]">
+              <CollageTile tile={tile} animate={false} priority={tile.id === "boardroom"} mobile />
             </li>
           ))}
         </ul>
 
-        <div className="relative z-10 hidden lg:block">
-          <ul className="grid grid-cols-4 grid-rows-4 gap-2 min-h-[19rem] xl:gap-2.5 xl:min-h-[22rem] 2xl:min-h-[24rem] 2xl:gap-3">
+        <div className={`relative z-10 hidden lg:block ${BENTO_HEIGHT}`}>
+          <ul
+            className={`grid h-full w-full grid-cols-3 grid-rows-3 gap-3 ${BENTO_HEIGHT}`}
+            style={{ gridTemplateRows: "repeat(3, minmax(0, 1fr))" }}
+          >
             {heroCollageTiles.map((tile) => (
-              <li key={tile.id} className={`min-h-0 ${tile.gridClass}`}>
+              <li key={tile.id} className={`min-h-0 min-w-0 ${tile.gridClass}`}>
                 <CollageTile
                   tile={tile}
                   animate={animate}
@@ -44,9 +51,15 @@ export function HeroCollage() {
               </li>
             ))}
           </ul>
-          <HeroGlassCards />
-          <div className="pointer-events-none absolute right-2 top-2 z-40 hidden lg:block xl:right-3 xl:top-3">
+
+          {/* KPI straddles top edge between middle & right columns (over devices, not faces) */}
+          <div className="pointer-events-none absolute left-[58%] top-0 z-40 -translate-x-1/2 -translate-y-[38%]">
             <HeroKpiCardDesktop />
+          </div>
+
+          {/* Testimonial on bottom-left — overlaps boardroom lower edge / table area */}
+          <div className="pointer-events-none absolute bottom-0 left-0 z-40 max-w-[46%] translate-y-[6%]">
+            <HeroTestimonialCard />
           </div>
         </div>
 
@@ -58,8 +71,9 @@ export function HeroCollage() {
 
 function MobileGlassCards() {
   return (
-    <div className="mt-3 flex flex-col gap-2 lg:hidden">
-      <HeroGlassCardsInner />
+    <div className="mt-2 flex flex-wrap gap-2 lg:hidden">
+      <HeroTestimonialCard compact />
+      <HeroKpiCard />
     </div>
   );
 }
@@ -68,28 +82,29 @@ function CollageTile({
   tile,
   animate,
   floatDelay = 0,
-  floatY = 6,
+  floatY = 3,
   priority,
+  mobile = false,
 }: {
   tile: (typeof heroCollageTiles)[number];
   animate: boolean;
   floatDelay?: number;
   floatY?: number;
   priority?: boolean;
+  mobile?: boolean;
 }) {
-  const aspectClass =
-    tile.aspect === "wide" ? "aspect-[16/10] w-full" : "aspect-[4/5] w-full max-h-full";
-
-  const inner = (
+  const shell = (
     <div
-      className={`relative overflow-hidden rounded-2xl border border-white/90 bg-white shadow-lg shadow-brand-900/10 ring-1 ring-brand-100/80 xl:rounded-3xl ${aspectClass}`}
+      className={`relative h-full w-full overflow-hidden rounded-2xl border border-white/90 bg-brand-100 shadow-lg shadow-brand-900/10 ring-1 ring-brand-100/90 ${
+        mobile ? "aspect-[4/5]" : ""
+      }`}
     >
-      <div className="absolute inset-0 z-10 bg-gradient-to-t from-brand-900/15 via-transparent to-transparent" aria-hidden />
+      <div className="absolute inset-0 z-10 bg-gradient-to-t from-brand-900/12 via-transparent to-transparent" aria-hidden />
       <Image
         src={tile.src}
         alt={tile.alt}
         fill
-        sizes="(max-width: 1024px) 40vw, 200px"
+        sizes={mobile ? "38vw" : "(min-width: 1024px) 200px, 30vw"}
         priority={priority}
         loading={priority ? undefined : "lazy"}
         className="object-cover"
@@ -97,33 +112,16 @@ function CollageTile({
     </div>
   );
 
-  if (!animate) return inner;
+  if (!animate) return shell;
 
   return (
     <motion.div
-      className="h-full w-full"
+      className="h-full min-h-0 w-full"
       animate={{ y: [0, -floatY, 0] }}
-      transition={{ duration: 6 + floatDelay, repeat: Infinity, ease: "easeInOut", delay: floatDelay }}
+      transition={{ duration: 7 + floatDelay, repeat: Infinity, ease: "easeInOut", delay: floatDelay }}
     >
-      {inner}
+      {shell}
     </motion.div>
-  );
-}
-
-function HeroGlassCards() {
-  return (
-    <div className="pointer-events-none absolute bottom-4 left-2 z-40 flex max-w-[48%] flex-col gap-2 xl:bottom-5 xl:left-3">
-      <HeroTestimonialCard />
-    </div>
-  );
-}
-
-function HeroGlassCardsInner() {
-  return (
-    <>
-      <HeroTestimonialCard compact />
-      <HeroKpiCard />
-    </>
   );
 }
 
@@ -131,14 +129,18 @@ function HeroTestimonialCard({ compact = false }: { compact?: boolean }) {
   const t = heroFeaturedTestimonial;
   return (
     <div
-      className={`rounded-2xl border border-accent-400/30 bg-brand-950/90 text-white shadow-2xl backdrop-blur-xl ${
-        compact ? "max-w-full px-3.5 py-3" : "max-w-[13.5rem] px-3 py-2.5 xl:max-w-[15rem]"
+      className={`rounded-xl border border-accent-400/35 bg-brand-950/92 text-white shadow-2xl backdrop-blur-xl ${
+        compact ? "max-w-full px-3 py-2.5" : "max-w-[11.25rem] px-2.5 py-2 xl:max-w-[12.5rem] xl:px-3 xl:py-2.5"
       }`}
     >
-      <p className={`leading-relaxed text-brand-50 ${compact ? "text-xs" : "text-[10px] xl:text-[11px]"}`}>
+      <p
+        className={`leading-snug text-brand-50 ${
+          compact ? "text-[11px]" : "text-[8.5px] xl:text-[9.5px]"
+        }`}
+      >
         &ldquo;{t.quote}&rdquo;
       </p>
-      <p className={`mt-1.5 font-medium text-accent-200 ${compact ? "text-[10px]" : "text-[9px] xl:text-[10px]"}`}>
+      <p className={`mt-1 font-medium text-accent-200 ${compact ? "text-[10px]" : "text-[8px] xl:text-[9px]"}`}>
         {formatTestimonialAttribution(t)}
       </p>
     </div>
@@ -147,17 +149,17 @@ function HeroTestimonialCard({ compact = false }: { compact?: boolean }) {
 
 function HeroKpiCardDesktop() {
   return (
-    <div className="max-w-[8.5rem] rounded-xl border border-accent-400/40 bg-white/92 px-3 py-2 shadow-lg backdrop-blur-md">
-      <p className="text-[9px] font-bold uppercase tracking-wider text-accent-700">SEO traffic</p>
-      <p className="font-display text-xl font-bold text-brand-900">+X%</p>
-      <p className="text-[8px] text-amber-700">PLACEHOLDER KPI</p>
+    <div className="w-[7.75rem] rounded-lg border border-accent-400/45 bg-white/95 px-2.5 py-1.5 shadow-lg backdrop-blur-md">
+      <p className="text-[8px] font-bold uppercase tracking-wider text-accent-700">SEO traffic</p>
+      <p className="font-display text-lg font-bold leading-tight text-brand-900">+X%</p>
+      <p className="text-[7px] text-amber-700">PLACEHOLDER KPI</p>
     </div>
   );
 }
 
 function HeroKpiCard() {
   return (
-    <div className="max-w-[8.5rem] rounded-xl border border-accent-400/40 bg-white/92 px-3 py-2 shadow-lg backdrop-blur-md lg:hidden">
+    <div className="rounded-lg border border-accent-400/40 bg-white/92 px-3 py-2 shadow-lg backdrop-blur-md">
       <p className="text-[9px] font-bold uppercase tracking-wider text-accent-700">SEO traffic</p>
       <p className="font-display text-xl font-bold text-brand-900">+X%</p>
       <p className="text-[8px] text-amber-700">PLACEHOLDER KPI</p>
