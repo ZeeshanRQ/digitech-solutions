@@ -57,10 +57,13 @@ export function HomeHero() {
             Built by a software engineer — not a generic agency template.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <CtaButton variant="primary" className="shadow-glow-accent" />
-            <CtaButton variant="secondary" href="/services">
-              Explore services
+            <CtaButton variant="primary" className="shadow-glow-accent">
+              Get a free quote
             </CtaButton>
+            <CtaButton variant="secondary" href="/contact">
+              Let&apos;s talk
+            </CtaButton>
+            <CtaButton variant="whatsapp" />
           </div>
           <ul className="mt-3 hidden flex-wrap gap-x-4 gap-y-1 text-sm text-brand-600 xl:mt-4 xl:flex">
             {["SEO & paid ads", "Fast websites", "Custom apps & QA", siteConfig.contact.address.full].map((item) => (

@@ -6,10 +6,12 @@ import { PricingGrid } from "@/components/pricing-grid";
 import { JsonLd } from "@/components/json-ld";
 import { faqJsonLd } from "@/lib/json-ld";
 import { homeFaqs } from "@/lib/home-content";
-import { HomeBlogSection } from "@/components/home-blog-section";
+import { HomeInsightsSection } from "@/components/home-insights-section";
+import { HomeMeetTeam } from "@/components/home-meet-team";
 import { HomeTestimonials } from "@/components/home-testimonials";
 import { marketingPackages } from "@/lib/pricing";
 import { caseStudies } from "@/lib/case-studies";
+import { visibleCaseResults } from "@/lib/case-study-utils";
 import { caseCovers } from "@/lib/media";
 import { SiteImage } from "@/components/ui/site-image";
 import { HomeHero } from "@/components/home-hero";
@@ -31,18 +33,20 @@ export default function HomePage() {
       <JsonLd data={faqJsonLd(homeFaqs)} />
 
       <HomeHero />
+      <LogoStrip />
       <HomeTealBand />
 
       <HomeServicesSection />
 
       <HomeWhyChoose />
 
+      <HomeMeetTeam />
+
       <HomeTestimonials />
 
-      <HomeBlogSection />
+      <HomeInsightsSection />
 
       <StatsBand />
-      <LogoStrip />
 
       <section className="section-pad mx-auto max-w-6xl">
         <Reveal>
@@ -110,17 +114,26 @@ export default function HomePage() {
                   </div>
                 )}
                 <GlassCard dark className="p-7 !bg-white/10">
-                  <p className="text-xs font-bold uppercase tracking-widest text-brand-300">Outcomes</p>
-                  <ul className="mt-4 space-y-3">
-                    {featuredCase.results.map((r) => (
-                      <li key={r} className="flex gap-3 text-sm text-brand-100">
-                        <span className="text-accent-400" aria-hidden>
-                          →
-                        </span>
-                        {r}
-                      </li>
-                    ))}
-                  </ul>
+                  <dl className="space-y-4 text-sm">
+                    <div>
+                      <dt className="text-xs font-bold uppercase tracking-widest text-accent-400">Problem</dt>
+                      <dd className="mt-1 text-brand-200">{featuredCase.challenge}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs font-bold uppercase tracking-widest text-accent-400">Solution</dt>
+                      <dd className="mt-1 text-brand-200">{featuredCase.solution}</dd>
+                    </div>
+                    {visibleCaseResults(featuredCase.results).length > 0 && (
+                      <div>
+                        <dt className="text-xs font-bold uppercase tracking-widest text-accent-400">Result</dt>
+                        <ul className="mt-1 space-y-1 text-brand-100">
+                          {visibleCaseResults(featuredCase.results).map((r) => (
+                            <li key={r}>{r}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </dl>
                 </GlassCard>
               </Reveal>
             </div>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { caseStudies, getCaseStudyBySlug } from "@/lib/case-studies";
+import { visibleCaseResults } from "@/lib/case-study-utils";
 import { buildMetadata } from "@/lib/metadata";
 import { CtaButton } from "@/components/cta-button";
 import { caseCovers } from "@/lib/media";
@@ -64,21 +65,23 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
           <p className="mt-2 text-brand-700 leading-relaxed">{study.summary}</p>
         </section>
         <section>
-          <h2 className="text-xl font-bold text-brand-900">Challenge</h2>
+          <h2 className="text-xl font-bold text-brand-900">Problem</h2>
           <p className="mt-2 text-brand-700 leading-relaxed">{study.challenge}</p>
         </section>
         <section>
           <h2 className="text-xl font-bold text-brand-900">Solution</h2>
           <p className="mt-2 text-brand-700 leading-relaxed">{study.solution}</p>
         </section>
-        <section>
-          <h2 className="text-xl font-bold text-brand-900">Results</h2>
-          <ul className="mt-2 list-disc pl-5 text-brand-700 space-y-1">
-            {study.results.map((r) => (
-              <li key={r}>{r}</li>
-            ))}
-          </ul>
-        </section>
+        {visibleCaseResults(study.results).length > 0 && (
+          <section>
+            <h2 className="text-xl font-bold text-brand-900">Result</h2>
+            <ul className="mt-2 list-disc pl-5 text-brand-700 space-y-1">
+              {visibleCaseResults(study.results).map((r) => (
+                <li key={r}>{r}</li>
+              ))}
+            </ul>
+          </section>
+        )}
         <section>
           <h2 className="text-xl font-bold text-brand-900">Services</h2>
           <ul className="mt-2 flex flex-wrap gap-2">

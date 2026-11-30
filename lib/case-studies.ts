@@ -45,10 +45,7 @@ export const caseStudies: CaseStudy[] = [
       "Placeholder: describe the client’s starting point and constraints.",
     solution:
       "Placeholder: describe channels, creative, and landing experience we delivered.",
-    results: [
-      "Placeholder metric or outcome",
-      "Placeholder metric or outcome",
-    ],
+    results: ["Result: [add real metric]", "Result: [add real metric]"],
     services: ["Digital Marketing & Paid Ads", "Social Media Management"],
   },
   {
@@ -63,10 +60,7 @@ export const caseStudies: CaseStudy[] = [
       "Placeholder: release cadence and quality pain points.",
     solution:
       "Placeholder: Playwright/API suite and CI integration summary.",
-    results: [
-      "Placeholder: regression time reduced",
-      "Placeholder: release confidence improved",
-    ],
+    results: ["Result: [add real metric]", "Result: [add real metric]"],
     services: ["QA & Test Automation", "API & Backend Development"],
   },
 ];
