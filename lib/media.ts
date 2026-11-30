@@ -59,6 +59,13 @@ export const sectionPhotos = {
     width: 1200,
     height: 900,
   },
+  portfolioHero: {
+    src: "/images/sections/portfolio-hero.webp",
+    alt: "Developers reviewing code and product work at a shared desk",
+    creditId: "section-portfolio-hero-v24",
+    width: 1200,
+    height: 900,
+  },
 } satisfies Record<string, SiteImage>;
 
 export const aboutPhotos = {
