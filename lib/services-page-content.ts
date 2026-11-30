@@ -1,0 +1,24 @@
+import type { ServiceFAQ } from "./types";
+
+export const servicesPageFaqs: ServiceFAQ[] = [
+  {
+    question: "Can you handle marketing and engineering on one project?",
+    answer:
+      "Yes. Websites, campaigns, and backends are often scoped together so tracking, forms, and WhatsApp flows stay consistent.",
+  },
+  {
+    question: "Do you work with clients outside Pakistan?",
+    answer:
+      "We are based in Lahore and work with clients across Pakistan and worldwide. Discovery and delivery are remote-friendly.",
+  },
+  {
+    question: "How do quotes work?",
+    answer:
+      "After a short discovery call or WhatsApp thread we send a written scope, timeline, and custom quote — no public price list.",
+  },
+  {
+    question: "Which tech stacks do you use?",
+    answer:
+      "Marketing sites are typically Next.js or similar fast stacks; backends in Python (FastAPI) or Node; QA with Playwright — chosen per brief.",
+  },
+];

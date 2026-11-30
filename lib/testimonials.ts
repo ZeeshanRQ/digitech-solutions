@@ -28,7 +28,17 @@ export const taaqTestimonial: Testimonial = {
 export const heroFeaturedTestimonial = taaqTestimonial;
 
 export const homeTestimonials: Testimonial[] = [
-  taaqTestimonial,
+  {
+    quote:
+      "Digitech bridged our marketing site with engineering support — QA checks before launches and a WhatsApp handoff our sales team actually uses. Updates feel controlled during busy expo seasons.",
+    name: "Rehan Adnan Qureshi",
+    role: "CEO",
+    company: "Enabling Solutions",
+    url: "https://www.e-sols.com",
+    // Hi-res: https://unavatar.io/linkedin/rehan-adnan-qureshi-25062416 (200×200, navy suit / arms crossed). Fallback: rehan-adnan-fallback.webp
+    photo: "/images/testimonials/rehan-adnan.webp",
+    logoFile: "clients/enabling-solutions.webp",
+  },
   {
     quote:
       "Digitech helped us streamline the site and route WhatsApp enquiries into one clear path. Product pages feel lighter on mobile, which matters when customers browse between work and evening shopping.",
@@ -45,21 +55,11 @@ export const homeTestimonials: Testimonial[] = [
     role: "Founder",
     company: "Mint Solutions",
     url: "https://www.mintsols.com",
-    // Hi-res: https://unavatar.io/linkedin/imranadnan (200×200, matches owner LinkedIn). Fallback: imran-adnan-fallback.webp (145×146 owner crop)
+    // Hi-res: https://unavatar.io/linkedin/imranadnan (200×200, matches owner LinkedIn). Fallback: imran-adnan-fallback.webp
     photo: "/images/testimonials/imran-adnan.webp",
     logoFile: "testimonials/logos/mint-solutions.webp",
   },
-  {
-    quote:
-      "Digitech bridged our marketing site with engineering support — QA checks before launches and a WhatsApp handoff our sales team actually uses. Updates feel controlled during busy expo seasons.",
-    name: "Rehan Adnan Qureshi",
-    role: "CEO",
-    company: "Enabling Solutions",
-    url: "https://www.e-sols.com",
-    // Hi-res: https://unavatar.io/linkedin/rehan-adnan-qureshi-25062416 (200×200, navy suit / arms crossed). Fallback: rehan-adnan-fallback.webp
-    photo: "/images/testimonials/rehan-adnan.webp",
-    logoFile: "clients/enabling-solutions.webp",
-  },
+  taaqTestimonial,
 ];
 
 export function formatTestimonialAttribution(t: Testimonial): string {

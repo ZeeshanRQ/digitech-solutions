@@ -18,6 +18,7 @@ export const engagementModels: EngagementModel[] = [
       "Launch checklist and handover",
       "Post-launch support window (as scoped)",
       "Single point of contact for delivery",
+      "You own the code, designs and accounts",
     ],
   },
   {
@@ -30,7 +31,7 @@ export const engagementModels: EngagementModel[] = [
       "SEO, content, or ads execution (as scoped)",
       "Site updates and performance checks",
       "Reporting you can read",
-      "Flexible hours with clear boundaries",
+      "Fixed monthly hours, unused hours explained",
     ],
   },
   {
@@ -44,6 +45,7 @@ export const engagementModels: EngagementModel[] = [
       "Code review and release support",
       "Time zone overlap agreed upfront",
       "Scale up or down with notice",
+      "NDA and IP ownership included",
     ],
   },
 ];

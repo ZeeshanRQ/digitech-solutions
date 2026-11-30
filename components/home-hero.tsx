@@ -63,7 +63,6 @@ export function HomeHero() {
             <CtaButton variant="secondary" href="/contact">
               Let&apos;s talk
             </CtaButton>
-            <CtaButton variant="whatsapp" />
           </div>
           <ul className="mt-3 hidden flex-wrap gap-x-4 gap-y-1 text-sm text-brand-600 xl:mt-4 xl:flex">
             {["SEO & paid ads", "Fast websites", "Custom apps & QA", siteConfig.contact.address.full].map((item) => (

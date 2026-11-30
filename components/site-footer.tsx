@@ -18,10 +18,16 @@ export function SiteFooter() {
           <div>
             <h2 className="font-display text-2xl font-bold text-white">Ready for a free quote?</h2>
             <p className="mt-2 max-w-md text-sm text-brand-300">
-              Marketing, websites, or engineering — we&apos;ll scope it in plain English on WhatsApp.
+              Marketing, websites or software, for clients in Pakistan and worldwide. We&apos;ll reply on WhatsApp with
+              clear next steps.
             </p>
           </div>
-          <CtaButton variant="whatsapp" />
+          <div className="flex flex-wrap gap-3">
+            <CtaButton variant="whatsapp" />
+            <CtaButton variant="secondary" href="/contact" className="!border-white/20 !bg-white/10 !text-white">
+              Let&apos;s talk
+            </CtaButton>
+          </div>
         </div>
       </div>
       <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">

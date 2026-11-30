@@ -1,4 +1,3 @@
-import { CtaButton } from "@/components/cta-button";
 import { SectionHeading } from "@/components/section-heading";
 import { FaqList } from "@/components/faq-list";
 import { EngagementModelsSection } from "@/components/engagement-models-section";
@@ -53,32 +52,6 @@ export default function HomePage() {
           <FaqList items={homeFaqs} />
         </Reveal>
       </section>
-
-      <section className="relative overflow-hidden text-white">
-        <FinalCta />
-      </section>
-    </>
-  );
-}
-
-function FinalCta() {
-  return (
-    <>
-      <div className="absolute inset-0 bg-gradient-to-br from-brand-900 via-brand-950 to-brand-900" />
-      <div className="section-pad relative mx-auto max-w-6xl text-center">
-        <Reveal>
-          <h2 className="font-display text-3xl font-bold sm:text-4xl">Get a free quote today</h2>
-          <p className="mx-auto mt-4 max-w-xl text-lg text-brand-200">
-            Tell us what you&apos;re building in Lahore — we&apos;ll reply on WhatsApp with next steps.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <CtaButton variant="whatsapp" />
-            <CtaButton variant="secondary" href="/contact" className="!border-white/20 !bg-white/10 !text-white">
-              Use contact form
-            </CtaButton>
-          </div>
-        </Reveal>
-      </div>
     </>
   );
 }

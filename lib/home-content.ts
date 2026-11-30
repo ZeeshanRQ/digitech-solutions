@@ -9,7 +9,7 @@ export const homeFaqs: ServiceFAQ[] = [
   {
     question: "Do you work with businesses outside Lahore?",
     answer:
-      "Yes. We're based in Lahore and serve clients across Pakistan and overseas — remote discovery and delivery are standard.",
+      "Yes. We're based in Lahore and work with clients across Pakistan and worldwide — remote discovery and delivery are standard.",
   },
   {
     question: "What does a free quote include?",

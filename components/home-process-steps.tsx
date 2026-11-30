@@ -15,9 +15,14 @@ const steps: { num: string; title: string; description: string; icon: LucideIcon
   { num: "04", title: "Improve", description: "Reports you can read, then optimize what works.", icon: TrendingUp },
 ];
 
-export function HomeProcessSteps() {
+type HomeProcessStepsProps = {
+  /** Tighter vertical spacing when embedded (e.g. services hub) */
+  compact?: boolean;
+};
+
+export function HomeProcessSteps({ compact }: HomeProcessStepsProps = {} as HomeProcessStepsProps) {
   return (
-    <section className="section-pad mx-auto max-w-6xl">
+    <section className={`mx-auto max-w-6xl ${compact ? "px-4 py-10 sm:px-6" : "section-pad"}`}>
       <div className="grid gap-6 lg:grid-cols-[3fr_2fr] lg:items-center lg:gap-8">
         <Reveal>
           <div className="[&>div]:mb-0">
