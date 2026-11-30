@@ -6,10 +6,10 @@ import { serviceContent as websiteEcommerceDesign } from "./website-ecommerce-de
 import { serviceContent as brandingBusinessNaming } from "./branding-business-naming";
 import { serviceContent as graphicDesign3dModelling } from "./graphic-design-3d-modelling";
 import { serviceContent as contentWriting } from "./content-writing";
-import { serviceContent as customWebAppsSaas } from "./custom-web-apps-saas";
+import { serviceContent as fullStackWebDevelopment } from "./full-stack-web-development";
 import { serviceContent as qaTestAutomation } from "./qa-test-automation";
 import { serviceContent as aiChatbotsWhatsappAutomation } from "./ai-chatbots-whatsapp-automation";
-import { serviceContent as apiBackendDevelopment } from "./api-backend-development";
+import { serviceContent as aiDevelopmentIntegration } from "./ai-development-integration";
 import { serviceContent as gohighlevelCrm } from "./gohighlevel-crm";
 import { serviceContent as n8nAutomation } from "./n8n-automation";
 
@@ -21,10 +21,10 @@ export const serviceContentBySlug: Record<string, ServiceExtendedContent> = {
   "branding-business-naming": brandingBusinessNaming,
   "graphic-design-3d-modelling": graphicDesign3dModelling,
   "content-writing": contentWriting,
-  "custom-web-apps-saas": customWebAppsSaas,
+  "full-stack-web-development": fullStackWebDevelopment,
   "qa-test-automation": qaTestAutomation,
   "ai-chatbots-whatsapp-automation": aiChatbotsWhatsappAutomation,
-  "api-backend-development": apiBackendDevelopment,
+  "ai-development-integration": aiDevelopmentIntegration,
   "gohighlevel-crm": gohighlevelCrm,
   "n8n-automation": n8nAutomation,
 };
@@ -51,6 +51,11 @@ export function countServicePageWords(content: ServiceExtendedContent): number {
   for (const item of content.process) parts.push(item.title, item.description);
   for (const item of content.benefits) parts.push(item.title, item.description);
   for (const item of content.mistakes) parts.push(item.title, item.description);
+  if (content.stackLayers) {
+    for (const layer of content.stackLayers) {
+      parts.push(layer.title, layer.intro, ...layer.items);
+    }
+  }
   for (const item of content.faqs) parts.push(item.question, item.answer);
 
   return parts.reduce((total, text) => total + wordsIn(text), 0);

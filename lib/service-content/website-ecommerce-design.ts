@@ -245,5 +245,5 @@ export const serviceContent: ServiceExtendedContent = {
       answer: pricingFaqAnswer,
     },
   ],
-  relatedSlugs: ["seo", "custom-web-apps-saas", "digital-marketing-paid-ads"],
+  relatedSlugs: ["seo", "full-stack-web-development", "digital-marketing-paid-ads"],
 };

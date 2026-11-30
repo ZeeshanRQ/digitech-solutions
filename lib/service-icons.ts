@@ -1,6 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import {
   Bot,
+  Brain,
   Brush,
   Code2,
   FileText,
@@ -25,10 +26,10 @@ export const serviceIconBySlug: Record<string, LucideIcon> = {
   "branding-business-naming": Sparkles,
   "graphic-design-3d-modelling": Brush,
   "content-writing": FileText,
-  "custom-web-apps-saas": Layers,
+  "full-stack-web-development": Layers,
   "qa-test-automation": TestTube2,
   "ai-chatbots-whatsapp-automation": Bot,
-  "api-backend-development": Code2,
+  "ai-development-integration": Brain,
   "gohighlevel-crm": Target,
   "n8n-automation": Zap,
 };

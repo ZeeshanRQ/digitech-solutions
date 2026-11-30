@@ -15,6 +15,8 @@ type FaqSectionProps = {
   items: ServiceFAQ[];
   id?: string;
   className?: string;
+  /** Home page hides this when the footer gradient CTA sits directly below */
+  showContactCard?: boolean;
 };
 
 export function FaqSection({
@@ -24,6 +26,7 @@ export function FaqSection({
   items,
   id = "faq-section",
   className = "",
+  showContactCard = true,
 }: FaqSectionProps) {
   const [openIndex, setOpenIndex] = useState(0);
 
@@ -40,19 +43,21 @@ export function FaqSection({
             {title ?? `Questions about ${subject}`}
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-brand-600 sm:text-base">{defaultIntro}</p>
-          <div className="mt-6 rounded-2xl border border-brand-100 bg-white p-5 shadow-sm ring-1 ring-brand-100/80">
-            <p className="font-display text-sm font-bold text-brand-900">Still have questions?</p>
-            <p className="mt-1 text-xs text-brand-600">WhatsApp is usually fastest for a custom quote.</p>
-            <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-              <CtaButton variant="whatsapp" className="w-full sm:w-auto" />
-              <Link
-                href="/contact"
-                className="inline-flex w-full items-center justify-center rounded-xl border border-brand-200 bg-brand-50 px-5 py-3 text-sm font-bold text-brand-800 transition hover:bg-white sm:w-auto"
-              >
-                Contact form
-              </Link>
+          {showContactCard ? (
+            <div className="mt-6 rounded-2xl border border-brand-100 bg-white p-5 shadow-sm ring-1 ring-brand-100/80">
+              <p className="font-display text-sm font-bold text-brand-900">Still have questions?</p>
+              <p className="mt-1 text-xs text-brand-600">WhatsApp is usually fastest for a custom quote.</p>
+              <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+                <CtaButton variant="whatsapp" className="w-full sm:w-auto" />
+                <Link
+                  href="/contact"
+                  className="inline-flex w-full items-center justify-center rounded-xl border border-brand-200 bg-brand-50 px-5 py-3 text-sm font-bold text-brand-800 transition hover:bg-white sm:w-auto"
+                >
+                  Contact form
+                </Link>
+              </div>
             </div>
-          </div>
+          ) : null}
         </div>
 
         <div className="space-y-3">

@@ -16,6 +16,26 @@ const nextConfig: NextConfig = {
         destination: "/blog/website-essentials-lahore-2026/",
         permanent: true,
       },
+      {
+        source: "/services/custom-web-apps-saas",
+        destination: "/services/full-stack-web-development",
+        permanent: true,
+      },
+      {
+        source: "/services/custom-web-apps-saas/",
+        destination: "/services/full-stack-web-development/",
+        permanent: true,
+      },
+      {
+        source: "/services/api-backend-development",
+        destination: "/services/full-stack-web-development",
+        permanent: true,
+      },
+      {
+        source: "/services/api-backend-development/",
+        destination: "/services/full-stack-web-development/",
+        permanent: true,
+      },
     ];
   },
   images: {

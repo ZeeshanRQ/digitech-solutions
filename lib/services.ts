@@ -234,20 +234,21 @@ export const services: ServiceDetail[] = [
       "SEO content writing for Lahore businesses — web copy and blogs by Digitech Solutions.",
   },
   {
-    slug: "custom-web-apps-saas",
-    title: "Custom Web Apps & SaaS",
+    slug: "full-stack-web-development",
+    title: "Full-Stack Web Development",
     category: "engineering",
     shortDescription:
-      "Product-minded engineering — dashboards, portals, and SaaS MVPs with maintainable code.",
+      "React/Next.js frontends and Node/Python APIs in one team — portals, SaaS, and internal tools with QA built in.",
     overview:
-      "When off-the-shelf tools break, we build tailored web applications. Our founder’s backend and QA background means we ship features with tests and observability in mind.",
+      "We ship complete web products: responsive TypeScript UI, SQL-backed APIs, auth, integrations, and automated tests. No split between a “frontend agency” and a separate backend shop.",
     includes: [
-      "Requirements & technical design",
-      "React/Next.js frontends",
-      "API design (Node/Python)",
-      "Auth, roles, and admin panels",
-      "Deployment & CI guidance",
-      "Documentation for your team",
+      "Discovery & technical design",
+      "React, Next.js, TypeScript, Tailwind UI",
+      "Node.js or Python APIs & SQL data layer",
+      "Auth, roles, admin panels",
+      "Integrations (payments, CRM, messaging)",
+      "Playwright/Postman QA on critical paths",
+      "Deployment, docs, and handover",
     ],
     process: defaultProcess,
     faqs: [
@@ -257,7 +258,7 @@ export const services: ServiceDetail[] = [
       },
     ],
     metaDescription:
-      "Custom web apps and SaaS development in Lahore — Digitech Solutions software house.",
+      "Full-stack web development in Lahore — React, Next.js, Node, Python, APIs, and test automation by Digitech Solutions.",
   },
   {
     slug: "qa-test-automation",
@@ -313,30 +314,31 @@ export const services: ServiceDetail[] = [
       "AI chatbots and WhatsApp automation in Lahore — Digitech Solutions.",
   },
   {
-    slug: "api-backend-development",
-    title: "API & Backend Development",
+    slug: "ai-development-integration",
+    title: "AI Development & Integration",
     category: "engineering",
     shortDescription:
-      "Reliable APIs, databases, and integrations in Python or Node — built for scale.",
+      "LLM apps, agents, and RAG on your data — OpenAI, Claude, and Gemini integrated into web products with evals.",
     overview:
-      "We design RESTful and webhook-driven backends with proper SQL modelling, authentication, and monitoring. Ideal for mobile apps, internal tools, and partner integrations.",
+      "We engineer AI features inside your product: retrieval on private documents, copilots, API integrations, and prompt evals — distinct from WhatsApp chatbots and from workflow-only automation.",
     includes: [
-      "API design & OpenAPI docs",
-      "Python (FastAPI) or Node backends",
-      "SQL schema & migrations",
-      "Third-party integrations",
-      "Rate limiting & security basics",
-      "Staging + production deploy support",
+      "Use-case discovery and feasibility",
+      "RAG pipelines on your documents or data",
+      "OpenAI, Claude, and Gemini API integration",
+      "Agents and tool use with guardrails",
+      "In-app AI UX (streaming, citations, feedback)",
+      "Prompt engineering and evaluation suites",
     ],
     process: defaultProcess,
     faqs: [
       {
-        question: "Cloud or on-prem?",
-        answer: "We typically deploy on VPS or managed cloud — your compliance needs guide the choice.",
+        question: "Is this the same as WhatsApp chatbots?",
+        answer:
+          "No — chatbots focus on messaging channels and FAQs. This service builds AI inside your web app or backend with RAG, agents, and production evals.",
       },
     ],
     metaDescription:
-      "API and backend development in Lahore — Python, Node, SQL by Digitech Solutions.",
+      "AI development and integration in Lahore — LLM apps, RAG, agents, and API integration by Digitech Solutions.",
   },
   {
     slug: "gohighlevel-crm",

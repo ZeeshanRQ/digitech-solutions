@@ -246,8 +246,7 @@ export const serviceContent: ServiceExtendedContent = {
     },
   ],
   relatedSlugs: [
-    "custom-web-apps-saas",
-    "api-backend-development",
+    "full-stack-web-development",
     "website-ecommerce-design",
   ],
 };

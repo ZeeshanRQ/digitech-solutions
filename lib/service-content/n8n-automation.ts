@@ -7,7 +7,7 @@ export const serviceContent: ServiceExtendedContent = {
     "n8n and workflow automation from Lahore: connect apps, sync data, automate reports and AI tasks with reliable, documented, self-hostable workflows.",
   overviewParagraphs: [
     "Look closely at a growing business and you will find people acting as human glue: copying leads from a form into a sheet, exporting orders into accounting software, sending the same status message again and again. These tasks are small but constant, and they quietly consume hours while introducing mistakes. Our n8n and workflow automation service in Lahore replaces that glue work with reliable automated flows.",
-    "n8n is a flexible, node-based automation tool that can be self-hosted or run in the cloud, making it attractive for teams that want control over their data and costs. We use it to connect hundreds of apps and APIs, from CRMs, spreadsheets and payment systems to messaging platforms, databases and AI models. Typical workflows include lead routing, invoice and order syncing, scheduled reporting, content pipelines, customer notifications, document processing and AI-assisted classification or summarisation. When a tool lacks a ready-made connector, we call its API directly or write custom code inside the workflow.",
+    "n8n is a flexible, node-based automation tool that can be self-hosted or run in the cloud, making it attractive for teams that want control over their data and costs. We use it to connect hundreds of apps and APIs, from CRMs, spreadsheets and payment systems to messaging platforms, databases and AI models. Typical workflows include lead routing, invoice and order syncing, scheduled reporting, content pipelines, customer notifications, document processing and AI-assisted classification or summarisation. When a tool lacks a ready-made connector, we call its API directly or write custom code inside the workflow. Product-facing copilots, large RAG corpora, and multi-step agents inside your own app are usually scoped under our AI Development & Integration service instead — n8n is the spine for operational glue, not a replacement for bespoke AI product engineering.",
     "We build automations the way engineers build software, not as fragile one-off hacks. Workflows get clear naming, error handling, retries, alerts when something fails and documentation describing what each step does. For self-hosted setups we handle secure deployment, backups and updates. We are an independent agency and do not claim any official partnership with the n8n team. For Pakistani businesses and companies worldwide, the outcome is the same: fewer manual tasks, fewer errors, and a team that spends its time on work that needs human judgement.",
   ],
   whoItsFor: [
@@ -223,7 +223,7 @@ export const serviceContent: ServiceExtendedContent = {
     {
       question: "Can you add AI to our workflows?",
       answer:
-        "Yes. We can use language models to classify messages, extract details, summarise text or draft replies, with checks and human approval where mistakes would matter.",
+        "Yes. We can use language models to classify messages, extract details, summarise text or draft replies, with checks and human approval where mistakes would matter. For full in-app AI experiences with retrieval on your documents and evaluation suites, see AI Development & Integration — we will not pretend a single n8n node is the same as that depth of work.",
     },
     {
       question: "What happens if a workflow fails?",
@@ -242,7 +242,8 @@ export const serviceContent: ServiceExtendedContent = {
   ],
   relatedSlugs: [
     "ai-chatbots-whatsapp-automation",
+    "ai-development-integration",
     "gohighlevel-crm",
-    "api-backend-development",
+    "full-stack-web-development",
   ],
 };

@@ -9,6 +9,7 @@ export const serviceContent: ServiceExtendedContent = {
     "In Pakistan, WhatsApp is where business happens. Customers ask about prices, availability, delivery and appointments there, and they expect a quick reply. When your team is busy, asleep or simply overloaded, those messages wait, and many of those customers quietly move on. Our AI chatbot and WhatsApp automation service in Lahore helps you answer faster without losing the personal touch.",
     "We design conversational assistants for WhatsApp, your website, Instagram and Facebook Messenger. A well-built bot greets visitors, answers common questions from your own approved information, qualifies leads, books appointments, shares catalogues, confirms orders and sends status updates. Behind the scenes it connects to your CRM, spreadsheets, calendar or store, so each conversation becomes organised data instead of a scrolling chat. When a customer needs a person, or the bot is unsure, the conversation is handed to your team with full context.",
     "We build with a practical mindset. Chatbots should reduce repetitive work, not frustrate customers, so we limit them to what they do well, write natural bilingual conversations in English, Urdu and Roman Urdu, and test thoroughly with real questions before launch. We use the official WhatsApp Business Platform where appropriate and explain its rules around message templates and opt-in, so your account stays in good standing. For clinics, schools, real estate teams, online stores and service firms across Pakistan and abroad, the result is quicker responses, fewer missed leads and a team free to handle conversations that truly need them.",
+    "If you need LLM features inside your own web application — RAG on private documents, copilots for staff, or multi-step agents with evals — that is a separate engineering track. See our AI Development & Integration service for product-embedded AI; keep this page in mind when the priority is customer messaging on WhatsApp and social channels.",
   ],
   whoItsFor: [
     {
@@ -234,9 +235,19 @@ export const serviceContent: ServiceExtendedContent = {
         "Yes. We build for web chat, Instagram, Facebook Messenger and WhatsApp, often sharing one knowledge base so answers stay consistent across channels.",
     },
     {
+      question: "How is this different from AI development for my product?",
+      answer:
+        "This service is channel-first: conversations on WhatsApp and social messaging, lead capture, and human handoff. AI Development & Integration is for LLM features inside your own app or backend — RAG on private data, copilots, API integrations, and evaluation suites. Many clients use chatbots for customers and product AI for staff; we help you scope which side you need first.",
+    },
+    {
       question: "How much do AI chatbots and WhatsApp automation cost?",
       answer: pricingFaqAnswer,
     },
   ],
-  relatedSlugs: ["gohighlevel-crm", "n8n-automation", "api-backend-development"],
+  relatedSlugs: [
+    "gohighlevel-crm",
+    "n8n-automation",
+    "ai-development-integration",
+    "full-stack-web-development",
+  ],
 };

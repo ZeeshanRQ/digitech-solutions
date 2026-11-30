@@ -139,6 +139,10 @@
     "sourceId": "photo-1555949963-aa79dcee981c",
     "from": "v23-fix-photos.mjs"
   },
+  "services/ai-development-integration.webp": {
+    "sourceId": "pexels-8439099",
+    "from": "v35-photos.mjs"
+  },
   "services/api-backend.webp": {
     "sourceId": "photo-1558494949-ef010cbdcc31",
     "from": "download-photos.sh"
@@ -159,6 +163,10 @@
     "sourceId": "photo-1460925895917-afdab827c52f",
     "from": "download-photos.sh"
   },
+  "services/full-stack-web-development.webp": {
+    "sourceId": "pexels-1181244",
+    "from": "v35-photos.mjs"
+  },
   "services/gohighlevel-crm.webp": {
     "sourceId": "photo-1551288049-bebda4e38f71",
     "from": "v26-service-photos.mjs"
@@ -170,6 +178,10 @@
   "services/hub/ai-chatbots-whatsapp-automation.webp": {
     "sourceId": "photo-1600880292203-757bb62b4baf",
     "from": "v23-fix-photos.mjs"
+  },
+  "services/hub/ai-development-integration.webp": {
+    "sourceId": "pexels-7561355",
+    "from": "v35-photos.mjs"
   },
   "services/hub/api-backend-development.webp": {
     "sourceId": "pexels-security-protection-anti-virus-software-60504.jpeg",
@@ -190,6 +202,10 @@
   "services/hub/digital-marketing-paid-ads.webp": {
     "sourceId": "pexels-590022",
     "from": "v22-unique-photos.mjs"
+  },
+  "services/hub/full-stack-web-development.webp": {
+    "sourceId": "pexels-4974915",
+    "from": "v35-photos.mjs"
   },
   "services/hub/gohighlevel-crm.webp": {
     "sourceId": "photo-1504868584819-f8e8b4b6d7e3",

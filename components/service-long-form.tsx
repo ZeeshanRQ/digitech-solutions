@@ -35,6 +35,40 @@ export function ServiceLongForm({ content, serviceName, serviceSlug }: ServiceLo
       </Reveal>
     </section>
 
+    {content.stackLayers?.length ? (
+      <section className="border-y border-brand-100 bg-gradient-to-b from-brand-50 to-white">
+        <div className="section-pad mx-auto max-w-6xl">
+          <Reveal>
+            <SectionHeading
+              title="How we build full-stack"
+              description="One team owns the interface and the server — aligned contracts, shared quality bar, and no handoff gaps."
+              align="center"
+            />
+          </Reveal>
+          <div className="mt-10 grid gap-8 lg:grid-cols-2">
+            {content.stackLayers.map((layer, i) => (
+              <Reveal key={layer.title} delay={i * 0.05}>
+                <GlassCard className="h-full p-7 !bg-white/95">
+                  <h3 className="font-display text-xl font-bold text-brand-900">{layer.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-brand-600">{layer.intro}</p>
+                  <ul className="mt-4 space-y-2 text-sm text-brand-700">
+                    {layer.items.map((item) => (
+                      <li key={item} className="flex gap-2">
+                        <span className="text-accent-500" aria-hidden>
+                          ✓
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </GlassCard>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+    ) : null}
+
     <section className="border-y border-brand-100 bg-gradient-to-b from-brand-50 to-white">
       <div className="section-pad mx-auto max-w-6xl">
         <Reveal>

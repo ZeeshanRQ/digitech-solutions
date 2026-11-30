@@ -26,6 +26,12 @@ export type ServiceProcessStep = {
   description: string;
 };
 
+export type ServiceStackLayer = {
+  title: string;
+  intro: string;
+  items: string[];
+};
+
 export type ServiceExtendedContent = {
   /** Primary keyword title segment — full title becomes `{seoTitle} | Digitech Solutions` */
   seoTitle: string;
@@ -39,4 +45,6 @@ export type ServiceExtendedContent = {
   mistakes: ServiceMistake[];
   faqs: ServiceFAQ[];
   relatedSlugs: string[];
+  /** Optional Frontend / Backend capability blocks (full-stack service) */
+  stackLayers?: ServiceStackLayer[];
 };

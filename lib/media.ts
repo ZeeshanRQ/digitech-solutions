@@ -188,10 +188,10 @@ export const serviceImages: Record<string, SiteImage> = {
     width: 800,
     height: 533,
   },
-  "custom-web-apps-saas": {
-    src: "/images/services/custom-apps.webp",
-    alt: "Software engineer writing code for a web application",
-    creditId: "service-custom-apps",
+  "full-stack-web-development": {
+    src: "/images/services/full-stack-web-development.webp",
+    alt: "Developers reviewing a full-stack web application on dual monitors",
+    creditId: "service-full-stack-web-v35",
     width: 800,
     height: 533,
   },
@@ -209,10 +209,10 @@ export const serviceImages: Record<string, SiteImage> = {
     width: 800,
     height: 533,
   },
-  "api-backend-development": {
-    src: "/images/services/api-backend.webp",
-    alt: "Backend developer monitoring API services on server dashboards",
-    creditId: "service-api-backend",
+  "ai-development-integration": {
+    src: "/images/services/ai-development-integration.webp",
+    alt: "Abstract visualization of neural network nodes on a computer display",
+    creditId: "service-ai-development-integration-v35",
     width: 800,
     height: 533,
   },

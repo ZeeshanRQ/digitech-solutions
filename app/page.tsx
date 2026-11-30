@@ -46,6 +46,7 @@ export default function HomePage() {
           subject="working with Digitech"
           intro="Straight answers on how we quote, deliver, and support marketing and software work — without a fixed public price list."
           items={homeFaqs}
+          showContactCard={false}
         />
       </div>
     </>

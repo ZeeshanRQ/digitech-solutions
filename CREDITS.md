@@ -88,6 +88,10 @@ Created November 2025 for Digitech Solutions. **Not photographs of real people o
 | `public/images/services/seo.webp` | `service-seo` | Kaboompics.com | https://www.pexels.com/photo/person-using-macbook-pro-on-white-table-265087/ |
 | `public/images/services/graphic-design.webp` | `service-graphic-design` | Alejandro Escamilla | https://www.pexels.com/photo/turned-off-macbook-196644/ |
 | `public/images/services/content-writing.webp` | `service-content-writing` | picjumbo.com | https://www.pexels.com/photo/person-writing-on-notebook-261763/ |
+| `public/images/services/full-stack-web-development.webp` | `service-full-stack-web-v35` | ThisIsEngineering | https://www.pexels.com/photo/1181244/ |
+| `public/images/services/hub/full-stack-web-development.webp` | `service-full-stack-web-v35-hub-v22` | ThisIsEngineering | https://www.pexels.com/photo/4974915/ |
+| `public/images/services/ai-development-integration.webp` | `service-ai-development-integration-v35` | Tara Winstead | https://www.pexels.com/photo/8439099/ |
+| `public/images/services/hub/ai-development-integration.webp` | `service-ai-development-integration-v35-hub-v22` | cottonbro studio | https://www.pexels.com/photo/7561355/ |
 | `public/images/blog/website-essentials-cover.webp` | `blog-website-essentials` | Christina Morillo | https://www.pexels.com/photo/photo-of-people-using-laptop-and-macbook-pro-1181677/ |
 | `public/images/blog/website-cost-pakistan-cover.webp` | `service-website-design` (re-export) | Olia Gozha | https://unsplash.com/photos/person-using-macintosh-desk-Ihs1tj9-rGU |
 | `public/images/blog/whatsapp-automation-cover.webp` | `service-social-media` (re-export) | Kaboompics.com | https://www.pexels.com/photo/social-media-icons-267350/ |
