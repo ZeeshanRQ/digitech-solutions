@@ -2,8 +2,8 @@ import type { SiteImage } from "./media";
 
 export type CollageTile = SiteImage & {
   id: string;
-  /** Tailwind positioning for desktop absolute layout */
-  desktopClass: string;
+  /** lg:grid placement */
+  gridClass: string;
   floatDelay: number;
   floatY: number;
 };
@@ -16,7 +16,7 @@ export const heroCollageTiles: CollageTile[] = [
     creditId: "collage-boardroom",
     width: 480,
     height: 600,
-    desktopClass: "lg:left-[2%] lg:top-[18%] lg:w-[26%] lg:z-20",
+    gridClass: "lg:col-span-3 lg:col-start-1 lg:row-span-4 lg:row-start-2",
     floatDelay: 0,
     floatY: 10,
   },
@@ -27,9 +27,20 @@ export const heroCollageTiles: CollageTile[] = [
     creditId: "collage-devices",
     width: 520,
     height: 340,
-    desktopClass: "lg:left-[30%] lg:top-[4%] lg:w-[32%] lg:z-10",
+    gridClass: "lg:col-span-4 lg:col-start-4 lg:row-span-2 lg:row-start-1",
     floatDelay: 0.4,
     floatY: 8,
+  },
+  {
+    id: "designer",
+    src: "/images/hero/collage/designer.webp",
+    alt: "Brand designer reviewing color and typography boards in a studio",
+    creditId: "collage-designer-ai",
+    width: 440,
+    height: 560,
+    gridClass: "lg:col-span-2 lg:col-start-8 lg:row-span-3 lg:row-start-1",
+    floatDelay: 0.6,
+    floatY: 11,
   },
   {
     id: "whiteboard",
@@ -38,7 +49,7 @@ export const heroCollageTiles: CollageTile[] = [
     creditId: "collage-whiteboard",
     width: 560,
     height: 380,
-    desktopClass: "lg:left-[8%] lg:bottom-[6%] lg:w-[34%] lg:z-30",
+    gridClass: "lg:col-span-4 lg:col-start-3 lg:row-span-2 lg:row-start-4",
     floatDelay: 0.8,
     floatY: 12,
   },
@@ -49,20 +60,9 @@ export const heroCollageTiles: CollageTile[] = [
     creditId: "collage-developer",
     width: 420,
     height: 520,
-    desktopClass: "lg:right-[24%] lg:top-[28%] lg:w-[22%] lg:z-20",
+    gridClass: "lg:col-span-2 lg:col-start-7 lg:row-span-3 lg:row-start-3",
     floatDelay: 1.1,
     floatY: 9,
-  },
-  {
-    id: "designer",
-    src: "/images/hero/collage/designer.webp",
-    alt: "Brand designer reviewing color and typography boards in a studio",
-    creditId: "collage-designer-ai",
-    width: 440,
-    height: 560,
-    desktopClass: "lg:right-[38%] lg:top-[2%] lg:w-[20%] lg:z-10",
-    floatDelay: 0.6,
-    floatY: 11,
   },
   {
     id: "handshake",
@@ -71,7 +71,7 @@ export const heroCollageTiles: CollageTile[] = [
     creditId: "collage-handshake-ai",
     width: 500,
     height: 320,
-    desktopClass: "lg:right-[2%] lg:bottom-[8%] lg:w-[28%] lg:z-20",
+    gridClass: "lg:col-span-3 lg:col-start-10 lg:row-span-2 lg:row-start-4",
     floatDelay: 1.4,
     floatY: 7,
   },
