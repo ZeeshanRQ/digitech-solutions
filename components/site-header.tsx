@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useState } from "react";
 import { Logo } from "./logo";
 import { CtaButton } from "./cta-button";
-import { siteConfig, whatsappUrl } from "@/lib/site-config";
 
 const navLinks = [
   { href: "/services", label: "Services" },
@@ -20,22 +19,6 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40">
-      <div className="hidden border-b border-brand-800/50 bg-brand-950 text-xs text-brand-200 sm:block">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2 sm:px-6">
-          <p className="truncate">{siteConfig.contact.address.full}</p>
-          <div className="flex items-center gap-4">
-            <a href={siteConfig.contact.phoneHref} className="hover:text-accent-300 transition-colors">
-              {siteConfig.contact.phone}
-            </a>
-            <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-accent-300 transition-colors">
-              {siteConfig.contact.email}
-            </a>
-            <a href={whatsappUrl()} className="font-semibold text-[#25D366] hover:underline">
-              WhatsApp
-            </a>
-          </div>
-        </div>
-      </div>
       <div className="border-b border-white/10 bg-white/75 shadow-sm shadow-brand-900/5 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <Logo />

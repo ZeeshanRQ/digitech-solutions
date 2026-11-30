@@ -97,7 +97,7 @@ Update `siteConfig.url` when the domain is live so sitemap, canonical, and Open 
 
 ## Placeholders (before launch)
 
-- Phone: `+92 3XX XXXXXXX`
+- Phone: `+92 324 4495957` (WhatsApp: `https://wa.me/923244495957`)
 - WhatsApp number in `site-config.ts`
 - All **pricing** amounts in `lib/pricing.ts` (marked PLACEHOLDER)
 - **Testimonials** in `lib/testimonials.ts` (TAAQ verified; others placeholder)

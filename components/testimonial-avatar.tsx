@@ -9,8 +9,10 @@ type TestimonialAvatarProps = {
 };
 
 const sizeMap = {
+  /** Carousel cards — keep photos at native-on-screen ~48px to limit upscale blur */
   sm: { box: "h-12 w-12", px: 48, text: "text-sm" },
-  md: { box: "h-10 w-10", px: 40, text: "text-[10px]" },
+  /** Hero glass card — ~48px face crop */
+  md: { box: "h-12 w-12", px: 48, text: "text-[10px]" },
 } as const;
 
 /** Round avatar with teal ring; falls back to gradient initials. */
@@ -30,6 +32,9 @@ export function TestimonialAvatar({ name, photo, size = "sm", className = "" }: 
           alt=""
           width={dim.px}
           height={dim.px}
+          sizes={`${dim.px}px`}
+          quality={90}
+          unoptimized
           className="h-full w-full object-cover"
         />
       </span>

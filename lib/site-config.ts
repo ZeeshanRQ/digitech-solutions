@@ -10,8 +10,8 @@ export const siteConfig = {
   url: "https://digitechsolutions.pk",
 
   contact: {
-    phone: "+92 3XX XXXXXXX",
-    phoneHref: "tel:+923XXXXXXXXX",
+    phone: "+92 324 4495957",
+    phoneHref: "tel:+923244495957",
     email: "info@digitechsolutions.pk",
     address: {
       line1: "Lahore",
@@ -20,8 +20,8 @@ export const siteConfig = {
       full: "Lahore, Pakistan",
     },
     whatsapp: {
-      number: "923XXXXXXXXX",
-      display: "+92 3XX XXXXXXX",
+      number: "923244495957",
+      display: "+92 324 4495957",
       defaultMessage:
         "Hi Digitech Solutions — I'd like a free quote for your services.",
     },
@@ -36,9 +36,20 @@ export const siteConfig = {
   },
 
   social: {
-    facebook: "",
-    instagram: "",
-    linkedin: "",
+    // TODO: replace with Digitech Facebook page URL
+    facebook: "https://facebook.com/",
+    // TODO: replace with Digitech Instagram profile
+    instagram: "https://instagram.com/",
+    // TODO: replace with Digitech LinkedIn company page
+    linkedin: "https://linkedin.com/",
+    // TODO: replace with Digitech X profile
+    x: "https://x.com/",
+    // TODO: replace with Digitech YouTube channel
+    youtube: "https://youtube.com/",
+    // TODO: replace with Digitech TikTok profile (leave "" to hide)
+    tiktok: "https://tiktok.com/",
+    // TODO: optional Pinterest — empty string hides the icon
+    pinterest: "",
   },
 
   founder: {
