@@ -1,60 +1,95 @@
+import {
+  localSeoBody,
+  websiteCostPakistanBody,
+  websiteEssentialsBody,
+  whatsappAutomationBody,
+} from "./blog-article-bodies";
+
 export type BlogPost = {
   slug: string;
   title: string;
+  /** SEO title — defaults to title when omitted */
+  metaTitle: string;
+  metaDescription: string;
   excerpt: string;
+  category: string;
   publishedAt: string;
   readMinutes: number;
   body: string[];
 };
 
+function estimateReadMinutes(body: string[]): number {
+  const words = body.join(" ").split(/\s+/).filter(Boolean).length;
+  return Math.max(5, Math.round(words / 200));
+}
+
 export const blogPosts: BlogPost[] = [
   {
-    slug: "local-seo-lahore-businesses",
-    title: "Local SEO for Lahore Businesses: What Actually Moves the Needle",
+    slug: "whatsapp-automation-lahore-businesses",
+    title: "WhatsApp Automation for Lahore Businesses: Start With Routing, Not Spam",
+    metaTitle: "WhatsApp Automation in Lahore (2026) — Practical Guide for SMBs",
+    metaDescription:
+      "How Lahore businesses can use WhatsApp routing, FAQs, and light automation without hurting trust—plus when to involve APIs and engineering.",
     excerpt:
-      "Google Business Profile, neighbourhood keywords, and fast pages — a practical local SEO checklist for Lahore SMBs.",
-    publishedAt: "2025-11-15",
-    readMinutes: 7,
-    body: [
-      "If you serve customers in Lahore, local SEO is how you show up when people search “near me” or add neighbourhood names to their queries. National tactics alone won’t cut it.",
-      "## Claim and complete Google Business Profile",
-      "Use your real Lahore address or service area, add categories that match what you sell, and upload photos that look like your actual business — not stock imagery.",
-      "## Build location-aware pages",
-      "Service pages should mention areas you cover (DHA, Gulberg, Johar Town, etc.) only where it’s truthful. One strong city page plus service pages beats ten thin doorway pages.",
-      "## Get consistent citations",
-      "Match your business name, phone, and address everywhere — directories, Facebook, and your website footer. Inconsistent NAP data confuses Google.",
-      "## Speed and mobile experience",
-      "Most Lahore searches happen on mobile data. Compress images, avoid heavy WordPress plugins, and test on a mid-range Android phone.",
-      "## Reviews (real ones)",
-      "Ask satisfied customers for Google reviews after delivery. Never buy fake reviews — penalties aren’t worth it.",
-      "## Measure",
-      "Track calls, WhatsApp taps, and form fills — not just rankings. Digitech Solutions sets up this tracking on every site we ship.",
-    ],
+      "Unify your WhatsApp line, set business hours, and automate FAQs before broadcasts—patterns we see work for Lahore SMBs.",
+    category: "Automation",
+    publishedAt: "2025-11-30",
+    readMinutes: estimateReadMinutes(whatsappAutomationBody),
+    body: whatsappAutomationBody,
+  },
+  {
+    slug: "website-cost-pakistan-2026",
+    title: "How Much Does a Website Cost in Pakistan in 2026?",
+    metaTitle: "Website Cost in Pakistan (2026) — PKR Planning Bands for Lahore",
+    metaDescription:
+      "Honest PKR ranges for marketing sites, e‑commerce, and custom builds in Pakistan—what drives price and how to scope a quote without fake stats.",
+    excerpt:
+      "Brochure sites, stores, and custom portals sit in different PKR bands. Here is how to budget and what to include in a written scope.",
+    category: "Web development",
+    publishedAt: "2025-11-28",
+    readMinutes: estimateReadMinutes(websiteCostPakistanBody),
+    body: websiteCostPakistanBody,
   },
   {
     slug: "website-essentials-lahore-2025",
     title: "Website Essentials for Lahore Companies in 2025",
+    metaTitle: "Lahore Website Essentials — Speed, WhatsApp, and Trust",
+    metaDescription:
+      "What Lahore buyers expect from a vendor website: fast mobile pages, WhatsApp CTAs, clear services, and proof—without fake metrics.",
     excerpt:
       "What buyers expect from a Lahore vendor site: speed, WhatsApp, trust signals, and clarity on services.",
+    category: "Web design",
     publishedAt: "2025-11-22",
-    readMinutes: 6,
-    body: [
-      "Your website is often the second impression after a referral or ad. For Lahore B2B and local services, a few essentials separate credible vendors from template clutter.",
-      "## WhatsApp-first contact",
-      "Prominent WhatsApp buttons outperform generic contact forms for many local buyers. Keep message prefills short and professional.",
-      "## Service clarity above the fold",
-      "Visitors should understand what you sell in five seconds. A hero line, three service pillars, and proof (case study or client logos when you have permission) work better than carousels.",
-      "## Performance",
-      "Aim for Lighthouse 90+ on mobile. Static or edge-hosted sites beat bloated themes for both SEO and conversion.",
-      "## Trust without fiction",
-      "Use real projects, real team photos, and labelled testimonials. Placeholder stats erode trust — we mark placeholders clearly until you approve real copy.",
-      "## Engineering when you outgrow templates",
-      "Portals, automation, and integrations belong in a proper stack. That’s where a software-minded agency earns its keep alongside marketing.",
-      "Need a rebuild? Message us on WhatsApp for a free scope review.",
-    ],
+    readMinutes: estimateReadMinutes(websiteEssentialsBody),
+    body: websiteEssentialsBody,
+  },
+  {
+    slug: "local-seo-lahore-businesses",
+    title: "Local SEO for Lahore Businesses: What Actually Moves the Needle",
+    metaTitle: "Local SEO Lahore — GBP, Citations & Mobile Tips",
+    metaDescription:
+      "Practical local SEO for Lahore SMBs: Google Business Profile, neighbourhood pages, citations, reviews, and WhatsApp tracking.",
+    excerpt:
+      "Google Business Profile, neighbourhood keywords, and fast pages — a practical local SEO checklist for Lahore SMBs.",
+    category: "SEO",
+    publishedAt: "2025-11-15",
+    readMinutes: estimateReadMinutes(localSeoBody),
+    body: localSeoBody,
   },
 ];
 
 export function getPostBySlug(slug: string): BlogPost | undefined {
   return blogPosts.find((p) => p.slug === slug);
+}
+
+export function getLatestBlogPosts(limit = 3): BlogPost[] {
+  return [...blogPosts].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, limit);
+}
+
+export function formatBlogDate(iso: string): string {
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(new Date(iso));
 }

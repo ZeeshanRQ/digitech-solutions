@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/json-ld";
 import { blogPosts, getPostBySlug, type BlogPost } from "@/lib/blog-posts";
+import { articleJsonLd } from "@/lib/json-ld";
 import { buildMetadata } from "@/lib/metadata";
+import { siteConfig } from "@/lib/site-config";
 import { CtaButton } from "@/components/cta-button";
 import { blogCovers, type SiteImage } from "@/lib/media";
 import { SiteImage as SiteImageComponent } from "@/components/ui/site-image";
@@ -15,8 +18,8 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">) {
   const post = getPostBySlug(slug);
   if (!post) return {};
   return buildMetadata({
-    title: post.title,
-    description: post.excerpt,
+    title: post.metaTitle,
+    description: post.metaDescription,
     path: `/blog/${slug}`,
   });
 }
@@ -41,9 +44,11 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
   const post = getPostBySlug(slug);
   if (!post) notFound();
   const cover = blogCovers[slug];
+  const imageUrl = cover ? `${siteConfig.url}${cover.src}` : undefined;
 
   return (
     <>
+      <JsonLd data={articleJsonLd(post, imageUrl)} />
       {cover && <BlogCoverHero cover={cover} />}
       <section className="border-b border-brand-100 bg-brand-50">
         <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
@@ -75,7 +80,10 @@ function BlogCoverHero({ cover }: { cover: SiteImage }) {
 function ArticleMeta({ post }: { post: BlogPost }) {
   return (
     <>
-      <time dateTime={post.publishedAt} className="mt-4 block text-sm text-brand-500">
+      <span className="mt-4 inline-block rounded-full bg-accent-500/10 px-2.5 py-0.5 text-xs font-semibold text-accent-700">
+        {post.category}
+      </span>
+      <time dateTime={post.publishedAt} className="mt-3 block text-sm text-brand-500">
         {post.publishedAt} · {post.readMinutes} min read
       </time>
       <h1 className="font-display mt-2 text-3xl font-bold tracking-tight text-brand-900">{post.title}</h1>

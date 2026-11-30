@@ -31,7 +31,10 @@ export default function BlogIndexPage() {
                   </Link>
                 )}
                 <div className="p-6 sm:p-8">
-                  <time dateTime={post.publishedAt} className="text-sm text-brand-500">
+                  <span className="inline-block rounded-full bg-accent-500/10 px-2.5 py-0.5 text-xs font-semibold text-accent-700">
+                    {post.category}
+                  </span>
+                  <time dateTime={post.publishedAt} className="mt-2 block text-sm text-brand-500">
                     {post.publishedAt} · {post.readMinutes} min read
                   </time>
                   <h2 className="font-display mt-2 text-xl font-bold text-brand-900">

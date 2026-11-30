@@ -179,6 +179,20 @@ export const blogCovers: Record<string, SiteImage> = {
     width: 1200,
     height: 630,
   },
+  "website-cost-pakistan-2026": {
+    src: "/images/blog/website-cost-pakistan-cover.webp",
+    alt: "Professional workspace with laptop showing web design mockups",
+    creditId: "service-website-design",
+    width: 1200,
+    height: 630,
+  },
+  "whatsapp-automation-lahore-businesses": {
+    src: "/images/blog/whatsapp-automation-cover.webp",
+    alt: "Social media and messaging icons representing digital communication",
+    creditId: "service-social-media",
+    width: 1200,
+    height: 630,
+  },
 };
 
 export const caseCovers: Record<string, SiteImage> = {

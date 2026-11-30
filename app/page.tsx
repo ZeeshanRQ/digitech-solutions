@@ -6,6 +6,7 @@ import { PricingGrid } from "@/components/pricing-grid";
 import { JsonLd } from "@/components/json-ld";
 import { faqJsonLd } from "@/lib/json-ld";
 import { homeFaqs } from "@/lib/home-content";
+import { HomeBlogSection } from "@/components/home-blog-section";
 import { HomeTestimonials } from "@/components/home-testimonials";
 import { marketingPackages } from "@/lib/pricing";
 import { caseStudies } from "@/lib/case-studies";
@@ -37,6 +38,8 @@ export default function HomePage() {
       <HomeWhyChoose />
 
       <HomeTestimonials />
+
+      <HomeBlogSection />
 
       <StatsBand />
       <LogoStrip />

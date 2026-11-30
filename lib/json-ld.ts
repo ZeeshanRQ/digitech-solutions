@@ -1,4 +1,5 @@
 import { siteConfig } from "./site-config";
+import type { BlogPost } from "./blog-posts";
 import type { ServiceFAQ } from "./types";
 
 export function localBusinessJsonLd() {
@@ -37,6 +38,33 @@ export function serviceJsonLd(name: string, description: string, url: string) {
     },
     areaServed: "Lahore, Pakistan",
     url,
+  };
+}
+
+export function articleJsonLd(post: BlogPost, imageUrl?: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.metaTitle,
+    description: post.metaDescription,
+    datePublished: post.publishedAt,
+    dateModified: post.publishedAt,
+    author: {
+      "@type": "Organization",
+      name: siteConfig.legalName,
+      url: siteConfig.url,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.legalName,
+      url: siteConfig.url,
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${siteConfig.url}/blog/${post.slug}`,
+    },
+    ...(imageUrl ? { image: [imageUrl] } : {}),
+    url: `${siteConfig.url}/blog/${post.slug}`,
   };
 }
 

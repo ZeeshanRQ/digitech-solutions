@@ -2,13 +2,21 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import useEmblaCarousel from "embla-carousel-react";
-import Autoplay from "embla-carousel-autoplay";
 import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
 import { GlassCard } from "@/components/glass-card";
 import { Reveal } from "@/components/motion/reveal";
 import { TestimonialAvatar } from "@/components/testimonial-avatar";
 import { homeTestimonials, testimonialLogoSrc, type Testimonial } from "@/lib/testimonials";
+
+const COUNT = homeTestimonials.length;
+const AUTOPLAY_MS = 5000;
+
+function slidesVisible(): number {
+  if (typeof window === "undefined") return 1;
+  if (window.matchMedia("(min-width: 1024px)").matches) return 3;
+  if (window.matchMedia("(min-width: 640px)").matches) return 2;
+  return 1;
+}
 
 export function HomeTestimonials() {
   return (
@@ -28,124 +36,154 @@ export function HomeTestimonials() {
 }
 
 function TestimonialsCarousel() {
-  const autoplay = useRef(
-    Autoplay({ delay: 5000, stopOnInteraction: true, stopOnMouseEnter: true, playOnInit: true }),
-  );
-
-  const [emblaRef, emblaApi] = useEmblaCarousel(
-    {
-      loop: true,
-      align: "start",
-      skipSnaps: false,
-      dragFree: false,
-      slidesToScroll: 1,
-      containScroll: "trimSnaps",
-    },
-    [autoplay.current],
-  );
-
-  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [index, setIndex] = useState(0);
+  const [visible, setVisible] = useState(1);
   const [paused, setPaused] = useState(false);
+  const [ready, setReady] = useState(false);
 
-  const scrollPrev = useCallback(() => {
-    emblaApi?.scrollPrev();
-  }, [emblaApi]);
+  const pointerStartX = useRef<number | null>(null);
 
-  const scrollNext = useCallback(() => {
-    emblaApi?.scrollNext();
-  }, [emblaApi]);
+  const maxIndex = Math.max(0, COUNT - visible);
+  const dotCount = maxIndex + 1;
+  const slideShareOfTrack = 100 / COUNT;
+  const translatePercent = (index * 100) / COUNT;
+  const trackWidthPercent = (COUNT * 100) / visible;
 
-  const scrollTo = useCallback((i: number) => emblaApi?.scrollTo(i), [emblaApi]);
-
-  const onSelect = useCallback(() => {
-    if (!emblaApi) return;
-    setSelectedIndex(emblaApi.selectedScrollSnap());
-  }, [emblaApi]);
+  const syncVisible = useCallback(() => {
+    const v = slidesVisible();
+    setVisible(v);
+    setIndex((i) => Math.min(i, Math.max(0, COUNT - v)));
+  }, []);
 
   useEffect(() => {
-    if (!emblaApi) return;
-    onSelect();
-    emblaApi.on("select", onSelect);
-    emblaApi.on("reInit", onSelect);
+    syncVisible();
+    setReady(true);
+    const mqSm = window.matchMedia("(min-width: 640px)");
+    const mqLg = window.matchMedia("(min-width: 1024px)");
+    const onChange = () => syncVisible();
+    mqSm.addEventListener("change", onChange);
+    mqLg.addEventListener("change", onChange);
+    window.addEventListener("resize", onChange);
     return () => {
-      emblaApi.off("select", onSelect);
-      emblaApi.off("reInit", onSelect);
+      mqSm.removeEventListener("change", onChange);
+      mqLg.removeEventListener("change", onChange);
+      window.removeEventListener("resize", onChange);
     };
-  }, [emblaApi, onSelect]);
+  }, [syncVisible]);
+
+  const goNext = useCallback(() => {
+    setIndex((i) => (i >= maxIndex ? 0 : i + 1));
+  }, [maxIndex]);
+
+  const goPrev = useCallback(() => {
+    setIndex((i) => (i <= 0 ? maxIndex : i - 1));
+  }, [maxIndex]);
 
   useEffect(() => {
-    if (!emblaApi) return;
-    const ro = new ResizeObserver(() => emblaApi.reInit());
-    const node = emblaApi.rootNode();
-    if (node) ro.observe(node);
-    emblaApi.reInit();
-    return () => ro.disconnect();
-  }, [emblaApi]);
+    if (paused || !ready) return;
+    const id = window.setInterval(goNext, AUTOPLAY_MS);
+    return () => window.clearInterval(id);
+  }, [paused, goNext, ready]);
 
-  const liveName = homeTestimonials[selectedIndex]?.name ?? "";
+  const primaryName = homeTestimonials[index]?.name ?? "";
+
+  const onPointerDown = (e: React.PointerEvent) => {
+    if (e.button !== 0) return;
+    pointerStartX.current = e.clientX;
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+  };
+
+  const onPointerUp = (e: React.PointerEvent) => {
+    const start = pointerStartX.current;
+    pointerStartX.current = null;
+    if (start === null) return;
+    const delta = e.clientX - start;
+    if (delta > 48) goPrev();
+    else if (delta < -48) goNext();
+  };
+
+  if (!ready) {
+    return (
+      <div
+        className="mt-10 min-h-[22rem] rounded-2xl border border-brand-100 bg-white/60"
+        aria-busy="true"
+        aria-label="Loading testimonials"
+      />
+    );
+  }
 
   return (
     <div
       className="relative mt-10"
-      onMouseEnter={() => {
-        setPaused(true);
-        autoplay.current.stop();
-      }}
-      onMouseLeave={() => {
-        setPaused(false);
-        autoplay.current.play();
-      }}
-      onFocusCapture={() => {
-        setPaused(true);
-        autoplay.current.stop();
-      }}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
       onBlurCapture={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node)) {
-          setPaused(false);
-          autoplay.current.play();
-        }
+        if (!e.currentTarget.contains(e.relatedTarget as Node)) setPaused(false);
       }}
     >
       <div className="flex items-stretch gap-2 sm:gap-4">
-        <CarouselNavButton label="Previous testimonial" onClick={scrollPrev}>
+        <CarouselNavButton label="Previous testimonial" onClick={goPrev}>
           <ChevronLeft className="h-5 w-5" aria-hidden />
         </CarouselNavButton>
 
-        <div className="min-w-0 w-full flex-1 py-2">
-          <div className="@container overflow-hidden" ref={emblaRef}>
-            <ul className="flex items-stretch">
-              {homeTestimonials.map((t, i) => (
-                <li
-                  key={t.name}
-                  className="box-border min-w-0 shrink-0 grow-0 flex-[0_0_100cqw] pl-4 pr-1 @[28rem]:flex-[0_0_50cqw] @[60rem]:flex-[0_0_33.333cqw]"
-                >
-                  <TestimonialCard testimonial={t} isActive={i === selectedIndex} />
-                </li>
-              ))}
-            </ul>
+        <div
+          className="min-w-0 w-full flex-1 overflow-hidden py-2"
+          data-testid="testimonials-viewport"
+        >
+          <div
+            className="flex items-stretch transition-transform duration-300 ease-out motion-reduce:transition-none"
+            data-testid="testimonials-track"
+            style={{
+              width: `${trackWidthPercent}%`,
+              transform: `translateX(-${translatePercent}%)`,
+            }}
+            onPointerDown={onPointerDown}
+            onPointerUp={onPointerUp}
+            onPointerCancel={() => {
+              pointerStartX.current = null;
+            }}
+          >
+            {homeTestimonials.map((t, i) => (
+              <div
+                key={t.name}
+                className="box-border shrink-0 grow-0 px-2"
+                style={{
+                  width: `${slideShareOfTrack}%`,
+                  flexBasis: `${slideShareOfTrack}%`,
+                  maxWidth: `${slideShareOfTrack}%`,
+                }}
+              >
+                <TestimonialCard
+                  testimonial={t}
+                  isActive={i >= index && i < index + visible}
+                  isPrimary={i === index}
+                />
+              </div>
+            ))}
           </div>
         </div>
 
-        <CarouselNavButton label="Next testimonial" onClick={scrollNext}>
+        <CarouselNavButton label="Next testimonial" onClick={goNext}>
           <ChevronRight className="h-5 w-5" aria-hidden />
         </CarouselNavButton>
       </div>
 
       <p className="sr-only" aria-live="polite" aria-atomic="true">
-        {liveName ? `Showing testimonial from ${liveName}${paused ? ", autoplay paused" : ""}` : ""}
+        {primaryName ? `Showing testimonial from ${primaryName}${paused ? ", autoplay paused" : ""}` : ""}
       </p>
 
       <div className="mt-6 flex justify-center gap-2" role="tablist" aria-label="Testimonial slides">
-        {homeTestimonials.map((t, i) => (
+        {Array.from({ length: dotCount }, (_, dot) => (
           <button
-            key={t.name}
+            key={dot}
             type="button"
             role="tab"
-            aria-selected={i === selectedIndex}
-            aria-label={`Go to testimonial ${i + 1}: ${t.name}`}
-            onClick={() => scrollTo(i)}
+            aria-selected={dot === index}
+            aria-label={`Go to slide ${dot + 1} of ${dotCount}`}
+            onClick={() => setIndex(dot)}
             className={`h-2.5 rounded-full transition-all duration-300 ${
-              i === selectedIndex ? "w-8 bg-accent-500" : "w-2.5 bg-brand-300 hover:bg-accent-400"
+              dot === index ? "w-8 bg-accent-500" : "w-2.5 bg-brand-300 hover:bg-accent-400"
             }`}
           />
         ))}
@@ -168,21 +206,31 @@ function CarouselNavButton({
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="z-[1] flex h-10 w-10 shrink-0 items-center justify-center self-center rounded-full border border-accent-300/50 bg-white text-accent-700 shadow-sm transition hover:border-accent-500 hover:bg-accent-50 hover:text-accent-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500 sm:h-11 sm:w-11"
+      className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center self-center rounded-full border border-accent-300/50 bg-white text-accent-700 shadow-sm transition hover:border-accent-500 hover:bg-accent-50 hover:text-accent-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500 sm:h-11 sm:w-11"
     >
       {children}
     </button>
   );
 }
 
-function TestimonialCard({ testimonial: t, isActive }: { testimonial: Testimonial; isActive?: boolean }) {
+function TestimonialCard({
+  testimonial: t,
+  isActive,
+  isPrimary,
+}: {
+  testimonial: Testimonial;
+  isActive?: boolean;
+  isPrimary?: boolean;
+}) {
   return (
     <GlassCard
       hover={false}
       className={`group flex h-full min-h-[18.5rem] flex-col p-7 !bg-white/95 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent-500/10 ${
-        isActive
+        isPrimary
           ? "border-accent-400/40 ring-2 ring-accent-400/25 shadow-md"
-          : "border-brand-100/80"
+          : isActive
+            ? "border-brand-100/80"
+            : "border-brand-100/80 opacity-95"
       }`}
     >
       <Quote className="h-10 w-10 text-accent-400/90" strokeWidth={1.5} aria-hidden />

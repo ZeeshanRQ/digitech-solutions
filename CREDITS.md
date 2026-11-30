@@ -90,6 +90,8 @@ Created November 2025 for Digitech Solutions. **Not photographs of real people o
 | `public/images/services/graphic-design.webp` | `service-graphic-design` | Alejandro Escamilla | https://www.pexels.com/photo/turned-off-macbook-196644/ |
 | `public/images/services/content-writing.webp` | `service-content-writing` | picjumbo.com | https://www.pexels.com/photo/person-writing-on-notebook-261763/ |
 | `public/images/blog/website-essentials-cover.webp` | `blog-website-essentials` | Christina Morillo | https://www.pexels.com/photo/photo-of-people-using-laptop-and-macbook-pro-1181677/ |
+| `public/images/blog/website-cost-pakistan-cover.webp` | `service-website-design` (re-export) | Olia Gozha | https://unsplash.com/photos/person-using-macintosh-desk-Ihs1tj9-rGU |
+| `public/images/blog/whatsapp-automation-cover.webp` | `service-social-media` (re-export) | Kaboompics.com | https://www.pexels.com/photo/social-media-icons-267350/ |
 | `public/images/cases/taaq-exhibition.webp` | `case-taaq-exhibition` | Hrvoje Romac | https://www.pexels.com/photo/people-in-exhibition-176851/ |
 | `public/images/cases/placeholder-retail.webp` | `case-placeholder-retail` | Bagus Pangestu | https://unsplash.com/photos/people-inside-store-1441986300917-64674bd600d8 |
 | `public/images/cases/placeholder-saas.webp` | `case-placeholder-saas` | Rebrand Cities | https://unsplash.com/photos/person-using-laptop-computer-1553877522-43269d4ea984 |
