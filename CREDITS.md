@@ -8,8 +8,9 @@ Created November 2025 for Digitech Solutions. **Not photographs of real people o
 
 | File | Used on | creditId |
 |------|---------|----------|
-| `public/images/hero/collaboration-primary.webp` | Home hero (primary portrait) | `hero-collaboration-primary` |
-| `public/images/hero/collaboration-secondary.webp` | Home hero (offset portrait) | `hero-collaboration-secondary` |
+| `public/images/hero/agency-showcase.webp` | **Home hero (v4)** — boardroom showcase + glass metric cards | `hero-agency-showcase-v4` |
+| `public/images/hero/collaboration-primary.webp` | *(unused v4)* — retained in repo only | `hero-collaboration-primary` |
+| `public/images/hero/collaboration-secondary.webp` | *(unused v4)* — retained in repo only | `hero-collaboration-secondary` |
 | `public/images/about/team-meeting.webp` | About hero | `about-team-meeting` |
 | `public/images/about/workspace.webp` | About — workspace section | `about-workspace` |
 

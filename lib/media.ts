@@ -10,6 +10,16 @@ export type SiteImage = {
   height: number;
 };
 
+/** Home hero — single showcase image (see heroPhotos archive in CREDITS) */
+export const heroShowcase = {
+  src: "/images/hero/agency-showcase.webp",
+  alt: "Pakistani agency team in business formal attire reviewing marketing analytics in a premium boardroom",
+  creditId: "hero-agency-showcase-v4",
+  width: 960,
+  height: 1200,
+} satisfies SiteImage;
+
+/** @deprecated v3 overlap layout — files kept for reference */
 export const heroPhotos = {
   primary: {
     src: "/images/hero/collaboration-primary.webp",

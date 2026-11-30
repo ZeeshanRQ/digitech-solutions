@@ -5,8 +5,7 @@ import { useEffect, useState } from "react";
 import { CtaButton } from "@/components/cta-button";
 import { HeroMesh } from "@/components/decor/hero-mesh";
 import { FlowLines } from "@/components/decor/flow-lines";
-import { SiteImage } from "@/components/ui/site-image";
-import { heroPhotos } from "@/lib/media";
+import { HeroShowcase } from "@/components/hero-showcase";
 import { siteConfig } from "@/lib/site-config";
 
 export function HomeHero() {
@@ -73,7 +72,7 @@ export function HomeHero() {
           </ul>
         </motion.div>
 
-        <motion.div className="relative mx-auto w-full max-w-lg lg:max-w-none" {...visualMotion}>
+        <motion.div className="relative lg:justify-self-end" {...visualMotion}>
           {animate && (
             <motion.div
               className="absolute -inset-4 rounded-3xl bg-accent-500/20 blur-3xl"
@@ -82,38 +81,10 @@ export function HomeHero() {
               aria-hidden
             />
           )}
-          <FlowLines className="left-[-10%] top-[-5%] h-40 w-56 text-accent-300/40" />
-          <HeroPhotoPrimary />
+          <FlowLines className="left-[-10%] top-[5%] h-40 w-56 text-accent-300/40" />
+          <HeroShowcase />
         </motion.div>
       </div>
     </section>
-  );
-}
-
-function HeroPhotoPrimary() {
-  return (
-    <div className="relative">
-      <div className="relative z-10 ml-auto w-[78%] overflow-hidden rounded-2xl border border-white/20 shadow-2xl shadow-black/40 ring-1 ring-accent-400/25">
-        <SiteImage
-          image={heroPhotos.primary}
-          priority
-          sizes="(max-width: 1024px) 70vw, 360px"
-          className="h-auto w-full object-cover aspect-[4/5]"
-        />
-      </div>
-      <HeroPhotoSecondary />
-    </div>
-  );
-}
-
-function HeroPhotoSecondary() {
-  return (
-    <div className="absolute -left-2 bottom-6 z-20 w-[55%] overflow-hidden rounded-2xl border-2 border-accent-400/40 shadow-xl shadow-black/30 sm:-left-6">
-      <SiteImage
-        image={heroPhotos.secondary}
-        sizes="(max-width: 1024px) 45vw, 260px"
-        className="h-auto w-full object-cover aspect-[4/5]"
-      />
-    </div>
   );
 }
