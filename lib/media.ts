@@ -66,6 +66,13 @@ export const sectionPhotos = {
     width: 1200,
     height: 900,
   },
+  howWeWorkHero: {
+    src: "/images/sections/how-we-work-hero.webp",
+    alt: "Team planning a project at a whiteboard beside laptops in a modern workspace",
+    creditId: "section-how-we-work-hero-v29",
+    width: 1200,
+    height: 900,
+  },
 } satisfies Record<string, SiteImage>;
 
 export const aboutPhotos = {

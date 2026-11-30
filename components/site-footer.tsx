@@ -95,7 +95,7 @@ export function SiteFooter() {
             {[
               { href: "/about", label: "About" },
               { href: "/portfolio", label: "Case studies" },
-              { href: "/pricing", label: "How we work" },
+              { href: "/how-we-work", label: "How we work" },
               { href: "/blog", label: "Blog" },
               { href: "/contact", label: "Contact" },
             ].map((l) => (

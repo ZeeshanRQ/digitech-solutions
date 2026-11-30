@@ -15,7 +15,11 @@ const engineeringServices = services.filter((s) => s.category === "engineering")
 const primaryNav = [
   { href: "/", label: "Home", match: (path: string) => path === "/" },
   { href: "/portfolio", label: "Portfolio", match: (path: string) => path.startsWith("/portfolio") },
-  { href: "/pricing", label: "How we work", match: (path: string) => path.startsWith("/pricing") },
+  {
+    href: "/how-we-work",
+    label: "How we work",
+    match: (path: string) => path.startsWith("/how-we-work") || path.startsWith("/pricing"),
+  },
   { href: "/about", label: "About", match: (path: string) => path.startsWith("/about") },
   { href: "/blog", label: "Blog", match: (path: string) => path.startsWith("/blog") },
   { href: "/contact", label: "Contact", match: (path: string) => path.startsWith("/contact") },

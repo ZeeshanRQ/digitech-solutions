@@ -2,6 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "export",
+  trailingSlash: true,
+  async redirects() {
+    return [{ source: "/pricing", destination: "/how-we-work", permanent: true }];
+  },
   images: {
     unoptimized: true,
   },

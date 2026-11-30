@@ -6,14 +6,15 @@ import type { ServiceExtendedContent } from "@/lib/service-content/types";
 import { getServiceBySlug } from "@/lib/services";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/section-heading";
-import { FaqList } from "@/components/faq-list";
+import { FaqSection } from "@/components/faq-section";
 import { GlassCard } from "@/components/glass-card";
 
 type ServiceLongFormProps = {
   content: ServiceExtendedContent;
+  serviceName: string;
 };
 
-export function ServiceLongForm({ content }: ServiceLongFormProps) {
+export function ServiceLongForm({ content, serviceName }: ServiceLongFormProps) {
   const related = content.relatedSlugs
     .map((slug) => getServiceBySlug(slug))
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
@@ -159,14 +160,7 @@ export function ServiceLongForm({ content }: ServiceLongFormProps) {
     </section>
 
     <section className="border-y border-brand-100 bg-gradient-to-b from-brand-50 to-white">
-      <div className="section-pad mx-auto max-w-3xl">
-        <Reveal>
-          <SectionHeading title="FAQs" align="center" description="Answers to questions we hear on discovery calls." />
-        </Reveal>
-        <div className="mt-8">
-          <FaqList items={content.faqs} />
-        </div>
-      </div>
+      <FaqSection subject={serviceName.toLowerCase()} items={content.faqs} />
     </section>
 
     <section className="section-pad mx-auto max-w-6xl">
