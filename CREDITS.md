@@ -20,7 +20,8 @@ All imagery is stored under `public/images/` as WebP. Replace or regenerate asse
 
 | File | Person | Source (verify before publish) |
 |------|--------|--------------------------------|
-| `public/images/testimonials/rehan-adnan-qureshi.webp` | Rehan Adnan Qureshi, Enabling Solutions | [Mint Solutions client testimonials](https://mintsols.com/) — slider lists “Rehan Adnan”, CEO Enabling Solutions, with `rehan-adnan.jpg` |
+| `public/images/testimonials/imran-adnan.webp` | Imran Adnan Qureshi, Mint Solutions | Owner-confirmed from [LinkedIn /in/imranadnan](https://www.linkedin.com/in/imranadnan) (Founder, Mint Solutions) |
+| `public/images/testimonials/rehan-adnan.webp` | Rehan Adnan Qureshi, Enabling Solutions | Owner-confirmed from [LinkedIn /in/rehan-adnan-qureshi-25062416](https://www.linkedin.com/in/rehan-adnan-qureshi-25062416) (CEO, Enabling Solutions) |
 
 Additional owner-review candidates (not in repo): `/opt/cursor/artifacts/candidate-<slug>-<n>.jpg`.
 

@@ -38,20 +38,22 @@ export const homeTestimonials: Testimonial[] = [
   {
     quote:
       "They improved how our pages load and set up the SEO basics we had been putting off. Lead forms and tracking were wired properly, so the site supports campaigns instead of getting in the way.",
-    name: "Imran Adnan",
+    name: "Imran Adnan Qureshi",
     role: "Founder",
     company: "Mint Solutions",
     url: "https://www.mintsols.com",
+    // Owner-confirmed: https://www.linkedin.com/in/imranadnan (Founder, Mint Solutions)
+    photo: "/images/testimonials/imran-adnan.webp",
   },
   {
     quote:
       "Digitech bridged our marketing site with engineering support — QA checks before launches and a WhatsApp handoff our sales team actually uses. Updates feel controlled during busy expo seasons.",
     name: "Rehan Adnan Qureshi",
-    role: "Founder",
+    role: "CEO",
     company: "Enabling Solutions",
     url: "https://www.e-sols.com",
-    // Source: https://mintsols.com/ — testimonials slider lists Rehan Adnan as CEO, Enabling Solutions with this headshot
-    photo: "/images/testimonials/rehan-adnan-qureshi.webp",
+    // Owner-confirmed: https://www.linkedin.com/in/rehan-adnan-qureshi-25062416 (CEO, Enabling Solutions)
+    photo: "/images/testimonials/rehan-adnan.webp",
     logoFile: "enabling-solutions.webp",
   },
 ];
