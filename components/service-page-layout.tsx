@@ -85,14 +85,20 @@ function ServiceHeroGrid({
 }) {
   return (
     <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-2">
-      <div>
-        <Link href="/services" className="text-sm font-semibold text-accent-300 hover:text-accent-200">
+      <div className="flex max-w-xl flex-col items-start">
+        <Link
+          href="/services"
+          className="mb-5 block w-full text-sm font-semibold text-accent-300 hover:text-accent-200"
+        >
           ← All services
         </Link>
-        <div className="mt-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-500/20 text-accent-300 ring-1 ring-accent-400/40">
-          <Icon className="h-7 w-7" strokeWidth={2} aria-hidden />
+        <div
+          className="mb-5 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-accent-500/20 text-accent-300 ring-1 ring-accent-400/40"
+          aria-hidden
+        >
+          <Icon className="h-7 w-7" strokeWidth={2} />
         </div>
-        <p className="mt-4 text-xs font-bold uppercase tracking-widest text-accent-400">
+        <p className="text-xs font-bold uppercase tracking-widest text-accent-400">
           {service.category === "marketing" ? "Marketing" : "Engineering"}
         </p>
         <h1 className="font-display mt-2 max-w-3xl text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
