@@ -52,6 +52,13 @@ export const sectionPhotos = {
     width: 1200,
     height: 700,
   },
+  servicesHero: {
+    src: "/images/sections/services-hero.webp",
+    alt: "Team collaboration in a modern office — marketing and engineering",
+    creditId: "section-services-hero-v22",
+    width: 1200,
+    height: 900,
+  },
 } satisfies Record<string, SiteImage>;
 
 export const aboutPhotos = {
@@ -80,8 +87,20 @@ export const introPhotos = {
     width: 400,
     height: 520,
   },
-  workspace: aboutPhotos.workspace,
-  branding: sectionPhotos.whyUs,
+  workspace: {
+    src: "/images/home/intro-workspace.webp",
+    alt: "Open workspace with laptops and project notes",
+    creditId: "intro-workspace-v22",
+    width: 1000,
+    height: 667,
+  },
+  branding: {
+    src: "/images/home/intro-branding.webp",
+    alt: "Hands working on brand and layout materials at a desk",
+    creditId: "intro-branding-v22",
+    width: 1000,
+    height: 667,
+  },
 } satisfies Record<string, SiteImage>;
 
 export const serviceImages: Record<string, SiteImage> = {
@@ -181,19 +200,36 @@ export const blogCovers: Record<string, SiteImage> = {
   },
   "website-cost-pakistan-2026": {
     src: "/images/blog/website-cost-pakistan-cover.webp",
-    alt: "Professional workspace with laptop showing web design mockups",
-    creditId: "service-website-design",
+    alt: "Desktop workspace with monitor showing a website layout",
+    creditId: "blog-website-cost-v22",
     width: 1200,
     height: 630,
   },
   "whatsapp-automation-lahore-businesses": {
     src: "/images/blog/whatsapp-automation-cover.webp",
-    alt: "Social media and messaging icons representing digital communication",
-    creditId: "service-social-media",
+    alt: "Messaging and social icons on a desk — digital communication",
+    creditId: "blog-whatsapp-v22",
     width: 1200,
     height: 630,
   },
 };
+
+/** Services hub + detail pages — unique from home `serviceImages` */
+export const serviceHubImages: Record<string, SiteImage> = Object.fromEntries(
+  (Object.keys(serviceImages) as (keyof typeof serviceImages)[]).map((slug) => {
+    const base = serviceImages[slug];
+    return [
+      slug,
+      {
+        ...base,
+        src: `/images/services/hub/${slug}.webp`,
+        creditId: `${base.creditId}-hub-v22`,
+        width: 1200,
+        height: 750,
+      } satisfies SiteImage,
+    ];
+  }),
+);
 
 export const caseCovers: Record<string, SiteImage> = {
   "taaq-solutions": {

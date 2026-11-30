@@ -12,7 +12,7 @@ import { HeroMesh } from "./decor/hero-mesh";
 import { FlowLines } from "./decor/flow-lines";
 import { GlassCard } from "./glass-card";
 import { SiteImage } from "./ui/site-image";
-import { serviceImages } from "@/lib/media";
+import { serviceHubImages } from "@/lib/media";
 
 type ServicePageLayoutProps = {
   service: ServiceDetail;
@@ -21,7 +21,7 @@ type ServicePageLayoutProps = {
 export function ServicePageLayout({ service }: ServicePageLayoutProps) {
   const url = `${siteConfig.url}/services/${service.slug}`;
   const Icon = serviceIconBySlug[service.slug] ?? Layers;
-  const headerImage = serviceImages[service.slug];
+  const headerImage = serviceHubImages[service.slug];
 
   return (
     <>
@@ -81,7 +81,7 @@ function ServiceHeroGrid({
 }: {
   service: ServiceDetail;
   Icon: typeof Layers;
-  headerImage?: (typeof serviceImages)[string];
+  headerImage?: (typeof serviceHubImages)[string];
 }) {
   return (
     <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-2">
@@ -117,7 +117,7 @@ function ServiceHeroGrid({
   );
 }
 
-function ServiceHeroImage({ headerImage }: { headerImage: (typeof serviceImages)[string] }) {
+function ServiceHeroImage({ headerImage }: { headerImage: (typeof serviceHubImages)[string] }) {
   return (
     <div className="relative overflow-hidden rounded-2xl border border-white/15 shadow-2xl ring-1 ring-accent-400/20">
       <div className="relative aspect-[4/3] w-full">

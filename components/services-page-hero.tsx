@@ -34,7 +34,7 @@ export function ServicesPageHero() {
           <div className="relative">
             <div className="relative aspect-[4/3] max-h-[280px] w-full overflow-hidden rounded-2xl border border-brand-100 shadow-xl shadow-brand-900/10 ring-1 ring-brand-100 sm:max-h-[320px] lg:ml-auto lg:max-w-md">
               <SiteImage
-                image={sectionPhotos.whyUs}
+                image={sectionPhotos.servicesHero}
                 fill
                 sizes="(max-width: 1024px) 100vw, 420px"
                 className="object-cover"
