@@ -32,7 +32,7 @@ export function ContactForm() {
 
     const subject = encodeURIComponent(`Quote request — ${data.get("name")}`);
     const body = encodeURIComponent(buildMessage(data));
-    window.location.href = `mailto:${siteConfig.form.contactEmail}?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${siteConfig.contact.email}?subject=${subject}&body=${body}`;
     setStatus("opened");
   };
 

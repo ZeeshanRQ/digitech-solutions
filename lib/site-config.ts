@@ -4,6 +4,9 @@
 
 import { getSiteUrl } from "./site-url";
 
+/** Single public contact email for UI, mailto, and JSON-LD (future: info@digitechsolutionspk.com). */
+export const publicContactEmail = "digitechsolspk@gmail.com";
+
 export const siteConfig = {
   name: "Digitech Solutions",
   legalName: "Digitech Solutions",
@@ -16,7 +19,7 @@ export const siteConfig = {
   contact: {
     phone: "+92 324 4495957",
     phoneHref: "tel:+923244495957",
-    email: "info@digitechsolutions.pk",
+    email: publicContactEmail,
     address: {
       line1: "Lahore",
       region: "Punjab",
@@ -36,7 +39,6 @@ export const siteConfig = {
   form: {
     provider: "mailto" as "mailto" | "formspree",
     formspreeEndpoint: "https://formspree.io/f/YOUR_FORM_ID",
-    contactEmail: "info@digitechsolutions.pk",
   },
 
   social: {

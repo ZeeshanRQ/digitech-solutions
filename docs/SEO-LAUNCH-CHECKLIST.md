@@ -1,6 +1,6 @@
 # SEO launch checklist — Digitech Solutions
 
-Use this after the live domain (`https://digitechsolutionspk.com`) and DNS point to hosting. The site build reads **`NEXT_PUBLIC_SITE_URL`** for canonical URLs, sitemap, and Open Graph (default: `https://digitechsolutionspk.com`). Email remains **`info@digitechsolutions.pk`** until you change it in `lib/site-config.ts`.
+Use this after the live domain (`https://digitechsolutionspk.com`) and DNS point to hosting. The site build reads **`NEXT_PUBLIC_SITE_URL`** for canonical URLs, sitemap, and Open Graph (default: `https://digitechsolutionspk.com`). Contact email is set once in **`lib/site-config.ts`** as `publicContactEmail`.
 
 ---
 
@@ -58,7 +58,7 @@ Digitech Solutions is a Lahore-based digital marketing and software team. We hel
 
 Services include local SEO for Lahore, Meta and Google ads, website and e-commerce design, branding, content, full-stack development, AI chatbots, GoHighLevel CRM setup, and n8n workflow automation. We quote custom scope after a short discovery call (no public price list).
 
-Contact us on WhatsApp at +92 324 4495957 or info@digitechsolutions.pk for a free quote.
+Contact us on WhatsApp at +92 324 4495957 or digitechsolspk@gmail.com for a free quote.
 ```
 
 ### GBP services list (match site slugs)
@@ -93,7 +93,7 @@ Keep identical everywhere:
 | Name | Digitech Solutions |
 | City | Lahore, Punjab, Pakistan |
 | Phone | +92 324 4495957 |
-| Email | info@digitechsolutions.pk |
+| Email | digitechsolspk@gmail.com |
 | URL | https://digitechsolutionspk.com |
 
 Update **Facebook, LinkedIn, Instagram** with real profile URLs, then add them to `lib/site-config.ts` → `social` so JSON-LD `sameAs` populates.
