@@ -147,47 +147,11 @@ body {
 }
 
 .mask-fade-x {
-  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
 }
 
 .logo-marquee {
-  animation: marquee 48s linear infinite;
-  will-change: transform;
-}
-
-.logo-marquee-reverse {
-  animation: marquee-reverse 52s linear infinite;
-  will-change: transform;
-}
-
-.marquee-fade-edges {
-  position: relative;
-}
-
-.marquee-fade-edges::before,
-.marquee-fade-edges::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: clamp(2.5rem, 8vw, 5.5rem);
-  z-index: 2;
-  pointer-events: none;
-}
-
-.marquee-fade-edges::before {
-  left: 0;
-  background: linear-gradient(to right, var(--marquee-fade, #f8fafc) 15%, transparent);
-}
-
-.marquee-fade-edges::after {
-  right: 0;
-  background: linear-gradient(to left, var(--marquee-fade, #f8fafc) 15%, transparent);
-}
-
-.logo-marquee-shell:hover .logo-marquee,
-.logo-marquee-shell:hover .logo-marquee-reverse {
-  animation-play-state: paused;
+  animation: marquee 32s linear infinite;
 }
 
 @keyframes marquee {
@@ -196,15 +160,6 @@ body {
   }
   100% {
     transform: translateX(-50%);
-  }
-}
-
-@keyframes marquee-reverse {
-  0% {
-    transform: translateX(-50%);
-  }
-  100% {
-    transform: translateX(0);
   }
 }
 
@@ -231,7 +186,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .hero-orb,
   .logo-marquee,
-  .logo-marquee-reverse,
   .hero-curve-path {
     animation: none;
   }
