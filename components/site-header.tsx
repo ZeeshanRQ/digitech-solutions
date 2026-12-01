@@ -12,6 +12,10 @@ import { serviceIconBySlug } from "@/lib/service-icons";
 const marketingServices = services.filter((s) => s.category === "marketing");
 const engineeringServices = services.filter((s) => s.category === "engineering");
 
+/** Mouse click must not show focus ring; keyboard users get a subtle cyan ring. */
+const navFocusClass =
+  "outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500/45 focus-visible:ring-offset-2 focus-visible:ring-offset-white";
+
 const primaryNav = [
   { href: "/", label: "Home", match: (path: string) => path === "/" },
   { href: "/portfolio", label: "Portfolio", match: (path: string) => path.startsWith("/portfolio") },
@@ -40,25 +44,19 @@ function NavItem({
     <Link
       href={href}
       onClick={onClick}
-      className={`group relative rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${
+      className={`group relative rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${navFocusClass} ${
         active ? "text-accent-600" : "text-brand-700 hover:text-brand-900"
       }`}
     >
       <span className="relative">
         {label}
         <span
-          className={`absolute -bottom-0.5 left-0 h-0.5 rounded-full bg-accent-500 transition-all duration-300 ${
+          className={`absolute -bottom-0.5 left-0 h-px rounded-full bg-accent-500 transition-all duration-300 ${
             active ? "w-full" : "w-0 group-hover:w-full"
           }`}
           aria-hidden
         />
       </span>
-      {active ? (
-        <span
-          className="pointer-events-none absolute inset-x-3 -bottom-1 h-1 rounded-full bg-accent-500/20"
-          aria-hidden
-        />
-      ) : null}
     </Link>
   );
 }
@@ -203,7 +201,7 @@ export function SiteHeader() {
             >
               <button
                 type="button"
-                className={`group relative flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${
+                className={`group relative flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${navFocusClass} ${
                   servicesActive ? "text-accent-600" : "text-brand-700 hover:text-brand-900"
                 }`}
                 aria-expanded={megaOpen}
@@ -213,8 +211,8 @@ export function SiteHeader() {
                 <span className="relative">
                   Services
                   <span
-                    className={`absolute -bottom-0.5 left-0 h-0.5 rounded-full bg-accent-500 transition-all duration-300 ${
-                      servicesActive || megaOpen ? "w-full" : "w-0 group-hover:w-full"
+                    className={`absolute -bottom-0.5 left-0 h-px rounded-full bg-accent-500 transition-all duration-300 ${
+                      servicesActive ? "w-full" : megaOpen ? "w-full" : "w-0 group-hover:w-full"
                     }`}
                     aria-hidden
                   />
@@ -285,7 +283,7 @@ export function SiteHeader() {
               <div className="mt-1">
                 <button
                   type="button"
-                  className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm font-semibold ${
+                  className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm font-semibold ${navFocusClass} ${
                     servicesActive ? "text-accent-600" : "text-brand-800"
                   }`}
                   aria-expanded={servicesOpen}
