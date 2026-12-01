@@ -1,0 +1,36 @@
+name: Refresh industry news
+
+on:
+  schedule:
+  # Daily 06:00 UTC — refreshes data/news.json via prebuild fetch
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static site (fetches RSS in prebuild)
+        run: npm run build
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://digitechsolutionspk.com' }}
+
+      # --- Deploy: pick one and commit the token/secret in repo settings ---
+      # Cloudflare Pages: curl -X POST "$CLOUDFLARE_DEPLOY_HOOK"
+      # Vercel: vercel deploy --prebuilt --prod --token=$VERCEL_TOKEN
+      # Netlify: netlify deploy --prod --dir=out
+      # Or commit out/ to gh-pages — add your step below.
+
+      - name: Deploy reminder
+        run: |
+          echo "Build complete. Wire a deploy step above (Cloudflare deploy hook, Vercel, etc.) so daily runs publish fresh news."

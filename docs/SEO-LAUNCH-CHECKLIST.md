@@ -11,6 +11,16 @@ Use this after the live domain (`https://digitechsolutionspk.com`) and DNS point
 - [ ] Confirm default OG image: `/images/og/default-og.webp` (1200×630).
 - [ ] Run `npm run build` (includes internal link + meta length checks).
 - [ ] Legacy service URLs: `/services/custom-web-apps-saas/` and `/services/api-backend-development/` redirect to full-stack (static client redirect + `next.config` for Node hosts).
+- [ ] **Industry news** (`/news/`): separate from the blog; headlines come from `data/news.json` (RSS at build via `scripts/fetch-industry-news.mjs`). After launch, run a **daily rebuild** so stories stay fresh (static export does not update at runtime).
+
+### Daily rebuild for industry news (post-launch)
+
+The news feed refreshes only when `npm run build` runs (prebuild fetches RSS, falls back to the previous `data/news.json` if offline).
+
+1. **GitHub Actions** — enable `.github/workflows/refresh-industry-news.yml` (scheduled 06:00 UTC). Add a deploy step: Cloudflare Pages **Deploy hook** URL as a secret and `curl -X POST` it after build, or use your host’s CLI (`vercel deploy`, `netlify deploy`, etc.).
+2. **Cloudflare Pages** — Project → Settings → Builds → **Deploy hooks** → create hook; call it from CI after each successful build.
+3. **Vercel** — Cron + deploy hook or Vercel CLI in CI with `VERCEL_TOKEN`.
+4. Confirm `/news/` is in `sitemap.xml` and linked from the footer (“Industry news”), not the main header.
 
 ---
 

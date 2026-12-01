@@ -11,6 +11,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { CtaButton } from "@/components/cta-button";
 import { PageHeroLight } from "@/components/page-hero-light";
 import { sectionPhotos } from "@/lib/media";
+import { IndustryNewsBlock } from "@/components/industry-news-block";
 
 export function BlogHub() {
   const [query, setQuery] = useState("");
@@ -129,6 +130,12 @@ export function BlogHub() {
               Contact form
             </CtaButton>
           </div>
+        </div>
+      </section>
+
+      <section className="border-t border-brand-100 bg-gradient-to-b from-brand-50/80 to-white">
+        <div className="section-pad mx-auto max-w-6xl">
+          <IndustryNewsBlock limit={6} />
         </div>
       </section>
     </>

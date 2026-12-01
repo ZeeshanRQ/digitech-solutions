@@ -7,7 +7,8 @@ import { GlassCard } from "@/components/glass-card";
 import { Reveal } from "@/components/motion/reveal";
 import { SiteImage } from "@/components/ui/site-image";
 import { formatBlogDate, getLatestBlogPosts } from "@/lib/blog-posts";
-import { companyNews } from "@/lib/company-news";
+import { getIndustryNews } from "@/lib/industry-news";
+import { IndustryNewsCard } from "@/components/industry-news-card";
 import { blogCovers } from "@/lib/media";
 
 type InsightsTab = "blog" | "news";
@@ -15,6 +16,7 @@ type InsightsTab = "blog" | "news";
 export function HomeInsightsSection() {
   const [tab, setTab] = useState<InsightsTab>("blog");
   const posts = getLatestBlogPosts(3);
+  const industryItems = getIndustryNews(3);
 
   return (
     <section id="home-insights" className="border-y border-brand-100 bg-gradient-to-b from-white to-brand-50/80">
@@ -31,7 +33,7 @@ export function HomeInsightsSection() {
               {(
                 [
                   { id: "blog" as const, label: "Blog" },
-                  { id: "news" as const, label: "News" },
+                  { id: "news" as const, label: "Industry news" },
                 ] as const
               ).map(({ id, label }) => (
                 <button
@@ -78,21 +80,26 @@ export function HomeInsightsSection() {
             </div>
           </>
         ) : (
-          <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {companyNews.map((item, i) => (
-              <Reveal key={item.id} delay={i * 0.05}>
-                <li className="list-none">
-                  <GlassCard className="h-full p-6 !bg-white/95">
-                    <time dateTime={item.publishedAt} className="text-xs text-brand-500">
-                      {formatBlogDate(item.publishedAt)}
-                    </time>
-                    <h3 className="font-display mt-2 text-lg font-bold text-brand-900">{item.title}</h3>
-                    <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-brand-600">{item.excerpt}</p>
-                  </GlassCard>
-                </li>
-              </Reveal>
-            ))}
-          </ul>
+          <>
+            <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {industryItems.map((item, i) => (
+                <Reveal key={item.id} delay={i * 0.05}>
+                  <li className="list-none h-full">
+                    <IndustryNewsCard item={item} compact />
+                  </li>
+                </Reveal>
+              ))}
+            </ul>
+            <div className="mt-8 text-center">
+              <Link
+                href="/news/"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-accent-600 hover:underline"
+              >
+                View all industry news
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+            </div>
+          </>
         )}
       </div>
     </section>

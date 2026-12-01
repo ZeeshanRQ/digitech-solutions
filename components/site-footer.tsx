@@ -97,6 +97,7 @@ export function SiteFooter() {
               { href: "/portfolio", label: "Case studies" },
               { href: "/how-we-work", label: "How we work" },
               { href: "/blog", label: "Blog" },
+              { href: "/news", label: "Industry news" },
               { href: "/contact", label: "Contact" },
             ].map((l) => (
               <li key={l.href}>
