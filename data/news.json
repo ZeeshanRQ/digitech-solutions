@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-01T07:52:15.834Z",
+  "fetchedAt": "2026-12-01T07:54:26.587Z",
   "items": [
     {
       "id": "918cb797f5ad",
@@ -9,6 +9,16 @@
       "snippet": "",
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE14VWI2YUVnOGdXb094LUlxQ1NYWXBsY0M1WGs2bkR5TzZZU0FRVkhfbVpjQzhHZ09IUmJjNVpkM1ZQdVFLWGJKaDZ2RjhrUkpKNHJCeTJSUUUxVHBaYXhycjAxczJ1VHZNQjZrODE1TQ?oc=5",
       "topic": "social",
+      "imageUrl": ""
+    },
+    {
+      "id": "9d7a07585675",
+      "title": "Should You Patch or Rebuild Your Toronto Business Website in 2026? - TechBullion",
+      "source": "Google News",
+      "publishedAt": "2026-12-01T06:27:16.000Z",
+      "snippet": "",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTGlPZTVGNnlKdm5jSWxBNWMtdEY4S1FoTTlJbmNwOW8wdGlySlU2dEFHdml6dTRTbW9fVGdyVVI1RXpYRUR4bnNnYWVGQldrdnRiYlZsel9FWHBMWngxaEJTMlBRblBWQThfVVRxTVJ6M241UGdoRmxNSHd2OC1jNEgySVVkOUVZY2tBcDdHZHhrVm1m?oc=5",
+      "topic": "web",
       "imageUrl": ""
     },
     {
@@ -110,16 +120,6 @@
       "url": "https://www.searchenginejournal.com/google-pmax-image-extraction-default/599475/",
       "topic": "marketing",
       "imageUrl": "https://cdn.searchenginejournal.com/wp-content/uploads/2026/11/pmax-google-ads-featured.jpg"
-    },
-    {
-      "id": "fed7b77c6820",
-      "title": "Prisoners want to learn about social media and digital marketing - Inside Time",
-      "source": "Google News",
-      "publishedAt": "2026-11-30T17:00:46.000Z",
-      "snippet": "",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQZkEtUmtLQlVmdVk3cllJOC0ycU1acm11LVNhdmhIN1J3Z0dZd2FqNnNxaXRoZ2xwZmU3MDVYLXpIUjg3dS1QaXNRaUd0dmxiWThhSVJBbHlhRUpCRVpJRGdvSFB0bkhEYmhpQnF3ekNtT3BSSHAwbU03M3E2elZ3eGVxRWlNckFPbFgwZVg3ckUxQk9BbVFWSjJraFZYSUU?oc=5",
-      "topic": "social",
-      "imageUrl": ""
     }
   ]
 }

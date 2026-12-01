@@ -15,7 +15,13 @@ export function IndustryNewsCard({ item, compact }: IndustryNewsCardProps) {
 
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-brand-100 bg-white/95 shadow-sm transition duration-300 hover:border-accent-200/80 hover:shadow-md">
-      <IndustryNewsCardImage imageUrl={item.imageUrl} title={item.title} topic={topic} />
+      <IndustryNewsCardImage
+        imageUrl={item.imageUrl}
+        title={item.title}
+        topic={topic}
+        articleUrl={item.url}
+        itemId={item.id}
+      />
       <div className={`flex min-h-0 flex-1 flex-col ${compact ? "p-4" : "p-5 sm:p-6"}`}>
         <time dateTime={item.publishedAt} className="text-xs font-medium text-brand-500">
           {formatBlogDate(item.publishedAt)} ·{" "}

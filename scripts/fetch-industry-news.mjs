@@ -161,6 +161,51 @@ function parseMetaImage(html, pageUrl) {
   return resolveUrl(pageUrl, found);
 }
 
+async function resolvePublisherUrl(url) {
+  if (!/news\.google\.com\/rss\/articles/i.test(url)) return url;
+  try {
+    const res = await fetch(url, {
+      redirect: "follow",
+      headers: {
+        "User-Agent":
+          "Mozilla/5.0 (compatible; DigitechSolutions-NewsBot/1.0; +https://digitechsolutionspk.com/news)",
+        Accept: "text/html,application/xhtml+xml",
+      },
+      signal: AbortSignal.timeout(12_000),
+    });
+    const finalUrl = res.url || url;
+    if (!/news\.google\.com/i.test(finalUrl)) return finalUrl;
+    const html = decodeHtmlEntities(await res.text());
+    const canon = html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i);
+    if (canon?.[1] && !/news\.google/i.test(canon[1])) return resolveUrl(finalUrl, canon[1]);
+    for (const m of html.matchAll(/href="(https?:\/\/[^"]+)"/gi)) {
+      const href = m[1];
+      if (/news\.google|google\.com|gstatic|youtube\.com|googleusercontent/i.test(href)) continue;
+      if (href.length > 40) return href;
+    }
+  } catch {
+    // fall through
+  }
+  return url;
+}
+
+async function imageUrlReachable(url) {
+  if (!url) return false;
+  try {
+    const res = await fetch(url, {
+      method: "GET",
+      redirect: "follow",
+      headers: { "User-Agent": "DigitechSolutions-NewsBot/1.0", Accept: "image/*" },
+      signal: AbortSignal.timeout(6_000),
+    });
+    if (!res.ok) return false;
+    const ct = res.headers.get("content-type") || "";
+    return ct.includes("image");
+  } catch {
+    return false;
+  }
+}
+
 async function fetchOgImage(articleUrl) {
   const res = await fetch(articleUrl, {
     redirect: "follow",
@@ -187,10 +232,17 @@ async function enrichItemImages(items) {
       let imageUrl = item._rssImage || "";
       if (!imageUrl) {
         try {
-          imageUrl = await fetchOgImage(item.url);
+          let target = item.url;
+          if (/news\.google/i.test(target)) {
+            target = await resolvePublisherUrl(target);
+          }
+          imageUrl = await fetchOgImage(target);
         } catch {
           imageUrl = "";
         }
+      }
+      if (imageUrl && !(await imageUrlReachable(imageUrl))) {
+        imageUrl = "";
       }
       item.imageUrl = imageUrl;
       delete item._rssImage;

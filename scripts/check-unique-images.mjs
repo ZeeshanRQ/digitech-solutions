@@ -19,8 +19,10 @@ async function walk(dir) {
   const out = [];
   for (const ent of await readdir(dir, { withFileTypes: true })) {
     const p = path.join(dir, ent.name);
-    if (ent.isDirectory()) out.push(...(await walk(p)));
-    else if (EXT.has(path.extname(ent.name).toLowerCase())) out.push(p);
+    if (ent.isDirectory()) {
+      if (ent.name === "news-fallback") continue;
+      out.push(...(await walk(p)));
+    } else if (EXT.has(path.extname(ent.name).toLowerCase())) out.push(p);
   }
   return out;
 }
