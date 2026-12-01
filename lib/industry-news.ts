@@ -5,7 +5,7 @@ export type IndustryNewsItem = {
   title: string;
   source: string;
   publishedAt: string;
-  snippet: string;
+  snippet: string; // empty when RSS description is HTML/link junk
   url: string;
 };
 
