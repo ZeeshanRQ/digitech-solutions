@@ -4,14 +4,12 @@ import Link from "next/link";
 import { AlertTriangle, ArrowRight, CheckCircle2 } from "lucide-react";
 import type { ServiceExtendedContent } from "@/lib/service-content/types";
 import { getServiceBySlug } from "@/lib/services";
-import { serviceDetailSecondaryImages } from "@/lib/media";
 import { serviceIconBySlug } from "@/lib/service-icons";
 import { deliverableIconAt } from "@/lib/service-deliverable-icons";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { FaqSection } from "@/components/faq-section";
 import { ServiceProcessTimeline } from "@/components/service-process-timeline";
-import { SiteImage } from "@/components/ui/site-image";
 import { Layers } from "lucide-react";
 
 type ServiceLongFormProps = {
@@ -25,7 +23,6 @@ export function ServiceLongForm({ content, serviceName, serviceSlug }: ServiceLo
     .map((slug) => getServiceBySlug(slug))
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
 
-  const secondaryImage = serviceDetailSecondaryImages[serviceSlug];
   const whyPoints = content.benefits.slice(0, 4);
 
   return (
@@ -78,52 +75,36 @@ export function ServiceLongForm({ content, serviceName, serviceSlug }: ServiceLo
               description="If these situations sound familiar, this service is built for you."
             />
           </Reveal>
-          <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:items-start">
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-1">
-              <div>
-                <h3 className="font-display text-lg font-bold text-brand-900">Who it&apos;s for</h3>
-                <ul className="mt-4 space-y-3">
-                  {content.whoItsFor.map((card, i) => (
-                    <Reveal key={card.title} delay={i * 0.03}>
-                      <li className="rounded-2xl border border-brand-100 bg-brand-50/60 p-4">
-                        <h4 className="font-display text-sm font-bold text-brand-900">{card.title}</h4>
-                        <p className="mt-1.5 text-sm leading-relaxed text-brand-600">{card.description}</p>
-                      </li>
-                    </Reveal>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h3 className="font-display text-lg font-bold text-brand-900">Problems we solve</h3>
-                <ul className="mt-4 space-y-3">
-                  {content.mistakes.map((item, i) => (
-                    <Reveal key={item.title} delay={i * 0.03}>
-                      <li className="flex gap-3 rounded-2xl border border-amber-100/80 bg-amber-50/40 p-4">
-                        <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" aria-hidden />
-                        <div>
-                          <h4 className="font-display text-sm font-bold text-brand-900">{item.title}</h4>
-                          <p className="mt-1 text-sm leading-relaxed text-brand-600">{item.description}</p>
-                        </div>
-                      </li>
-                    </Reveal>
-                  ))}
-                </ul>
-              </div>
+          <div className="mt-10 grid gap-8 lg:grid-cols-2 lg:gap-10 lg:items-start">
+            <div>
+              <h3 className="font-display text-lg font-bold text-brand-900">Who it&apos;s for</h3>
+              <ul className="mt-4 space-y-3">
+                {content.whoItsFor.map((card, i) => (
+                  <Reveal key={card.title} delay={i * 0.03}>
+                    <li className="rounded-2xl border border-brand-100 bg-brand-50/60 p-4 sm:p-5">
+                      <h4 className="font-display text-sm font-bold text-brand-900">{card.title}</h4>
+                      <p className="mt-1.5 text-sm leading-relaxed text-brand-600">{card.description}</p>
+                    </li>
+                  </Reveal>
+                ))}
+              </ul>
             </div>
-            {secondaryImage ? (
-              <Reveal delay={0.06}>
-                <div className="relative overflow-hidden rounded-2xl border border-brand-100 shadow-xl shadow-brand-900/10 ring-1 ring-brand-100 lg:sticky lg:top-24">
-                  <div className="relative aspect-[4/3] w-full lg:aspect-[3/4]">
-                    <SiteImage
-                      image={secondaryImage}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 420px"
-                      className="object-cover"
-                    />
-                  </div>
-                </div>
-              </Reveal>
-            ) : null}
+            <div>
+              <h3 className="font-display text-lg font-bold text-brand-900">Problems we solve</h3>
+              <ul className="mt-4 space-y-3">
+                {content.mistakes.map((item, i) => (
+                  <Reveal key={item.title} delay={i * 0.03}>
+                    <li className="flex gap-3 rounded-2xl border border-amber-100/80 bg-amber-50/40 p-4 sm:p-5">
+                      <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" aria-hidden />
+                      <div>
+                        <h4 className="font-display text-sm font-bold text-brand-900">{item.title}</h4>
+                        <p className="mt-1 text-sm leading-relaxed text-brand-600">{item.description}</p>
+                      </div>
+                    </li>
+                  </Reveal>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>

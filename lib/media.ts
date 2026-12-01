@@ -333,9 +333,6 @@ export const blogCovers: Record<string, SiteImage> = {
   },
 };
 
-/** Secondary imagery on service detail pages — distinct files from `serviceHubImages` */
-export const serviceDetailSecondaryImages: Record<string, SiteImage> = serviceImages;
-
 /** Services hub + detail pages — unique from home `serviceImages` */
 export const serviceHubImages: Record<string, SiteImage> = Object.fromEntries(
   (Object.keys(serviceImages) as (keyof typeof serviceImages)[]).map((slug) => {
