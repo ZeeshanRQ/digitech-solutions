@@ -15,20 +15,20 @@ const TOPICS = {
     ["https://images.pexels.com/photos/590022/pexels-photo-590022.jpeg", "pexels-590022-news"],
     ["https://images.pexels.com/photos/265087/pexels-photo-265087.jpeg", "pexels-265087-news"],
     ["https://images.pexels.com/photos/7567537/pexels-photo-7567537.jpeg", "pexels-7567537-news"],
-    ["https://images.pexels.com/photos/7375666/pexels-photo-7375666.jpeg", "pexels-7375666-news"],
+    ["https://images.pexels.com/photos/669610/pexels-photo-669610.jpeg", "pexels-669610-news-seo5"],
   ],
   social: [
     ["https://images.pexels.com/photos/267350/pexels-photo-267350.jpeg", "pexels-267350-news"],
-    ["https://images.pexels.com/photos/3265153/pexels-photo-3265153.jpeg", "pexels-3265153-news"],
+    ["https://images.pexels.com/photos/1438072/pexels-photo-1438072.jpeg", "pexels-1438072-news-social2"],
     ["https://images.pexels.com/photos/1438081/pexels-photo-1438081.jpeg", "pexels-1438081-news"],
     ["https://images.pexels.com/photos/5474294/pexels-photo-5474294.jpeg", "pexels-5474294-news"],
     ["https://images.pexels.com/photos/147413/twitter-facebook-together-exchange-of-information-147413.jpeg", "pexels-147413-news"],
   ],
   google: [
-    ["https://images.pexels.com/photos/590041/pexels-photo-590041.jpeg", "pexels-590041-news"],
-    ["https://images.pexels.com/photos/6476359/pexels-photo-6476359.jpeg", "pexels-6476359-news"],
+    ["https://images.pexels.com/photos/16368540/pexels-photo-16368540.jpeg", "pexels-16368540-news-google1"],
+    ["https://images.pexels.com/photos/4050287/pexels-photo-4050287.jpeg", "pexels-4050287-news-google2"],
     ["https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg", "pexels-3184292-news"],
-    ["https://images.pexels.com/photos/5380674/pexels-photo-5380674.jpeg", "pexels-5380674-news"],
+    ["https://images.pexels.com/photos/2861984/pexels-photo-2861984.jpeg", "pexels-2861984-news-google4"],
     ["https://images.pexels.com/photos/3183172/pexels-photo-3183172.jpeg", "pexels-3183172-news"],
   ],
   ai: [
@@ -41,7 +41,7 @@ const TOPICS = {
   web: [
     ["https://images.pexels.com/photos/1181677/pexels-photo-1181677.jpeg", "pexels-1181677-news"],
     ["https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg", "pexels-196644-news"],
-    ["https://images.pexels.com/photos/3861979/pexels-photo-3861979.jpeg", "pexels-3861979-news"],
+    ["https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg", "pexels-546819-news-web3"],
     ["https://images.pexels.com/photos/577585/pexels-photo-577585.jpeg", "pexels-577585-news"],
     ["https://images.pexels.com/photos/1181263/pexels-photo-1181263.jpeg", "pexels-1181263-news"],
   ],
@@ -50,7 +50,7 @@ const TOPICS = {
     ["https://images.pexels.com/photos/5632402/pexels-photo-5632402.jpeg", "pexels-5632402-news"],
     ["https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg", "pexels-3183150-news"],
     ["https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg", "pexels-3184291-news"],
-    ["https://images.pexels.com/photos/259027/pexels-photo-259027.jpeg", "pexels-259027-news"],
+    ["https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg", "pexels-3184418-news-marketing5"],
   ],
 };
 

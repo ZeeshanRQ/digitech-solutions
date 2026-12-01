@@ -16,16 +16,16 @@
     "sourceUrl": "https://images.pexels.com/photos/7567537/pexels-photo-7567537.jpeg"
   },
   "news-fallback/seo-5.webp": {
-    "sourceId": "pexels-7375666-news",
-    "sourceUrl": "https://images.pexels.com/photos/7375666/pexels-photo-7375666.jpeg"
+    "sourceId": "pexels-669610-news-seo5",
+    "sourceUrl": "https://images.pexels.com/photos/669610/pexels-photo-669610.jpeg"
   },
   "news-fallback/social-1.webp": {
     "sourceId": "pexels-267350-news",
     "sourceUrl": "https://images.pexels.com/photos/267350/pexels-photo-267350.jpeg"
   },
   "news-fallback/social-2.webp": {
-    "sourceId": "pexels-3265153-news",
-    "sourceUrl": "https://images.pexels.com/photos/3265153/pexels-photo-3265153.jpeg"
+    "sourceId": "pexels-1438072-news-social2",
+    "sourceUrl": "https://images.pexels.com/photos/1438072/pexels-photo-1438072.jpeg"
   },
   "news-fallback/social-3.webp": {
     "sourceId": "pexels-1438081-news",
@@ -40,20 +40,20 @@
     "sourceUrl": "https://images.pexels.com/photos/147413/twitter-facebook-together-exchange-of-information-147413.jpeg"
   },
   "news-fallback/google-1.webp": {
-    "sourceId": "pexels-590041-news",
-    "sourceUrl": "https://images.pexels.com/photos/590041/pexels-photo-590041.jpeg"
+    "sourceId": "pexels-16368540-news-google1",
+    "sourceUrl": "https://images.pexels.com/photos/16368540/pexels-photo-16368540.jpeg"
   },
   "news-fallback/google-2.webp": {
-    "sourceId": "pexels-6476359-news",
-    "sourceUrl": "https://images.pexels.com/photos/6476359/pexels-photo-6476359.jpeg"
+    "sourceId": "pexels-4050287-news-google2",
+    "sourceUrl": "https://images.pexels.com/photos/4050287/pexels-photo-4050287.jpeg"
   },
   "news-fallback/google-3.webp": {
     "sourceId": "pexels-3184292-news",
     "sourceUrl": "https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg"
   },
   "news-fallback/google-4.webp": {
-    "sourceId": "pexels-5380674-news",
-    "sourceUrl": "https://images.pexels.com/photos/5380674/pexels-photo-5380674.jpeg"
+    "sourceId": "pexels-2861984-news-google4",
+    "sourceUrl": "https://images.pexels.com/photos/2861984/pexels-photo-2861984.jpeg"
   },
   "news-fallback/google-5.webp": {
     "sourceId": "pexels-3183172-news",
@@ -88,8 +88,8 @@
     "sourceUrl": "https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg"
   },
   "news-fallback/web-3.webp": {
-    "sourceId": "pexels-3861979-news",
-    "sourceUrl": "https://images.pexels.com/photos/3861979/pexels-photo-3861979.jpeg"
+    "sourceId": "pexels-546819-news-web3",
+    "sourceUrl": "https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg"
   },
   "news-fallback/web-4.webp": {
     "sourceId": "pexels-577585-news",
@@ -116,7 +116,7 @@
     "sourceUrl": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg"
   },
   "news-fallback/marketing-5.webp": {
-    "sourceId": "pexels-259027-news",
-    "sourceUrl": "https://images.pexels.com/photos/259027/pexels-photo-259027.jpeg"
+    "sourceId": "pexels-3184418-news-marketing5",
+    "sourceUrl": "https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg"
   }
 }
