@@ -1,5 +1,13 @@
 import Link from "next/link";
+import { buildMetadata } from "@/lib/metadata";
 import { CtaButton } from "@/components/cta-button";
+
+export const metadata = buildMetadata({
+  title: "Page not found",
+  description:
+    "This page is not on Digitech Solutions. Return to our Lahore marketing and software homepage or contact us on WhatsApp for help.",
+  path: "/404",
+});
 
 export default function NotFound() {
   return (

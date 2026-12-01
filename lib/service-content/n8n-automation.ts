@@ -2,7 +2,7 @@ import type { ServiceExtendedContent } from "./types";
 import { pricingFaqAnswer } from "./shared";
 
 export const serviceContent: ServiceExtendedContent = {
-  seoTitle: "n8n & Workflow Automation Services",
+  seoTitle: "n8n Automation Agency",
   metaDescription:
     "n8n and workflow automation from Lahore: connect apps, sync data, automate reports and AI tasks with reliable, documented, self-hostable workflows.",
   overviewParagraphs: [

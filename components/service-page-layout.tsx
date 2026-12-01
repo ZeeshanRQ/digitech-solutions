@@ -1,7 +1,10 @@
 import Link from "next/link";
 import type { ServiceDetail } from "@/lib/types";
+import type { ServiceExtendedContent } from "@/lib/service-content/types";
 import { siteConfig } from "@/lib/site-config";
+import { BreadcrumbsNav } from "@/components/breadcrumbs-nav";
 import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from "@/lib/json-ld";
+import { absoluteUrl } from "@/lib/site-url";
 import { serviceIconBySlug } from "@/lib/service-icons";
 import { getServiceContent } from "@/lib/service-content";
 import { Layers } from "lucide-react";
@@ -22,7 +25,7 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
   const content = getServiceContent(service.slug);
   if (!content) notFound();
 
-  const url = `${siteConfig.url}/services/${service.slug}`;
+  const url = absoluteUrl(`/services/${service.slug}`);
   const Icon = serviceIconBySlug[service.slug] ?? Layers;
   const headerImage = serviceHubImages[service.slug];
   const description = content.metaDescription;
@@ -34,9 +37,9 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
           serviceJsonLd(service.title, description, url),
           faqJsonLd(content.faqs),
           breadcrumbJsonLd([
-            { name: "Home", url: siteConfig.url },
-            { name: "Services", url: `${siteConfig.url}/services` },
-            { name: service.title, url },
+            { name: "Home", url: absoluteUrl("/") },
+            { name: "Services", url: absoluteUrl("/services") },
+            { name: content.seoTitle, url },
           ]),
         ]}
       />
@@ -44,7 +47,7 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
         <div className="absolute inset-0 bg-brand-950" />
         <HeroMesh />
         <FlowLines className="right-8 top-16 w-72 opacity-40" />
-        <ServiceHeroGrid service={service} Icon={Icon} headerImage={headerImage} />
+        <ServiceHeroGrid service={service} content={content} Icon={Icon} headerImage={headerImage} />
       </section>
 
       <ServiceLongForm content={content} serviceName={service.title} serviceSlug={service.slug} />
@@ -66,22 +69,27 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
 
 function ServiceHeroGrid({
   service,
+  content,
   Icon,
   headerImage,
 }: {
   service: ServiceDetail;
+  content: ServiceExtendedContent;
   Icon: typeof Layers;
   headerImage?: (typeof serviceHubImages)[string];
 }) {
   return (
     <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-2">
       <div className="flex max-w-xl flex-col items-start">
-        <Link
-          href="/services"
-          className="mb-5 block w-full text-sm font-semibold text-accent-300 hover:text-accent-200"
-        >
-          ← All services
-        </Link>
+        <div className="mb-5 w-full">
+          <BreadcrumbsNav
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Services", href: "/services" },
+              { label: content.seoTitle },
+            ]}
+          />
+        </div>
         <div
           className="mb-5 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-accent-500/20 text-accent-300 ring-1 ring-accent-400/40"
           aria-hidden
@@ -92,7 +100,7 @@ function ServiceHeroGrid({
           {service.category === "marketing" ? "Marketing" : "Engineering"}
         </p>
         <h1 className="font-display mt-2 max-w-3xl text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-          {service.title}
+          {content.seoTitle}
         </h1>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-brand-100">{service.shortDescription}</p>
         <div className="mt-8 flex flex-wrap gap-3">

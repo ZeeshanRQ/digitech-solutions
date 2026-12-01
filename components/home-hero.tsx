@@ -46,7 +46,7 @@ export function HomeHero() {
         <motion.div {...textMotion}>
           <p className="inline-flex items-center gap-2 rounded-full border border-accent-500/25 bg-white/70 px-3 py-1 text-xs font-bold uppercase tracking-widest text-accent-700 shadow-sm backdrop-blur-sm">
             <span className="h-1.5 w-1.5 rounded-full bg-accent-500" />
-            Lahore · Digital marketing & software house
+            Lahore, Pakistan · Digital marketing & software house
           </p>
           <h1 className="font-display mt-4 text-3xl font-bold tracking-tight text-balance sm:text-4xl lg:text-[2.15rem] lg:leading-[1.14] xl:text-[2.5rem] 2xl:text-[2.65rem] 2xl:leading-[1.12]">
             Grow faster with <span className="text-gradient-dark">marketing that ships</span> — and engineering that

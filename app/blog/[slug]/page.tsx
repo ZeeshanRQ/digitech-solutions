@@ -4,7 +4,11 @@ import { JsonLd } from "@/components/json-ld";
 import { blogPosts, formatBlogDate, getPostBySlug } from "@/lib/blog-posts";
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd } from "@/lib/json-ld";
 import { buildMetadata } from "@/lib/metadata";
+import { BreadcrumbsNav } from "@/components/breadcrumbs-nav";
+import { getServiceBySlug } from "@/lib/services";
+import { relatedServicesByBlogSlug } from "@/lib/blog-related-services";
 import { siteConfig } from "@/lib/site-config";
+import { absoluteUrl } from "@/lib/site-url";
 import { CtaButton } from "@/components/cta-button";
 import { blogCovers } from "@/lib/media";
 import { SiteImage } from "@/components/ui/site-image";
@@ -32,8 +36,12 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
   const post = getPostBySlug(slug);
   if (!post) notFound();
   const cover = blogCovers[slug];
-  const imageUrl = cover ? `${siteConfig.url}${cover.src}` : undefined;
+  const imageUrl = cover ? absoluteUrl(cover.src) : undefined;
   const related = getRelatedPosts(post);
+  const relatedServices = (relatedServicesByBlogSlug[slug] ?? [])
+    .map((s) => getServiceBySlug(s))
+    .filter((s): s is NonNullable<typeof s> => Boolean(s))
+    .slice(0, 2);
 
   return (
     <>
@@ -41,9 +49,9 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
         data={[
           articleJsonLd(post, imageUrl),
           breadcrumbJsonLd([
-            { name: "Home", url: siteConfig.url },
-            { name: "Blog", url: `${siteConfig.url}/blog` },
-            { name: post.title, url: `${siteConfig.url}/blog/${slug}` },
+            { name: "Home", url: absoluteUrl("/") },
+            { name: "Blog", url: absoluteUrl("/blog") },
+            { name: post.title, url: absoluteUrl(`/blog/${slug}`) },
           ]),
           ...(post.faqs?.length ? [faqJsonLd(post.faqs)] : []),
         ]}
@@ -57,9 +65,13 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
 
       <section className="border-b border-brand-100 bg-white">
         <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-          <Link href="/blog" className="text-sm font-semibold text-accent-600 hover:underline">
-            ← Blog
-          </Link>
+          <BreadcrumbsNav
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Blog", href: "/blog" },
+              { label: post.title },
+            ]}
+          />
           <div className="mt-4 flex flex-wrap gap-2 text-xs">
             <span className="rounded-full bg-accent-500/10 px-2.5 py-0.5 font-semibold text-accent-700">{post.category}</span>
             {post.tags?.map((t) => (
@@ -89,6 +101,25 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
           </div>
         </div>
       </section>
+
+      {relatedServices.length ? (
+        <section className="section-pad mx-auto max-w-6xl border-t border-brand-100 bg-brand-50/50">
+          <h2 className="font-display text-xl font-bold text-brand-900">Related services</h2>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+            {relatedServices.map((s) => (
+              <li key={s.slug}>
+                <Link
+                  href={`/services/${s.slug}/`}
+                  className="block rounded-2xl border border-brand-100 bg-white p-5 text-sm font-semibold text-brand-800 shadow-sm transition hover:border-accent-300"
+                >
+                  {s.title}
+                  <span className="mt-2 block text-xs font-normal text-brand-500 line-clamp-2">{s.shortDescription}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       {related.length ? (
         <section className="section-pad mx-auto max-w-6xl">

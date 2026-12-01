@@ -42,7 +42,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "building-ai-agent-workflows-n8n",
     title: "Building AI Agent Workflows in n8n: A Practical Guide",
-    metaTitle: "Build AI Agent Workflows in n8n — Practical Guide",
+    metaTitle: "AI Agent Workflows in n8n",
     metaDescription:
       "A practical guide to building AI agent workflows in n8n: scoping, data flow, tools, guardrails, error handling, testing, and operating them safely.",
     excerpt:
@@ -57,7 +57,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "ai-agents-vs-traditional-automation",
     title: "AI Agents vs Traditional Automation: Which Do You Need?",
-    metaTitle: "AI Agents vs Traditional Automation — How to Choose",
+    metaTitle: "AI Agents vs Automation",
     metaDescription:
       "An honest comparison of AI agents and rule-based automation: predictability, cost, debugging, and how to combine them in one workflow.",
     excerpt:
@@ -72,7 +72,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "what-are-ai-agents-business",
     title: "What Are AI Agents? A Plain-English Guide for Businesses",
-    metaTitle: "What Are AI Agents? Plain-English Guide for Business",
+    metaTitle: "What Are AI Agents?",
     metaDescription:
       "What AI agents are, how they differ from chatbots and scripts, which business tasks suit them first, and how to use them with sensible safeguards.",
     excerpt:
@@ -87,7 +87,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "chatgpt-vs-custom-ai-assistants",
     title: "ChatGPT vs Custom AI Assistants: What Should Your Business Use?",
-    metaTitle: "ChatGPT vs Custom AI Assistants — Honest Business Guide",
+    metaTitle: "ChatGPT vs Custom Assistants",
     metaDescription:
       "When a general tool like ChatGPT is enough and when a custom AI assistant with your data, channels, and guardrails is worth building.",
     excerpt:
@@ -102,7 +102,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "ai-agents-n8n-whatsapp-workflows",
     title: "AI Agents and Automation with n8n and WhatsApp: How the Pieces Fit",
-    metaTitle: "AI Agents with n8n and WhatsApp — Workflow Architecture",
+    metaTitle: "AI Agents, n8n & WhatsApp",
     metaDescription:
       "How to combine n8n, WhatsApp, and an AI model into an agent workflow: architecture, tools, handover, reliability, and platform rules.",
     excerpt:
@@ -117,7 +117,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "ai-digital-marketing-practical",
     title: "AI for Digital Marketing: Practical Uses, Limits, and How to Start",
-    metaTitle: "AI for Digital Marketing — Practical Guide for Small Teams",
+    metaTitle: "AI for Digital Marketing",
     metaDescription:
       "Where AI helps in content, SEO, paid ads, social media, and reporting, plus the risks to manage and a simple plan to start.",
     excerpt:
@@ -132,7 +132,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "ai-chatbots-pakistan-24-7",
     title: "How Small Businesses in Pakistan Can Use AI Chatbots to Stay Responsive 24/7",
-    metaTitle: "AI Chatbots for Small Businesses in Pakistan — 24/7 Guide",
+    metaTitle: "AI Chatbots in Pakistan",
     metaDescription:
       "A practical guide for Pakistani small businesses on AI chatbots and WhatsApp: use cases, Urdu and Roman Urdu, limits, and how to run a safe pilot.",
     excerpt:
@@ -147,9 +147,9 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "gohighlevel-vs-hubspot-small-business",
     title: "GoHighLevel vs HubSpot for Small Businesses: An Honest Comparison",
-    metaTitle: "GoHighLevel vs HubSpot for Small Business — Honest CRM Comparison",
+    metaTitle: "GoHighLevel vs HubSpot",
     metaDescription:
-      "An honest GoHighLevel vs HubSpot comparison for small businesses in Lahore, Pakistan, and worldwide: workflows, WhatsApp, cost of ownership, and how to pilot both.",
+      "GoHighLevel vs HubSpot for small teams in Lahore and abroad — pipelines, WhatsApp fit, cost of ownership, and how to pilot either tool without hype.",
     excerpt:
       "Which CRM fits your team? Compare GoHighLevel and HubSpot by pipeline, follow-up, WhatsApp reality, and total cost—without hype or invented stats.",
     category: "CRM",
@@ -160,7 +160,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "n8n-automation-ideas-pakistan",
     title: "n8n Automation Ideas for Pakistani Businesses",
-    metaTitle: "n8n Automation Ideas for Pakistan — Practical Workflows for SMBs",
+    metaTitle: "n8n Ideas for Pakistan",
     metaDescription:
       "Practical n8n workflow ideas for Pakistani businesses: lead routing, reminders, reporting, onboarding, and support triage—plus hosting and security tips.",
     excerpt:
@@ -173,7 +173,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "why-qa-automation-saves-launch-time",
     title: "Why QA Automation Saves Launch Time",
-    metaTitle: "Why QA Automation Saves Launch Time — Practical Guide",
+    metaTitle: "QA Automation Saves Launch Time",
     metaDescription:
       "How automated testing shortens feedback loops, protects late changes, and reduces launch-week surprises for web and mobile products.",
     excerpt:
@@ -186,7 +186,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "whatsapp-automation-lahore-businesses",
     title: "WhatsApp Automation for Lahore Businesses: Start With Routing, Not Spam",
-    metaTitle: "WhatsApp Automation in Lahore (2026) — Practical Guide for SMBs",
+    metaTitle: "WhatsApp Automation Lahore",
     metaDescription:
       "How Lahore businesses can use WhatsApp routing, FAQs, and light automation without hurting trust—plus when to involve APIs and engineering.",
     excerpt:
@@ -199,7 +199,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "website-cost-pakistan-2026",
     title: "How Much Does a Website Cost in Pakistan in 2026?",
-    metaTitle: "Website Cost in Pakistan (2026) — Planning Guide for Lahore",
+    metaTitle: "Website Cost in Pakistan",
     metaDescription:
       "What drives website cost in Pakistan—scope, content, integrations—and how to scope a custom quote without invented stats.",
     excerpt:
@@ -212,7 +212,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "website-essentials-lahore-2026",
     title: "Website Essentials for Lahore Companies in 2026",
-    metaTitle: "Lahore Website Essentials — Speed, WhatsApp, and Trust",
+    metaTitle: "Lahore Website Essentials",
     metaDescription:
       "What Lahore buyers expect from a vendor website: fast mobile pages, WhatsApp CTAs, clear services, and proof—without fake metrics.",
     excerpt:
@@ -225,7 +225,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "local-seo-lahore-businesses",
     title: "Local SEO for Lahore Businesses: What Actually Moves the Needle",
-    metaTitle: "Local SEO Lahore — GBP, Citations & Mobile Tips",
+    metaTitle: "Local SEO Lahore Guide",
     metaDescription:
       "Practical local SEO for Lahore SMBs: Google Business Profile, neighbourhood pages, citations, reviews, and WhatsApp tracking.",
     excerpt:

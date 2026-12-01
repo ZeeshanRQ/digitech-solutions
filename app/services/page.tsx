@@ -13,7 +13,7 @@ import { faqJsonLd } from "@/lib/json-ld";
 export const metadata = buildMetadata({
   title: "Services",
   description:
-    "Digital marketing and software engineering for businesses in Pakistan and worldwide — SEO, ads, web, apps, QA, APIs, and WhatsApp automation.",
+    "Marketing and software services in Lahore — SEO, paid ads, web design, custom apps, and WhatsApp automation for Pakistan and worldwide clients.",
   path: "/services",
 });
 

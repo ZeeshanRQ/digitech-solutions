@@ -6,7 +6,7 @@ import { PortfolioGithubGrid } from "@/components/portfolio-github-grid";
 export const metadata = buildMetadata({
   title: "Portfolio",
   description:
-    "Websites, software and QA automation from Digitech Solutions — client case studies and engineering projects.",
+    "Portfolio from Digitech Solutions in Lahore — websites, marketing, and software projects with honest case notes. Placeholder studies are labelled clearly.",
   path: "/portfolio",
 });
 

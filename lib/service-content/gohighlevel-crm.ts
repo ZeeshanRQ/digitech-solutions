@@ -2,7 +2,7 @@ import type { ServiceExtendedContent } from "./types";
 import { pricingFaqAnswer } from "./shared";
 
 export const serviceContent: ServiceExtendedContent = {
-  seoTitle: "GoHighLevel CRM & Funnel Setup",
+  seoTitle: "GoHighLevel Expert Pakistan",
   metaDescription:
     "GoHighLevel CRM setup in Lahore: pipelines, funnels, WhatsApp and SMS follow-up, booking and reporting built for agencies and local businesses.",
   overviewParagraphs: [

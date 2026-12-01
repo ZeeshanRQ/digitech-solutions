@@ -4,7 +4,7 @@ import { pricingFaqAnswer } from "./shared";
 export const serviceContent: ServiceExtendedContent = {
   seoTitle: "AI Development & Integration",
   metaDescription:
-    "AI development and integration from Lahore: LLM-powered apps, agents, RAG on your data, OpenAI, Claude and Gemini APIs, prompt engineering, evals, and AI inside existing web products.",
+    "AI development in Lahore: LLM apps, agents, and RAG on your data, plus OpenAI, Claude, and Gemini integration with testing — built into your web product.",
   overviewParagraphs: [
     "Adding a “ChatGPT button” to a website is easy. Shipping something your customers and staff can trust — grounded in your data, within budget, and observable when it fails — is a different kind of engineering. Our AI Development & Integration service builds language-model features as part of your product: internal copilots, customer-facing assistants inside your app, retrieval-augmented generation on private documents, multi-step agents with guardrails, and API integrations with OpenAI, Anthropic Claude, and Google Gemini.",
     "This is not the same as our AI Chatbots & WhatsApp Automation service, which focuses on messaging channels (WhatsApp, web chat widgets, Instagram) for FAQs, lead capture, and human handoff. It is also not the same as n8n workflow automation, which glues apps together and may add small AI steps inside flows. Here we design the AI layer itself: how prompts behave, which model to call, how context is retrieved, how outputs are validated, and how the feature sits inside your React or Next.js application and backend.",

@@ -4,6 +4,8 @@ import Link from "next/link";
 import { AlertTriangle, CheckCircle2, Users } from "lucide-react";
 import type { ServiceExtendedContent } from "@/lib/service-content/types";
 import { getServiceBySlug } from "@/lib/services";
+import { getPostBySlug } from "@/lib/blog-posts";
+import { relatedBlogPostsByServiceSlug } from "@/lib/service-related-posts";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { FaqSection } from "@/components/faq-section";
@@ -19,6 +21,11 @@ export function ServiceLongForm({ content, serviceName, serviceSlug }: ServiceLo
   const related = content.relatedSlugs
     .map((slug) => getServiceBySlug(slug))
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
+
+  const relatedPosts = (relatedBlogPostsByServiceSlug[serviceSlug] ?? [])
+    .map((slug) => getPostBySlug(slug))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p))
+    .slice(0, 2);
 
   return (
   <>
@@ -207,10 +214,10 @@ export function ServiceLongForm({ content, serviceName, serviceSlug }: ServiceLo
         <SectionHeading title="Related services" description="Other ways we can support your marketing and product." />
       </Reveal>
       <ul className="mt-6 grid gap-4 sm:grid-cols-3">
-        {related.map((s) => (
+        {related.slice(0, 3).map((s) => (
           <li key={s.slug}>
             <Link
-              href={`/services/${s.slug}`}
+              href={`/services/${s.slug}/`}
               className="block rounded-2xl border border-brand-100 bg-white p-5 text-sm font-semibold text-brand-800 shadow-sm transition hover:border-accent-300 hover:text-accent-700"
             >
               {s.title}
@@ -219,6 +226,26 @@ export function ServiceLongForm({ content, serviceName, serviceSlug }: ServiceLo
           </li>
         ))}
       </ul>
+      {relatedPosts.length ? (
+        <>
+          <Reveal className="mt-12">
+            <SectionHeading title="Related reading" description="Guides from our blog that pair with this service." />
+          </Reveal>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+            {relatedPosts.map((post) => (
+              <li key={post.slug}>
+                <Link
+                  href={`/blog/${post.slug}/`}
+                  className="block rounded-2xl border border-brand-100 bg-white p-5 text-sm font-semibold text-brand-800 shadow-sm transition hover:border-accent-300 hover:text-accent-700"
+                >
+                  {post.title}
+                  <span className="mt-2 block text-xs font-normal text-brand-500 line-clamp-2">{post.excerpt}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
     </section>
   </>
   );

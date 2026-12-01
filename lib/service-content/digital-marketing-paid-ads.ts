@@ -2,7 +2,7 @@ import type { ServiceExtendedContent } from "./types";
 import { pricingFaqAnswer } from "./shared";
 
 export const serviceContent: ServiceExtendedContent = {
-  seoTitle: "Digital Marketing & Paid Ads Lahore",
+  seoTitle: "Digital Marketing Agency Lahore",
   metaDescription:
     "Performance marketing from Lahore: Meta, Google and TikTok ads with clean tracking, honest reporting and campaigns built around leads and sales.",
   overviewParagraphs: [

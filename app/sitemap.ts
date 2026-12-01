@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site-config";
+import { absoluteUrl } from "@/lib/site-url";
 import { services } from "@/lib/services";
 import { caseStudies } from "@/lib/case-studies";
 import { blogPosts } from "@/lib/blog-posts";
@@ -7,7 +8,7 @@ import { blogPosts } from "@/lib/blog-posts";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = siteConfig.url;
+  const siteUpdated = new Date("2026-12-01");
   const staticRoutes = [
     "",
     "/services",
@@ -17,28 +18,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/blog",
     "/contact",
   ].map((path) => ({
-    url: `${base}${path}`,
-    lastModified: new Date(),
+    url: absoluteUrl(path),
+    lastModified: siteUpdated,
     changeFrequency: "weekly" as const,
     priority: path === "" ? 1 : 0.8,
   }));
 
   const serviceRoutes = services.map((s) => ({
-    url: `${base}/services/${s.slug}`,
-    lastModified: new Date(),
+    url: absoluteUrl(`/services/${s.slug}`),
+    lastModified: siteUpdated,
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
 
   const portfolioRoutes = caseStudies.map((c) => ({
-    url: `${base}/portfolio/${c.slug}`,
-    lastModified: new Date(),
+    url: absoluteUrl(`/portfolio/${c.slug}`),
+    lastModified: siteUpdated,
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));
 
   const blogRoutes = blogPosts.map((p) => ({
-    url: `${base}/blog/${p.slug}`,
+    url: absoluteUrl(`/blog/${p.slug}`),
     lastModified: new Date(p.publishedAt),
     changeFrequency: "monthly" as const,
     priority: 0.6,

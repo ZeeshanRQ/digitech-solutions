@@ -2,7 +2,7 @@ import type { ServiceExtendedContent } from "./types";
 import { pricingFaqAnswer } from "./shared";
 
 export const serviceContent: ServiceExtendedContent = {
-  seoTitle: "Graphic Design & 3D Modelling Lahore",
+  seoTitle: "Graphic Design Lahore",
   metaDescription:
     "Graphic design and 3D modelling in Lahore: marketing creatives, packaging, product renders and visualisation for Pakistani and international clients.",
   overviewParagraphs: [

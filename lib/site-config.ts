@@ -2,12 +2,16 @@
  * Central contact & business config — edit values here before launch.
  */
 
+import { getSiteUrl } from "./site-url";
+
 export const siteConfig = {
   name: "Digitech Solutions",
   legalName: "Digitech Solutions",
   tagline: "Digital marketing & software engineering in Lahore",
+  /** Display / email domain (business identity) */
   domain: "digitechsolutions.pk",
-  url: "https://digitechsolutions.pk",
+  /** Canonical public URL — set NEXT_PUBLIC_SITE_URL at build (default .com) */
+  url: getSiteUrl(),
 
   contact: {
     phone: "+92 324 4495957",
@@ -58,9 +62,9 @@ export const siteConfig = {
   },
 
   seo: {
-    defaultTitle: "Digitech Solutions | Digital Marketing & Software House Lahore",
+    defaultTitle: "Digitech Solutions | Lahore Marketing & Web Apps",
     defaultDescription:
-      "Lahore digital marketing and software studio — SEO, paid ads, fast websites, custom apps, and WhatsApp automation. Built by engineers. Get a free quote.",
+      "Lahore digital marketing and software studio — SEO, paid ads, fast websites, custom apps, and WhatsApp automation. Built by engineers. Free quote.",
     keywords: [
       "digital marketing agency Lahore",
       "website development Lahore",

@@ -93,7 +93,7 @@ Build creates an `out/` folder suitable for:
 
 Set your host to serve `index.html` for 404s using `404.html` from the export.
 
-Update `siteConfig.url` when the domain is live so sitemap, canonical, and Open Graph URLs are correct.
+Set `NEXT_PUBLIC_SITE_URL` at build time (default `https://digitechsolutionspk.com`) so sitemap, canonical, and Open Graph URLs match the live domain. Contact email stays in `lib/site-config.ts`.
 
 ## Placeholders (before launch)
 

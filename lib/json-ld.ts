@@ -1,14 +1,21 @@
 import { siteConfig } from "./site-config";
+import { absoluteUrl } from "./site-url";
+import { getSameAsSocialUrls } from "./social-same-as";
 import type { BlogPost } from "./blog-posts";
 import type { ServiceFAQ } from "./types";
 
-export function localBusinessJsonLd() {
+const ORG_ID = () => `${siteConfig.url}/#organization`;
+const WEBSITE_ID = () => `${siteConfig.url}/#website`;
+
+export function organizationJsonLd() {
+  const sameAs = getSameAsSocialUrls();
   return {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: siteConfig.name,
-    description: siteConfig.seo.defaultDescription,
+    "@type": "Organization",
+    "@id": ORG_ID(),
+    name: siteConfig.legalName,
     url: siteConfig.url,
+    logo: absoluteUrl("/images/og/default-og.webp"),
     email: siteConfig.contact.email,
     telephone: siteConfig.contact.phone,
     address: {
@@ -17,10 +24,48 @@ export function localBusinessJsonLd() {
       addressRegion: "Punjab",
       addressCountry: "PK",
     },
-    areaServed: {
-      "@type": "City",
-      name: "Lahore",
+    ...(sameAs.length ? { sameAs } : {}),
+  };
+}
+
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": WEBSITE_ID(),
+    url: siteConfig.url,
+    name: siteConfig.name,
+    description: siteConfig.seo.defaultDescription,
+    inLanguage: "en-PK",
+    publisher: { "@id": ORG_ID() },
+  };
+}
+
+export function localBusinessJsonLd() {
+  const sameAs = getSameAsSocialUrls();
+  return {
+    "@context": "https://schema.org",
+    "@type": ["LocalBusiness", "ProfessionalService"],
+    "@id": `${siteConfig.url}/#localbusiness`,
+    name: siteConfig.name,
+    description: siteConfig.seo.defaultDescription,
+    url: siteConfig.url,
+    image: absoluteUrl("/images/og/default-og.webp"),
+    email: siteConfig.contact.email,
+    telephone: siteConfig.contact.phone,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Lahore",
+      addressRegion: "Punjab",
+      addressCountry: "PK",
     },
+    areaServed: [
+      { "@type": "City", name: "Lahore" },
+      { "@type": "Country", name: "Pakistan" },
+      { "@type": "Place", name: "Worldwide" },
+    ],
+    ...(sameAs.length ? { sameAs } : {}),
+    parentOrganization: { "@id": ORG_ID() },
   };
 }
 
@@ -32,6 +77,7 @@ export function serviceJsonLd(name: string, description: string, url: string) {
     description,
     provider: {
       "@type": "Organization",
+      "@id": ORG_ID(),
       name: siteConfig.name,
       url: siteConfig.url,
     },
@@ -59,11 +105,12 @@ export function breadcrumbJsonLd(items: { name: string; url: string }[]) {
 export function articleJsonLd(post: BlogPost, imageUrl?: string) {
   return {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
+    "@type": "Article",
     headline: post.metaTitle,
     description: post.metaDescription,
     datePublished: post.publishedAt,
     dateModified: post.publishedAt,
+    timeRequired: `PT${post.readMinutes}M`,
     author: {
       "@type": "Organization",
       name: siteConfig.legalName,
@@ -73,13 +120,17 @@ export function articleJsonLd(post: BlogPost, imageUrl?: string) {
       "@type": "Organization",
       name: siteConfig.legalName,
       url: siteConfig.url,
+      logo: {
+        "@type": "ImageObject",
+        url: absoluteUrl("/images/og/default-og.webp"),
+      },
     },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `${siteConfig.url}/blog/${post.slug}`,
+      "@id": absoluteUrl(`/blog/${post.slug}`),
     },
     ...(imageUrl ? { image: [imageUrl] } : {}),
-    url: `${siteConfig.url}/blog/${post.slug}`,
+    url: absoluteUrl(`/blog/${post.slug}`),
   };
 }
 
@@ -88,7 +139,7 @@ export function buildContactPageJsonLd() {
     "@context": "https://schema.org",
     "@type": "ContactPage",
     name: `Contact ${siteConfig.name}`,
-    url: `${siteConfig.url}/contact`,
+    url: absoluteUrl("/contact"),
     mainEntity: {
       "@type": "LocalBusiness",
       name: siteConfig.name,

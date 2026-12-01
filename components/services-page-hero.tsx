@@ -18,13 +18,16 @@ export function ServicesPageHero() {
       <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 sm:px-6 sm:py-14 lg:grid-cols-2 lg:gap-12">
         <Reveal>
           <p className="text-xs font-bold uppercase tracking-widest text-accent-600">Capabilities</p>
-          <h1 className="font-display mt-2 text-3xl font-bold tracking-tight text-brand-900 sm:text-4xl">Services</h1>
+          <h1 className="font-display mt-2 text-3xl font-bold tracking-tight text-brand-900 sm:text-4xl">
+            Marketing &amp; software services in Lahore
+          </h1>
           <p className="mt-4 max-w-lg text-base leading-relaxed text-brand-700 sm:text-lg">
-            Digital marketing and software engineering for businesses in Pakistan and worldwide.
+            Based in Lahore, we work with local businesses and international clients who want one team for campaigns,
+            websites, apps, and WhatsApp automation.
           </p>
           <p className="mt-3 max-w-lg text-sm text-brand-600 sm:text-base">
-            One team for campaigns, SEO, design and engineering, so your marketing and your product move together
-            instead of across three vendors.
+            From SEO and paid ads to custom web apps — scoped honestly, delivered by marketers and engineers who ship
+            together.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <CtaButton variant="primary" className="shadow-glow-accent">

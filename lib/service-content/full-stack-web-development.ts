@@ -2,9 +2,9 @@ import type { ServiceExtendedContent } from "./types";
 import { pricingFaqAnswer } from "./shared";
 
 export const serviceContent: ServiceExtendedContent = {
-  seoTitle: "Full-Stack Web Development",
+  seoTitle: "Website Development Company in Lahore",
   metaDescription:
-    "Full-stack web development from Lahore: React and Next.js frontends, Node.js and Python APIs, SQL databases, auth, integrations, and QA with Playwright and Postman.",
+    "Website and app development in Lahore — React and Next.js, Node or Python backends, databases, auth, and integrations with engineering-led delivery.",
   overviewParagraphs: [
     "Marketing sites, customer portals, and SaaS products all need two things to feel trustworthy: an interface that loads quickly on real phones, and a backend that stores data correctly and survives the traffic you hope to get. Splitting those across unrelated vendors often produces slow handoffs, mismatched assumptions, and bugs that appear only in production. Our full-stack web development service keeps user experience and server engineering in one delivery team, from discovery through launch and support.",
     "We build with React, Next.js, and TypeScript on the front, paired with Node.js or Python services, SQL databases, and documented REST APIs. That covers brochure-plus-portal websites, multi-role admin dashboards, subscription products, and integration layers that connect your site to CRMs, payment gateways, couriers, and messaging tools. You get responsive layouts with Tailwind, accessibility basics baked in, and attention to Core Web Vitals on the pages that matter for SEO and ads.",

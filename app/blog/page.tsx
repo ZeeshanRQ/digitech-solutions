@@ -4,7 +4,7 @@ import { BlogHub } from "@/components/blog-hub";
 export const metadata = buildMetadata({
   title: "Blog — SEO, AI & web tips",
   description:
-    "Articles on SEO, web, automation, AI agents, and QA for businesses in Lahore, Pakistan, and worldwide.",
+    "Guides on SEO, websites, WhatsApp automation, and AI for Lahore businesses and teams serving clients in Pakistan and abroad — written by our in-house team.",
   path: "/blog",
 });
 

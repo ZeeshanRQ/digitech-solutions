@@ -1,3 +1,5 @@
+import { buildMetadata } from "@/lib/metadata";
+import { siteConfig } from "@/lib/site-config";
 import { FaqSection } from "@/components/faq-section";
 import { JsonLd } from "@/components/json-ld";
 import { faqJsonLd } from "@/lib/json-ld";
@@ -13,6 +15,12 @@ import { HomeServicesSection } from "@/components/home-services-section";
 import { HomeWhyChoose } from "@/components/home-why-choose";
 import { HomeProcessSteps } from "@/components/home-process-steps";
 import { HomeFeaturedCaseStudy } from "@/components/home-featured-case-study";
+
+export const metadata = buildMetadata({
+  title: siteConfig.name,
+  description: siteConfig.seo.defaultDescription,
+  path: "/",
+});
 
 export default function HomePage() {
   const featuredCase = caseStudies.find((c) => !c.isPlaceholder);

@@ -17,9 +17,23 @@ export async function generateMetadata({ params }: PageProps<"/portfolio/[slug]"
   const { slug } = await params;
   const study = getCaseStudyBySlug(slug);
   if (!study) return {};
+  const shortTitle =
+    slug === "taaq-solutions"
+      ? "TAAQ Solutions website"
+      : slug === "placeholder-retail-brand"
+        ? "Retail brand case study"
+        : "SaaS product case study";
+  const defaultDesc =
+    "Placeholder portfolio entry from Digitech Solutions in Lahore — labelled clearly until a client-approved case study with real metrics is available.";
+  const desc =
+    study.isPlaceholder
+      ? defaultDesc
+      : study.summary.length > 158
+        ? `${study.summary.slice(0, 155)}…`
+        : study.summary;
   return buildMetadata({
-    title: study.title,
-    description: study.summary,
+    title: shortTitle,
+    description: desc,
     path: `/portfolio/${slug}`,
   });
 }
