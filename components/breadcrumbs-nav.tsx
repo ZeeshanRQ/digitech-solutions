@@ -5,10 +5,10 @@ export type BreadcrumbItem = {
   href?: string;
 };
 
-export function BreadcrumbsNav({ items }: { items: BreadcrumbItem[] }) {
+export function BreadcrumbsNav({ items, className = "" }: { items: BreadcrumbItem[]; className?: string }) {
   return (
-    <nav aria-label="Breadcrumb" className="text-sm">
-      <ol className="flex flex-wrap items-center gap-1.5 text-brand-600">
+    <nav aria-label="Breadcrumb" className={`text-sm ${className}`}>
+      <ol className="flex flex-wrap items-center gap-1.5 text-brand-600 [&_a]:text-accent-600 [&_span]:text-brand-800">
         {items.map((item, i) => {
           const isLast = i === items.length - 1;
           return (
