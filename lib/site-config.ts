@@ -60,7 +60,7 @@ export const siteConfig = {
   seo: {
     defaultTitle: "Digitech Solutions | Digital Marketing & Software House Lahore",
     defaultDescription:
-      "Lahore-based digital marketing agency and software house: SEO, paid ads, web design, custom apps, QA automation, and WhatsApp AI. Get a free quote.",
+      "Lahore digital marketing and software studio — SEO, paid ads, fast websites, custom apps, and WhatsApp automation. Built by engineers. Get a free quote.",
     keywords: [
       "digital marketing agency Lahore",
       "website development Lahore",

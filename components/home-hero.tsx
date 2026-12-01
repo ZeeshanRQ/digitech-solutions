@@ -53,8 +53,8 @@ export function HomeHero() {
             holds up
           </h1>
           <p className="mt-3 text-base leading-relaxed text-brand-700 lg:text-[0.95rem] lg:leading-snug xl:text-lg">
-            Digitech Solutions combines campaigns, SEO, and design with QA automation, APIs, and WhatsApp automation.
-            Built by a software engineer — not a generic agency template.
+            Digitech Solutions combines marketing, SEO, and design with custom websites, apps, and WhatsApp automation
+            — built by engineers, so everything works reliably.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <CtaButton variant="primary" className="shadow-glow-accent">
@@ -65,7 +65,7 @@ export function HomeHero() {
             </CtaButton>
           </div>
           <ul className="mt-3 hidden flex-wrap gap-x-4 gap-y-1 text-sm text-brand-600 xl:mt-4 xl:flex">
-            {["SEO & paid ads", "Fast websites", "Custom apps & QA", siteConfig.contact.address.full].map((item) => (
+            {["SEO & paid ads", "Fast websites", "Custom web apps", siteConfig.contact.address.full].map((item) => (
               <li key={item} className="flex items-center gap-2">
                 <span className="text-accent-600">✓</span> {item}
               </li>
