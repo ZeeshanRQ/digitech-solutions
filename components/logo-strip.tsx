@@ -44,43 +44,8 @@ function LogoTile({ client, eager }: { client: (typeof trustedClientLogos)[numbe
   );
 }
 
-function MarqueeRow({
-  items,
-  reverse,
-  eager,
-  ariaLabel,
-}: {
-  items: typeof trustedClientLogos;
-  reverse?: boolean;
-  eager?: boolean;
-  ariaLabel: string;
-}) {
-  const track = useMemo(() => [...items, ...items], [items]);
-  return (
-    <div
-      className="logo-marquee-shell marquee-fade-edges overflow-hidden py-1"
-      style={{ "--marquee-fade": "#f3f8fb" } as CSSProperties}
-    >
-      <ul
-        className={`flex w-max items-center gap-5 px-6 sm:gap-6 ${reverse ? "logo-marquee-reverse" : "logo-marquee"}`}
-        aria-label={ariaLabel}
-      >
-        {track.map((client, i) => (
-          <LogoTile key={`${client.id}-${i}`} client={client} eager={eager && i < 8} />
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 export function LogoStrip() {
-  const { rowA, rowB } = useMemo(() => {
-    const mid = Math.ceil(trustedClientLogos.length / 2);
-    return {
-      rowA: trustedClientLogos,
-      rowB: [...trustedClientLogos.slice(mid), ...trustedClientLogos.slice(0, mid)],
-    };
-  }, []);
+  const track = useMemo(() => [...trustedClientLogos, ...trustedClientLogos], []);
 
   useEffect(() => {
     trustedClientLogos.forEach((client) => {
@@ -88,8 +53,6 @@ export function LogoStrip() {
       img.src = `/images/clients/${client.localFile}`;
     });
   }, []);
-
-  const useSecondRow = trustedClientLogos.length >= 16;
 
   return (
     <section
@@ -106,11 +69,17 @@ export function LogoStrip() {
           </p>
         </Reveal>
       </div>
-      <Reveal className="mt-10 space-y-5" delay={0.06}>
-        <MarqueeRow items={rowA} eager ariaLabel="Client logos — row one" />
-        {useSecondRow ? (
-          <MarqueeRow items={rowB} reverse ariaLabel="Client logos — row two" />
-        ) : null}
+      <Reveal className="mt-10" delay={0.04}>
+        <div
+          className="logo-marquee-shell marquee-fade-edges overflow-hidden py-1"
+          style={{ "--marquee-fade": "#f3f8fb" } as CSSProperties}
+        >
+          <ul className="logo-marquee flex w-max items-center gap-5 px-6 sm:gap-6" aria-label="Client logos">
+            {track.map((client, i) => (
+              <LogoTile key={`${client.id}-${i}`} client={client} eager={i < 10} />
+            ))}
+          </ul>
+        </div>
       </Reveal>
     </section>
   );
