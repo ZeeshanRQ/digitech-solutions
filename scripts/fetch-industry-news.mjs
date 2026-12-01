@@ -103,6 +103,102 @@ function isFinanceNoise(title, snippet) {
   return FINANCE_RE.test(blob);
 }
 
+function detectTopic(title) {
+  const t = title.toLowerCase();
+  if (/\b(seo|serp|search engine|local seo|link building)\b/.test(t)) return "seo";
+  if (/\b(social media|instagram|facebook|tiktok|linkedin)\b/.test(t)) return "social";
+  if (/\b(google search|google ads|google discover|core update|algorithm)\b/.test(t)) return "google";
+  if (/\b(\bai\b|chatgpt|automation|agent)\b/.test(t)) return "ai";
+  if (/\b(web dev|website|wordpress|e-?commerce|saas|cms)\b/.test(t)) return "web";
+  return "marketing";
+}
+
+function resolveUrl(base, ref) {
+  if (!ref) return "";
+  try {
+    return new URL(decodeHtmlEntities(ref).trim(), base).href;
+  } catch {
+    return "";
+  }
+}
+
+function extractRssImage(block) {
+  const thumb = block.match(/<media:thumbnail[^>]+url=["']([^"']+)["']/i);
+  if (thumb) return decodeHtmlEntities(thumb[1]);
+
+  const mediaContent = block.match(/<media:content[^>]+url=["']([^"']+)["'][^>]*>/i);
+  if (mediaContent) {
+    const tag = mediaContent[0];
+    if (/medium=["']image/i.test(tag) || /type=["']image\//i.test(tag)) {
+      return decodeHtmlEntities(mediaContent[1]);
+    }
+  }
+
+  const enc = block.match(/<enclosure[^>]+url=["']([^"']+)["'][^>]*>/i);
+  if (enc) {
+    const tag = enc[0];
+    if (/type=["']image\//i.test(tag)) {
+      return decodeHtmlEntities(enc[1]);
+    }
+  }
+  return "";
+}
+
+function parseMetaImage(html, pageUrl) {
+  let found = "";
+  for (const m of html.matchAll(/<meta\s+[^>]+>/gi)) {
+    const tag = m[0];
+    const isOg = /property=["']og:image/i.test(tag);
+    const isTw = /name=["']twitter:image/i.test(tag);
+    if (!isOg && !isTw) continue;
+    const content = tag.match(/content=["']([^"']+)["']/i);
+    if (content) {
+      found = decodeHtmlEntities(content[1]);
+      if (isOg) break;
+    }
+  }
+  if (!found || found.startsWith("data:")) return "";
+  return resolveUrl(pageUrl, found);
+}
+
+async function fetchOgImage(articleUrl) {
+  const res = await fetch(articleUrl, {
+    redirect: "follow",
+    headers: {
+      "User-Agent": "DigitechSolutions-NewsBot/1.0 (+https://digitechsolutionspk.com/news)",
+      Accept: "text/html,application/xhtml+xml",
+    },
+    signal: AbortSignal.timeout(8_000),
+  });
+  if (!res.ok) return "";
+  const finalUrl = res.url || articleUrl;
+  const html = (await res.text()).slice(0, 300_000);
+  return parseMetaImage(html, finalUrl);
+}
+
+async function enrichItemImages(items) {
+  let index = 0;
+  const workers = 4;
+  async function runWorker() {
+    while (index < items.length) {
+      const i = index++;
+      const item = items[i];
+      item.topic = detectTopic(item.title);
+      let imageUrl = item._rssImage || "";
+      if (!imageUrl) {
+        try {
+          imageUrl = await fetchOgImage(item.url);
+        } catch {
+          imageUrl = "";
+        }
+      }
+      item.imageUrl = imageUrl;
+      delete item._rssImage;
+    }
+  }
+  await Promise.all(Array.from({ length: workers }, () => runWorker()));
+}
+
 function isRelevant(title, snippet, source) {
   if (source === "Search Engine Journal" || source === "Search Engine Land") {
     return !isFinanceNoise(title, snippet);
@@ -133,6 +229,7 @@ function parseRssXml(xml, source) {
       publishedAt: publishedAt.toISOString(),
       snippet,
       url: link,
+      _rssImage: extractRssImage(block),
     });
   }
   return items;
@@ -187,6 +284,20 @@ async function main() {
 
   const items = dedupeSortFilter(merged);
   if (!items.length) throw new Error("No items after filter");
+
+  console.log("  resolving images (RSS + og/twitter)...");
+  try {
+    await enrichItemImages(items);
+    const withImg = items.filter((i) => i.imageUrl).length;
+    console.log(`  images: ${withImg}/${items.length} items`);
+  } catch (err) {
+    console.warn("  image enrichment partial:", err instanceof Error ? err.message : err);
+    for (const item of items) {
+      item.topic = item.topic ?? detectTopic(item.title);
+      item.imageUrl = item.imageUrl ?? item._rssImage ?? "";
+      delete item._rssImage;
+    }
+  }
 
   await mkdir(path.dirname(OUT), { recursive: true });
   const payload = { fetchedAt: new Date().toISOString(), items };

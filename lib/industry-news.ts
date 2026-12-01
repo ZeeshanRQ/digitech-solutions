@@ -1,4 +1,5 @@
 import newsData from "@/data/news.json";
+import type { NewsTopic } from "@/lib/news-topic";
 
 export type IndustryNewsItem = {
   id: string;
@@ -7,6 +8,8 @@ export type IndustryNewsItem = {
   publishedAt: string;
   snippet: string; // empty when RSS description is HTML/link junk
   url: string;
+  imageUrl?: string;
+  topic?: NewsTopic;
 };
 
 export type IndustryNewsFile = {
