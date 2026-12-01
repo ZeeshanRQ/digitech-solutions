@@ -4,7 +4,7 @@ import { mkdir } from "fs/promises";
 import sharp from "sharp";
 import path from "path";
 import { fileURLToPath } from "url";
-import { brandMonogramSvg } from "./brand-monogram-svg.mjs";
+import { brandMarkTileSvg } from "./brand-monogram-svg.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "public/images/og/default-og.webp");
@@ -26,7 +26,7 @@ const gradientSvg = `
   <rect x="80" y="500" width="320" height="6" rx="3" fill="#22d3ee"/>
 </svg>`;
 
-const markBuf = await sharp(Buffer.from(brandMonogramSvg(18))).resize(96, 96).png().toBuffer();
+const markBuf = await sharp(Buffer.from(brandMarkTileSvg("og"))).resize(96, 96).png().toBuffer();
 
 await mkdir(path.dirname(OUT), { recursive: true });
 await sharp(Buffer.from(gradientSvg))

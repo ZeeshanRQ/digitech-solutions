@@ -1,50 +1,58 @@
-import { Poppins } from "next/font/google";
-import { brandMarkColors } from "@/lib/brand-monogram";
+"use client";
 
-const poppinsBold = Poppins({
-  weight: "700",
-  subsets: ["latin"],
-  display: "swap",
-});
+import { useId } from "react";
+import {
+  brandMarkColors,
+  brandMarkDPath,
+  brandMarkGradient,
+  brandMarkMaskSPath,
+} from "@/lib/brand-monogram";
 
 type BrandMarkProps = {
   size?: number;
   className?: string;
 };
 
+/** Concept 2: gradient D with bold S cut out (negative space). */
 export function BrandMark({ size = 36, className = "" }: BrandMarkProps) {
-  const letterFamily = poppinsBold.style.fontFamily;
+  const raw = useId();
+  const uid = raw.replace(/:/g, "");
+  const gradId = `ds-grad-${uid}`;
+  const maskId = `ds-mask-${uid}`;
+
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 40 40"
-      fill="none"
+      viewBox="0 0 64 64"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden
-      className={`shrink-0 ${poppinsBold.className} ${className}`}
+      className={`shrink-0 ${className}`}
     >
-      <rect width="40" height="40" rx={9} fill={brandMarkColors.navy} />
-      <text
-        x="10"
-        y="28"
-        fill={brandMarkColors.cyan}
-        fontFamily={letterFamily}
-        fontSize="18"
-        fontWeight="700"
-      >
-        D
-      </text>
-      <text
-        x="21"
-        y="28"
-        fill={brandMarkColors.white}
-        fontFamily={letterFamily}
-        fontSize="18"
-        fontWeight="700"
-      >
-        S
-      </text>
+      <defs>
+        <linearGradient
+          id={gradId}
+          gradientUnits="userSpaceOnUse"
+          x1={brandMarkGradient.x1}
+          y1={brandMarkGradient.y1}
+          x2={brandMarkGradient.x2}
+          y2={brandMarkGradient.y2}
+        >
+          <stop offset="0" stopColor={brandMarkColors.cyan} />
+          <stop offset="1" stopColor={brandMarkColors.blue} />
+        </linearGradient>
+        <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+          <rect width="64" height="64" fill="#fff" />
+          <path
+            d={brandMarkMaskSPath}
+            fill="none"
+            stroke="#000"
+            strokeWidth="6.4"
+            strokeLinecap="round"
+          />
+        </mask>
+      </defs>
+      <path d={brandMarkDPath} fill={`url(#${gradId})`} mask={`url(#${maskId})`} />
     </svg>
   );
 }
