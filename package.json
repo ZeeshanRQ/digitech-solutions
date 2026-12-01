@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 43126",
-    "prebuild": "node scripts/build-image-sources.mjs && node scripts/check-unique-images.mjs && node scripts/generate-og-image.mjs && node scripts/generate-apple-icon.mjs",
+    "prebuild": "node scripts/build-image-sources.mjs && node scripts/check-unique-images.mjs && node scripts/generate-brand-icons.mjs && node scripts/generate-og-image.mjs",
     "build": "next build",
     "postbuild": "node scripts/check-internal-links.mjs && node scripts/check-meta-seo.mjs",
     "start": "next start",

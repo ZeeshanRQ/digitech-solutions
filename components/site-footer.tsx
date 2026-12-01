@@ -84,7 +84,7 @@ export function SiteFooter() {
       </div>
       <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
         <div className="sm:col-span-2 lg:col-span-1">
-          <Logo className="[&_span]:text-white [&_.fill-brand-900]:fill-brand-800" />
+          <Logo variant="onDark" />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-brand-300">
             {siteConfig.tagline}. Marketing plus engineering — based in {siteConfig.contact.address.full}.
           </p>

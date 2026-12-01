@@ -15,7 +15,7 @@ export function organizationJsonLd() {
     "@id": ORG_ID(),
     name: siteConfig.legalName,
     url: siteConfig.url,
-    logo: absoluteUrl("/images/og/default-og.webp"),
+    logo: absoluteUrl("/icon-512.png"),
     email: siteConfig.contact.email,
     telephone: siteConfig.contact.phone,
     address: {
@@ -122,7 +122,7 @@ export function articleJsonLd(post: BlogPost, imageUrl?: string) {
       url: siteConfig.url,
       logo: {
         "@type": "ImageObject",
-        url: absoluteUrl("/images/og/default-og.webp"),
+        url: absoluteUrl("/icon-512.png"),
       },
     },
     mainEntityOfPage: {
