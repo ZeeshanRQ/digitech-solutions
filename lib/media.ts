@@ -232,6 +232,20 @@ export const serviceImages: Record<string, SiteImage> = {
     width: 800,
     height: 533,
   },
+  "nextjs-development": {
+    src: "/images/services/nextjs-development.webp",
+    alt: "Laptop on a cafe table showing a typographic marketing website in the browser",
+    creditId: "service-nextjs-development",
+    width: 800,
+    height: 533,
+  },
+  "hire-developers": {
+    src: "/images/services/hire-developers.webp",
+    alt: "Two developers working side by side on their own laptops at a shared table",
+    creditId: "service-hire-developers",
+    width: 800,
+    height: 533,
+  },
 };
 
 export const blogCovers: Record<string, SiteImage> = {
@@ -351,6 +365,23 @@ export const serviceHubImages: Record<string, SiteImage> = Object.fromEntries(
     ];
   }),
 );
+
+Object.assign(serviceHubImages, {
+  "nextjs-development": {
+    src: "/images/services/hub/nextjs-development.webp",
+    alt: "Surface laptop on a marble table displaying an editorial web layout beside a magazine and notebook",
+    creditId: "service-nextjs-development-hub",
+    width: 1200,
+    height: 750,
+  },
+  "hire-developers": {
+    src: "/images/services/hub/hire-developers.webp",
+    alt: "Two software developers coding at adjacent desks in a bright office",
+    creditId: "service-hire-developers-hub",
+    width: 1200,
+    height: 750,
+  },
+} satisfies Record<string, SiteImage>);
 
 /** @deprecated import caseStudyPortfolioCovers — kept for existing imports */
 export const caseCovers: Record<string, SiteImage> = Object.fromEntries(

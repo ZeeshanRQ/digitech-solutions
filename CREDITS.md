@@ -108,3 +108,22 @@ Created November 2025 for Digitech Solutions. **Not photographs of real people o
 - AI hero/about: regenerate and replace WebP, update this file.
 - Stock: run `scripts/download-photos.sh` (Unsplash) and/or use `scripts/download-photos.sh` + Pexels URLs documented above.
 - Map paths and alt text in `lib/media.ts`.
+
+## Next.js development & hire developers (v63)
+
+Card, page-hero and in-content photos added for `/services/nextjs-development/` and `/services/hire-developers/`. Each file is a different source photo — not a crop of another site image.
+
+| File | creditId | Photographer | Source |
+| --- | --- | --- | --- |
+| `public/images/services/nextjs-development.webp` | `service-nextjs-development` | Ben Kolde | [Unsplash](https://unsplash.com/photos/photo-1507238691740-187a5b1d37b8) |
+| `public/images/services/hub/nextjs-development.webp` | `service-nextjs-development-hub` | Unsplash photographer | [Unsplash](https://unsplash.com/photos/photo-1587614382346-4ec70e388b28) |
+| `public/images/services/nextjs-development/inline-1.webp` | `service-nextjs-development-inline-1` | Unsplash photographer | [Unsplash](https://unsplash.com/photos/photo-1522542550221-31fd19575a2d) |
+| `public/images/services/nextjs-development/inline-2.webp` | `service-nextjs-development-inline-2` | Mike Ngo | [Pexels](https://www.pexels.com/photo/1181271/) |
+| `public/images/services/nextjs-development/inline-3.webp` | `service-nextjs-development-inline-3` | Mike Ngo | [Pexels](https://www.pexels.com/photo/1181243/) |
+| `public/images/services/hire-developers.webp` | `service-hire-developers` | Canva Studio | [Pexels](https://www.pexels.com/photo/3194518/) |
+| `public/images/services/hub/hire-developers.webp` | `service-hire-developers-hub` | Unsplash photographer | [Unsplash](https://unsplash.com/photos/photo-1551434678-e076c223a692) |
+| `public/images/services/hire-developers/inline-1.webp` | `service-hire-developers-inline-1` | Harry Parvin | [Pexels](https://www.pexels.com/photo/3861958/) |
+| `public/images/services/hire-developers/inline-2.webp` | `service-hire-developers-inline-2` | Unsplash photographer | [Unsplash](https://unsplash.com/photos/photo-1521737604893-d14cc237f11d) |
+| `public/images/services/hire-developers/inline-3.webp` | `service-hire-developers-inline-3` | Vlada Karpovich | [Pexels](https://www.pexels.com/photo/woman-working-at-home-using-her-laptop-4050290/) |
+
+Licences: [Unsplash License](https://unsplash.com/license) and [Pexels License](https://www.pexels.com/license/).

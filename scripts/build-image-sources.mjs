@@ -19,6 +19,7 @@ const ORDER = [
   "v32-relevant-photos.mjs",
   "v35-photos.mjs",
   "v36-service-relevant-photos.mjs",
+  "seed-service-inline-images.mjs",
 ];
 
 const map = new Map();
@@ -69,6 +70,48 @@ async function parseFile(name) {
 }
 
 for (const name of ORDER) await parseFile(name);
+
+const inlineManifest = path.join(ROOT, "public/images/services/inline-sources.json");
+try {
+  const inline = JSON.parse(await readFile(inlineManifest, "utf8"));
+  for (const [rel, meta] of Object.entries(inline)) {
+    set(rel, meta.sourceId, "inline-sources.json");
+  }
+} catch {
+  /* manifest written by seed-service-inline-images.mjs */
+}
+
+const portfolioManifest = path.join(ROOT, "public/images/portfolio/sources.json");
+try {
+  const portfolio = JSON.parse(await readFile(portfolioManifest, "utf8"));
+  for (const [rel, meta] of Object.entries(portfolio)) {
+    set(rel, meta.sourceId, "portfolio-sources.json");
+  }
+} catch {
+  /* run seed-portfolio-images.mjs */
+}
+
+const newsFallback = path.join(ROOT, "public/images/news-fallback/sources.json");
+try {
+  const news = JSON.parse(await readFile(newsFallback, "utf8"));
+  for (const [rel, meta] of Object.entries(news)) {
+    set(rel, meta.sourceId, "news-fallback/sources.json");
+  }
+} catch {
+  /* v60+ news fallbacks */
+}
+
+for (const name of ["v60-image-sources.json", "v61-image-sources.json", "v62-image-sources.json", "v63-image-sources.json"]) {
+  const fp = path.join(ROOT, "scripts", name);
+  try {
+    const data = JSON.parse(await readFile(fp, "utf8"));
+    for (const [rel, meta] of Object.entries(data)) {
+      set(rel, meta.sourceId, meta.from ?? name);
+    }
+  } catch {
+    /* optional overrides */
+  }
+}
 
 const out = Object.fromEntries(
   [...map.entries()].sort(([a], [b]) => a.localeCompare(b))

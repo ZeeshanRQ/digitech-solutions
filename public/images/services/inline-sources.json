@@ -1,0 +1,227 @@
+{
+  "services/digital-marketing-paid-ads/inline-1.webp": {
+    "sourceId": "pexels-6476805-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/6476805/",
+    "alt": "Laptop on desk displaying paid media and ad spend dashboards"
+  },
+  "services/digital-marketing-paid-ads/inline-2.webp": {
+    "sourceId": "pexels-669996-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/669996/",
+    "alt": "Marketing analytics and campaign metrics on a laptop screen"
+  },
+  "services/digital-marketing-paid-ads/inline-3.webp": {
+    "sourceId": "pexels-265087-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/265087/",
+    "alt": "MacBook on desk showing digital marketing performance charts"
+  },
+  "services/social-media-management/inline-1.webp": {
+    "sourceId": "pexels-19826629-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/19826629/",
+    "alt": "Smartphone on desk showing a social media app icon"
+  },
+  "services/social-media-management/inline-2.webp": {
+    "sourceId": "pexels-7567444-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/7567444/",
+    "alt": "Keyboard and planner with social media marketing notes beside a tablet"
+  },
+  "services/social-media-management/inline-3.webp": {
+    "sourceId": "pexels-3183153-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/3183153/",
+    "alt": "Creator scheduling brand posts at a desk"
+  },
+  "services/seo/inline-1.webp": {
+    "sourceId": "pexels-3184359-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/3184359/",
+    "alt": "Team with laptops reviewing SEO topic research on screen"
+  },
+  "services/seo/inline-2.webp": {
+    "sourceId": "pexels-3184360-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/3184360/",
+    "alt": "Presenter slides for SEO content planning on a laptop"
+  },
+  "services/seo/inline-3.webp": {
+    "sourceId": "pexels-3861957-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/3861957/",
+    "alt": "Laptop screen showing analytics graphs for search performance"
+  },
+  "services/website-ecommerce-design/inline-1.webp": {
+    "sourceId": "photo-1498050108023-inline-v61",
+    "sourceUrl": "https://www.pexels.com/photo/6802040/",
+    "alt": "Laptop and monitor on a desk showing a website build workspace"
+  },
+  "services/website-ecommerce-design/inline-2.webp": {
+    "sourceId": "pexels-3184460-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/3184460/",
+    "alt": "E-commerce product page prototype on a monitor"
+  },
+  "services/website-ecommerce-design/inline-3.webp": {
+    "sourceId": "pexels-7191162-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/7191162/",
+    "alt": "Laptop screen showing an online store checkout flow"
+  },
+  "services/branding-business-naming/inline-1.webp": {
+    "sourceId": "pexels-4219153-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/4219153/",
+    "alt": "Designer sketching logo concepts with pencil on paper at desk"
+  },
+  "services/branding-business-naming/inline-2.webp": {
+    "sourceId": "pexels-3184418-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/3184418/",
+    "alt": "Team reviewing brand strategy slides on a conference room screen"
+  },
+  "services/branding-business-naming/inline-3.webp": {
+    "sourceId": "pexels-3782032-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/3782032/",
+    "alt": "Creative desk with laptop and hand-drawn brand sketches"
+  },
+  "services/graphic-design-3d-modelling/inline-1.webp": {
+    "sourceId": "pexels-196650-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/196650/",
+    "alt": "Graphic designer workspace with monitor and color swatches"
+  },
+  "services/graphic-design-3d-modelling/inline-2.webp": {
+    "sourceId": "pexels-7504746-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/7504746/",
+    "alt": "Designer using CAD software for 3D product modeling on screen"
+  },
+  "services/graphic-design-3d-modelling/inline-3.webp": {
+    "sourceId": "pexels-29485989-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/29485989/",
+    "alt": "Digital artist working on a graphics tablet with stylus"
+  },
+  "services/content-writing/inline-1.webp": {
+    "sourceId": "pexels-7129010-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/7129010/",
+    "alt": "Copywriter taking notes beside an open laptop"
+  },
+  "services/content-writing/inline-2.webp": {
+    "sourceId": "pexels-8511933-v61c-cw2",
+    "sourceUrl": "https://www.pexels.com/photo/5905836/",
+    "alt": "Copywriter drafting website content in a notebook beside a laptop"
+  },
+  "services/content-writing/inline-3.webp": {
+    "sourceId": "pexels-6373472-v61d-cw3",
+    "sourceUrl": "https://www.pexels.com/photo/8511933/",
+    "alt": "Writer working on laptop with notes during a content meeting"
+  },
+  "services/full-stack-web-development/inline-1.webp": {
+    "sourceId": "pexels-12899189-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/12899189/",
+    "alt": "Developer viewing multicolored code on dual monitors"
+  },
+  "services/full-stack-web-development/inline-2.webp": {
+    "sourceId": "pexels-574077-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/574077/",
+    "alt": "Developer coding at dual monitors with project plan on screen"
+  },
+  "services/full-stack-web-development/inline-3.webp": {
+    "sourceId": "pexels-6424590-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/6424590/",
+    "alt": "Close-up of programming code on a laptop screen"
+  },
+  "services/qa-test-automation/inline-1.webp": {
+    "sourceId": "pexels-574077-v61e-qa1",
+    "sourceUrl": "https://www.pexels.com/photo/6212801/",
+    "alt": "Monitor showing HTML error output during software testing"
+  },
+  "services/qa-test-automation/inline-2.webp": {
+    "sourceId": "pexels-270557-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/270557/",
+    "alt": "Screen displaying code with an error message for debugging"
+  },
+  "services/qa-test-automation/inline-3.webp": {
+    "sourceId": "pexels-34804018-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/34804018/",
+    "alt": "Laptop with AI-assisted code debugging menu on screen"
+  },
+  "services/ai-chatbots-whatsapp-automation/inline-1.webp": {
+    "sourceId": "pexels-6458062-v62-inline-wa1",
+    "sourceUrl": "https://www.pexels.com/photo/7375677/",
+    "alt": "ChatGPT web page open on a laptop beside integration notes"
+  },
+  "services/ai-chatbots-whatsapp-automation/inline-2.webp": {
+    "sourceId": "pexels-4132538-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/4132538/",
+    "alt": "Hand holding smartphone displaying the WhatsApp app"
+  },
+  "services/ai-chatbots-whatsapp-automation/inline-3.webp": {
+    "sourceId": "pexels-4491443-v62-inline-wa3",
+    "sourceUrl": "https://www.pexels.com/photo/4491443/",
+    "alt": "WhatsApp Business chat on a smartphone in office"
+  },
+  "services/ai-development-integration/inline-1.webp": {
+    "sourceId": "pexels-30530419-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/30530419/",
+    "alt": "Laptop screen showing an AI chatbot interface in dark mode"
+  },
+  "services/ai-development-integration/inline-2.webp": {
+    "sourceId": "pexels-16037280-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/16037280/",
+    "alt": "ChatGPT web page open on a laptop screen"
+  },
+  "services/ai-development-integration/inline-3.webp": {
+    "sourceId": "pexels-16037280-v61j-ai3",
+    "sourceUrl": "https://www.pexels.com/photo/8386441/",
+    "alt": "ChatGPT web page open on a laptop beside integration notes"
+  },
+  "services/gohighlevel-crm/inline-1.webp": {
+    "sourceId": "pexels-5466250-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/5466250/",
+    "alt": "Laptop showing business analytics and revenue charts"
+  },
+  "services/gohighlevel-crm/inline-2.webp": {
+    "sourceId": "pexels-4974912-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/4974912/",
+    "alt": "Funnel conversion metrics reviewed on a laptop"
+  },
+  "services/gohighlevel-crm/inline-3.webp": {
+    "sourceId": "pexels-7108092-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/7108092/",
+    "alt": "Laptop displaying sales performance graph in a workspace"
+  },
+  "services/n8n-automation/inline-1.webp": {
+    "sourceId": "pexels-1181311-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/1181311/",
+    "alt": "Flowchart diagram drawn on a whiteboard for workflow planning"
+  },
+  "services/n8n-automation/inline-2.webp": {
+    "sourceId": "pexels-1181345-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/1181345/",
+    "alt": "Professional reviewing a process flowchart on a whiteboard"
+  },
+  "services/n8n-automation/inline-3.webp": {
+    "sourceId": "pexels-4623494-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/4623494/",
+    "alt": "Team drawing an integration plan on a glass office board"
+  },
+  "services/nextjs-development/inline-1.webp": {
+    "sourceId": "photo-1522542550221-31fd19575a2d",
+    "sourceUrl": "https://unsplash.com/photos/photo-1522542550221-31fd19575a2d",
+    "alt": "Hand-painted watercolor wireframes of a website and mobile app screens"
+  },
+  "services/nextjs-development/inline-2.webp": {
+    "sourceId": "pexels-1181271-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/1181271/",
+    "alt": "Close-up of application code on a silver laptop in natural light"
+  },
+  "services/nextjs-development/inline-3.webp": {
+    "sourceId": "pexels-1181243-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/1181243/",
+    "alt": "Person working at a window-side table with a laptop, phone and coffee"
+  },
+  "services/hire-developers/inline-1.webp": {
+    "sourceId": "pexels-3861958-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/3861958/",
+    "alt": "Developer working at a multi-monitor desk with code on the screens"
+  },
+  "services/hire-developers/inline-2.webp": {
+    "sourceId": "photo-1521737604893-d14cc237f11d",
+    "sourceUrl": "https://unsplash.com/photos/photo-1521737604893-d14cc237f11d",
+    "alt": "Small team working on laptops around a shared table"
+  },
+  "services/hire-developers/inline-3.webp": {
+    "sourceId": "pexels-4050290-service-inline",
+    "sourceUrl": "https://www.pexels.com/photo/woman-working-at-home-using-her-laptop-4050290/",
+    "alt": "Person working on a laptop while sitting by a sofa at home"
+  }
+}
