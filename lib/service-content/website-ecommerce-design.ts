@@ -2,13 +2,13 @@ import type { ServiceExtendedContent } from "./types";
 import { pricingFaqAnswer } from "./shared";
 
 export const serviceContent: ServiceExtendedContent = {
-  seoTitle: "Website & E-Commerce Design Lahore",
+  seoTitle: "Website & E-Commerce Design",
   metaDescription:
-    "Fast, mobile-first websites and online stores built in Lahore: Shopify, WooCommerce and custom Next.js with local payments, SEO and ongoing support.",
+    "Fast, mobile-first websites and online stores on Shopify, WooCommerce or custom Next.js, with payments, SEO foundations and support after launch.",
   overviewParagraphs: [
-    "Your website is the one marketing asset you fully own, and for many customers it is the deciding factor between contacting you and moving on. We design and build websites and online stores in Lahore that load quickly, look credible on a phone and make the next step obvious, whether that is booking a call, sending a WhatsApp message or completing a purchase.",
+    "Your website is the one marketing asset you fully own, and for many customers it is the deciding factor between contacting you and moving on. We design and build websites and online stores that load quickly, look credible on a phone and make the next step obvious, whether that is booking a call, sending a WhatsApp message or completing a purchase.",
     "Our team works across the platforms that suit different businesses. Shopify and WooCommerce are strong choices for stores that want to launch quickly and manage products themselves. WordPress works well for content-led company sites. When you need speed, flexibility or custom features, we build with Next.js and modern frameworks. We help you choose honestly, based on your catalogue, team skills and growth plans, rather than steering you toward whatever is easiest for us.",
-    "For Pakistani stores we handle the practical details that matter: cash on delivery flows, local courier integrations, bank and wallet payments where supported, and clean WhatsApp ordering options. For businesses selling abroad we set up international payment gateways, multiple currencies and shipping rules. Every site is built with search engines in mind, with sensible structure, fast performance and proper metadata, so it is ready to be found. After launch we train your team, document the essentials and stay available for updates, fixes and improvements as your business grows.",
+    "Where it is useful we handle the practical details that matter: cash on delivery flows, local courier integrations, bank and wallet payments where supported, and clean WhatsApp ordering options. For businesses selling abroad we set up international payment gateways, multiple currencies and shipping rules. Every site is built with search engines in mind, with sensible structure, fast performance and proper metadata, so it is ready to be found. After launch we train your team, document the essentials and stay available for updates, fixes and improvements as your business grows.",
   ],
   whoItsFor: [
     {
@@ -154,7 +154,7 @@ export const serviceContent: ServiceExtendedContent = {
     {
       title: "Sales that fit local habits",
       description:
-        "Cash on delivery, WhatsApp ordering and local courier support reduce friction for Pakistani customers.",
+        "Cash on delivery, WhatsApp ordering and local courier support reduce friction for customers who expect those options.",
     },
     {
       title: "Ready for search and ads",
@@ -231,7 +231,7 @@ export const serviceContent: ServiceExtendedContent = {
         "Yes. We choose systems that let you edit pages and products without code, and we provide training and simple documentation at handover.",
     },
     {
-      question: "Do you build sites for customers outside Pakistan?",
+      question: "Do you work with international clients?",
       answer:
         "Yes. We build for clients and audiences in the Gulf, UK, US and elsewhere, including multi-currency pricing, international payments and region-specific content.",
     },

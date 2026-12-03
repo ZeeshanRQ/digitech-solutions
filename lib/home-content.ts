@@ -2,14 +2,14 @@ import type { ServiceFAQ } from "./types";
 
 export const homeFaqs: ServiceFAQ[] = [
   {
-    question: "How are you different from typical Lahore digital agencies?",
+    question: "How are you different from typical digital agencies?",
     answer:
       "We pair marketing execution with software engineering — QA automation, APIs, and WhatsApp bots — so your campaigns and product stay reliable. Sites are built for speed, not slow WordPress templates.",
   },
   {
-    question: "Do you work with businesses outside Lahore?",
+    question: "Do you work with clients internationally?",
     answer:
-      "Yes. We're based in Lahore and work with clients across Pakistan and worldwide — remote discovery and delivery are standard.",
+      "Yes. We work with clients around the world — remote discovery and delivery are standard. Our office is at 29 C, PGECHS Phase 2, College Road, Lahore 54000; visits are by appointment.",
   },
   {
     question: "What does a free quote include?",

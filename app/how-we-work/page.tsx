@@ -1,5 +1,6 @@
 import { buildMetadata } from "@/lib/metadata";
-import { faqJsonLd } from "@/lib/json-ld";
+import { absoluteUrl } from "@/lib/site-url";
+import { breadcrumbJsonLd, faqJsonLd } from "@/lib/json-ld";
 import { JsonLd } from "@/components/json-ld";
 import { HowWeWorkHero } from "@/components/how-we-work-hero";
 import { HowWeWorkEngagement } from "@/components/how-we-work-engagement";
@@ -11,14 +12,17 @@ import { howWeWorkFaqs } from "@/lib/how-we-work-content";
 export const metadata = buildMetadata({
   title: "How we work with you",
   description:
-    "Engagement models, process, and expectations — custom quotes for marketing and software in Lahore, Pakistan, and worldwide. No fixed price list.",
+    "Engagement models, process and expectations — custom quotes for web, marketing and AI work around the world. No fixed price list.",
   path: "/how-we-work",
 });
 
 export default function HowWeWorkPage() {
   return (
     <>
-      <JsonLd data={[faqJsonLd(howWeWorkFaqs)]} />
+      <JsonLd data={[faqJsonLd(howWeWorkFaqs), breadcrumbJsonLd([
+            { name: "Home", url: absoluteUrl("/") },
+            { name: "How we work", url: absoluteUrl("/how-we-work") },
+          ])]} />
       <HowWeWorkHero />
       <HowWeWorkEngagement />
       <HowWeWorkProcess />

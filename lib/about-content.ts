@@ -2,14 +2,14 @@ import type { ServiceFAQ } from "@/lib/types";
 
 export const aboutStoryParagraphs = [
   "Digitech Solutions started from engineering work — QA automation, APIs, and backends — not from a slide deck. Our founder’s background is in production software and test discipline, which shapes how we run marketing projects too: clear scope, documented handover, and systems that do not break when traffic spikes.",
-  "Today we are a Lahore-based team that combines digital marketing with software delivery. Campaigns, SEO, and design sit alongside custom web apps, CRM setup, n8n workflows, and WhatsApp automation. Clients in Pakistan and worldwide work with us when they want one partner who understands both growth and engineering.",
+  "Today we are a team that combines digital marketing with software delivery. Campaigns, SEO, and design sit alongside custom web apps, CRM setup, n8n workflows, and WhatsApp automation. Clients around the world work with us when they want one partner who understands both growth and engineering.",
   "We are independent — not a subsidiary of any client brand. Testimonials on this site reflect real project relationships; they do not mean we operate inside another company’s organisation.",
 ];
 
 export const aboutMission = {
   title: "Mission",
   description:
-    "Help businesses in Lahore, Pakistan, and abroad grow with honest marketing and dependable software — scoped clearly, delivered with documentation, and handed over with full ownership.",
+    "Help businesses around the world grow with honest marketing and dependable software — scoped clearly, delivered with documentation, and handed over with full ownership.",
 };
 
 export const aboutVision = {
@@ -19,7 +19,7 @@ export const aboutVision = {
 };
 
 export const aboutValues = [
-  { title: "Honesty", description: "No invented metrics on proposals. We label placeholders and quote after discovery." },
+  { title: "Honesty", description: "No invented metrics on proposals. We describe what we will do plainly and quote after discovery." },
   { title: "Ownership", description: "Your accounts, code, and creatives belong to you when the engagement ends." },
   { title: "Clear communication", description: "WhatsApp for speed, written scope for clarity, and updates you can forward to your team." },
   { title: "Quality", description: "Mobile-first builds, tested releases, and marketing assets that match brand guidelines." },
@@ -38,7 +38,7 @@ export const whyChooseDigitech = [
   },
   {
     title: "WhatsApp-native workflow",
-    description: "We design funnels, sites, and automations around how Lahore buyers actually enquire.",
+    description: "We design funnels, sites, and automations around how buyers actually enquire.",
   },
   {
     title: "Custom quotes",
@@ -50,7 +50,7 @@ export const whyChooseDigitech = [
   },
   {
     title: "Remote-friendly",
-    description: "Time zones and reporting rhythms agreed upfront for clients outside Pakistan.",
+    description: "Time zones and reporting rhythms agreed upfront.",
   },
 ] as const;
 
@@ -58,7 +58,7 @@ export const aboutFaqs: ServiceFAQ[] = [
   {
     question: "Where is Digitech Solutions based?",
     answer:
-      "We are based in Lahore, Pakistan, and work with clients locally and internationally. Most discovery happens on WhatsApp or short video calls.",
+      "Our office is at 29 C, Punjab Government Employees Cooperative Housing Society, Phase 2, College Road, Lahore, Pakistan. We also work with clients internationally — most discovery happens on WhatsApp or short video calls; in-person visits are by appointment.",
   },
   {
     question: "Do you only work with large companies?",

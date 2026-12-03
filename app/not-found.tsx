@@ -5,7 +5,7 @@ import { CtaButton } from "@/components/cta-button";
 export const metadata = buildMetadata({
   title: "Page not found",
   description:
-    "This page is not on Digitech Solutions. Return to our Lahore marketing and software homepage or contact us on WhatsApp for help.",
+    "This page is not on Digitech Solutions. Return to our homepage or contact us on WhatsApp for help.",
   path: "/404",
 });
 

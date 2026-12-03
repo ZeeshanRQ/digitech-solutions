@@ -2,22 +2,22 @@ import type { ServiceExtendedContent } from "./types";
 import { pricingFaqAnswer } from "./shared";
 
 export const serviceContent: ServiceExtendedContent = {
-  seoTitle: "SEO Services in Lahore, Pakistan",
+  seoTitle: "SEO & Local SEO",
   metaDescription:
-    "SEO and local SEO from Lahore: technical fixes, keyword strategy, Google Business Profile and content that earns lasting organic traffic.",
+    "SEO and local SEO: technical fixes, keyword strategy, Google Business Profile work and content that helps customers find you in search and maps.",
   overviewParagraphs: [
-    "Search engine optimisation is the slow, steady part of digital marketing that keeps paying off long after the work is done. When someone in Lahore searches for a dentist, an interior designer, a software company or a wedding venue, the businesses that appear first earn trust before a single word is exchanged. Our SEO service helps your business show up in those moments, both in Google Search and in the local map results that drive calls and walk-ins.",
-    "We combine technical, content and local SEO. On the technical side we audit speed, crawlability, mobile experience, structured data and indexing issues. On the content side we research what your customers actually type, then plan pages and articles that answer those questions better than what ranks today. For local visibility we optimise your Google Business Profile, citations, reviews and location pages so you appear for searches like near me, in Lahore, in Gulberg, DHA or Johar Town, as well as nationally across Pakistan.",
+    "Search engine optimisation is the slow, steady part of digital marketing that keeps paying off long after the work is done. When someone searches for a dentist, an interior designer, a software company or a wedding venue, the businesses that appear first earn trust before a single word is exchanged. Our SEO service helps your business show up in those moments, both in Google Search and in the local map results that drive calls and walk-ins.",
+    "We combine technical, content and local SEO. On the technical side we audit speed, crawlability, mobile experience, structured data and indexing issues. On the content side we research what your customers actually type, then plan pages and articles that answer those questions better than what ranks today. For local visibility we optimise your Google Business Profile, citations, reviews and location pages so you appear for searches like near me, , in their neighbourhood, city and region.",
     "If you serve customers worldwide, we also build international SEO foundations: sensible site structure, hreflang where needed and content aimed at the markets you want. We avoid shortcuts such as bought links or keyword stuffing, because they put your site at risk. Instead you get a documented plan, clear monthly work and honest reporting on rankings, traffic and enquiries. SEO takes patience, but done properly it becomes an asset you own rather than a cost you keep renting.",
   ],
   whoItsFor: [
     {
-      title: "Local businesses in Lahore",
+      title: "Local service businesses",
       description:
         "Clinics, restaurants, schools, gyms, law firms and shops that need to appear in Google Maps and local searches in their area.",
     },
     {
-      title: "Service companies across Pakistan",
+      title: "Service companies in more than one city",
       description:
         "Contractors, agencies and consultants who want enquiries from multiple cities without relying only on referrals.",
     },
@@ -61,7 +61,7 @@ export const serviceContent: ServiceExtendedContent = {
     {
       title: "Local citations and listings",
       description:
-        "Consistent business details across relevant Pakistani and international directories so search engines trust your location data.",
+        "Consistent business details across relevant local and international directories so search engines trust your location data.",
     },
     {
       title: "Content plan and articles",
@@ -142,7 +142,7 @@ export const serviceContent: ServiceExtendedContent = {
     {
       title: "Stronger local presence",
       description:
-        "A well-managed Business Profile and consistent listings help you compete in Lahore and other cities you serve.",
+        "A well-managed Business Profile and consistent listings help you compete in the cities you serve.",
     },
     {
       title: "An asset that compounds",
@@ -206,12 +206,12 @@ export const serviceContent: ServiceExtendedContent = {
     {
       question: "What is local SEO and do I need it?",
       answer:
-        "Local SEO helps you appear in map results and searches that include a place, such as a service in Lahore or near me. If customers visit you or you serve specific areas, it is usually one of the most valuable parts of SEO.",
+        "Local SEO helps you appear in map results and searches that include a place, such as a service in your city, or near me. If customers visit you or you serve specific areas, it is usually one of the most valuable parts of SEO.",
     },
     {
-      question: "Can you help my business rank outside Lahore?",
+      question: "Can you help my business rank in more than one city?",
       answer:
-        "Yes. We build location pages and content for other Pakistani cities and plan international SEO for overseas markets. The approach depends on whether you serve customers in person or online.",
+        "Yes. We build location pages and content for the cities you serve, and plan international SEO when you sell into other markets. The approach depends on whether you serve customers in person or online.",
     },
     {
       question: "Do I need new content for SEO?",

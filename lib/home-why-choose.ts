@@ -51,10 +51,10 @@ export const whyChooseReasons: WhyChooseReason[] = [
   },
   {
     icon: MapPin,
-    title: "Lahore team, Pakistan & abroad",
+    title: "A team that works worldwide",
     lines: [
-      "Local studio with remote delivery when you need it.",
-      "English and Urdu coordination on WhatsApp.",
+      "Remote discovery and delivery as standard.",
+      "Clear communication on WhatsApp, with overlap hours for your timezone.",
     ],
   },
 ];

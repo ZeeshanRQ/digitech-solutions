@@ -2,14 +2,14 @@ import type { ServiceExtendedContent } from "./types";
 import { pricingFaqAnswer } from "./shared";
 
 export const serviceContent: ServiceExtendedContent = {
-  seoTitle: "Website Development Company in Lahore",
+  seoTitle: "Full-Stack Web Development",
   metaDescription:
-    "Website and app development in Lahore — React and Next.js, Node or Python backends, databases, auth, and integrations with engineering-led delivery.",
+    "Website and app development with React and Next.js, Node or Python backends, databases, auth and integrations, delivered by an engineering-led team.",
   overviewParagraphs: [
     "Marketing sites, customer portals, and SaaS products all need two things to feel trustworthy: an interface that loads quickly on real phones, and a backend that stores data correctly and survives the traffic you hope to get. Splitting those across unrelated vendors often produces slow handoffs, mismatched assumptions, and bugs that appear only in production. Our full-stack web development service keeps user experience and server engineering in one delivery team, from discovery through launch and support.",
     "We build with React, Next.js, and TypeScript on the front, paired with Node.js or Python services, SQL databases, and documented REST APIs. That covers brochure-plus-portal websites, multi-role admin dashboards, subscription products, and integration layers that connect your site to CRMs, payment gateways, couriers, and messaging tools. You get responsive layouts with Tailwind, accessibility basics baked in, and attention to Core Web Vitals on the pages that matter for SEO and ads.",
     "On the server side we model data carefully, implement authentication and role-based access, write validation and logging that make sense for support teams, and automate tests with Playwright, Selenium, and Postman/Newman suites where they add value. We do not treat QA as a separate surprise at the end — critical paths are covered as features land. Deployments use staging and production environments you control, with handover documentation so your team or a future partner can maintain the system.",
-    "Our founder’s engineering background shapes how we scope work: fewer buzzwords, clearer milestones, and honest conversations about what belongs in a first release versus phase two. Lahore clients often need WhatsApp-ready forms and CRM handoff; international clients may need multi-currency billing or stricter uptime expectations. We adjust the stack and hosting choices during discovery rather than forcing a template.",
+    "Our founder’s engineering background shapes how we scope work: fewer buzzwords, clearer milestones, and honest conversations about what belongs in a first release versus phase two. clients often need WhatsApp-ready forms and CRM handoff; international clients may need multi-currency billing or stricter uptime expectations. We adjust the stack and hosting choices during discovery rather than forcing a template.",
     "You own repositories and cloud accounts. We work in git, review security and dependencies before launch, and can stay on for retainers after go-live. Whether you are replacing spreadsheets, launching a SaaS MVP, or modernising a brittle legacy tool, the goal is the same: one coherent product your users can trust, built and tested as a single full-stack engagement.",
   ],
   stackLayers: [

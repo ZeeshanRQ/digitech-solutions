@@ -2,13 +2,13 @@ import type { ServiceExtendedContent } from "./types";
 import { pricingFaqAnswer } from "./shared";
 
 export const serviceContent: ServiceExtendedContent = {
-  seoTitle: "GoHighLevel Expert Pakistan",
+  seoTitle: "GoHighLevel CRM & Funnels",
   metaDescription:
-    "GoHighLevel CRM setup in Lahore: pipelines, funnels, WhatsApp and SMS follow-up, booking and reporting built for agencies and local businesses.",
+    "GoHighLevel CRM setup: pipelines, funnels, WhatsApp and SMS follow-up, booking and reporting for agencies and service businesses that need a clear process.",
   overviewParagraphs: [
-    "Most businesses do not have a lead problem as much as a follow-up problem. Enquiries arrive from ads, forms, calls and messages, then vanish into inboxes and notebooks. A CRM fixes that by putting every contact, conversation and deal in one place, with automation doing the repetitive chasing. Our GoHighLevel CRM and funnel service in Lahore sets up that system properly, so no enquiry is left waiting.",
+    "Most businesses do not have a lead problem as much as a follow-up problem. Enquiries arrive from ads, forms, calls and messages, then vanish into inboxes and notebooks. A CRM fixes that by putting every contact, conversation and deal in one place, with automation doing the repetitive chasing. Our GoHighLevel CRM and funnel service sets up that system properly, so no enquiry is left waiting.",
     "GoHighLevel combines a CRM, funnel and website builder, calendars, email and SMS marketing, forms, reputation tools and workflow automation in one platform. We configure it around your sales process: pipeline stages that match how you actually sell, landing pages and funnels that capture leads, booking calendars with reminders, automated follow-up sequences, missed-call text-back, review requests and dashboards that show where each lead came from. For agencies we also set up sub-accounts, snapshots and white-labelled client onboarding.",
-    "We connect the platform to the rest of your stack, including Meta and Google lead forms, WhatsApp through supported integrations, payment tools and our own custom automations. Because messaging rules differ across channels and countries, we configure consent, opt-out and sending practices carefully. We are an independent agency and do not claim any official partnership with the platform; we simply know how to make it work well. Whether you run a clinic in Lahore, a real estate team in Dubai or a marketing agency serving clients worldwide, you get a tidy, documented system and training so your team actually uses it.",
+    "We connect the platform to the rest of your stack, including Meta and Google lead forms, WhatsApp through supported integrations, payment tools and our own custom automations. Because messaging rules differ across channels and countries, we configure consent, opt-out and sending practices carefully. We are an independent agency and do not claim any official partnership with the platform; we simply know how to make it work well. Whether you run a clinic , a real estate team in Dubai or a marketing agency serving clients worldwide, you get a tidy, documented system and training so your team actually uses it.",
   ],
   whoItsFor: [
     {
@@ -220,7 +220,7 @@ export const serviceContent: ServiceExtendedContent = {
         "Yes. We can import contacts from spreadsheets or other CRMs, clean duplicates and rebuild essential automations so you do not lose history when switching.",
     },
     {
-      question: "Does it work with WhatsApp in Pakistan?",
+      question: "Does it work with WhatsApp?",
       answer:
         "WhatsApp can be connected through supported integrations, subject to the platform's rules and approvals. SMS availability and delivery vary by country, so we check options for your target markets and advise accordingly.",
     },

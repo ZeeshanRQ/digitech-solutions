@@ -34,7 +34,7 @@ const valueIcons = [Shield, Handshake, MessageCircle, Sparkles, Zap, Eye];
 export const metadata = buildMetadata({
   title: "About Digitech Solutions",
   description:
-    "Engineer-founded marketing and software agency in Lahore — honest scope, 13 services, clients in Pakistan and worldwide.",
+    "Digitech Solutions is a web and AI agency. We combine marketing, websites and practical AI tools for clients around the world.",
   path: "/about",
 });
 
@@ -54,8 +54,8 @@ export default function AboutPage() {
         eyebrow="About us"
         title="About Digitech Solutions"
         paragraphs={[
-          "A Lahore team that speaks growth marketing and production engineering — scoped honestly, delivered with documentation.",
-          "We work with startups, SMBs, and established brands in Pakistan and abroad when they want one partner for campaigns and code.",
+          "A team that speaks growth marketing and production engineering — scoped honestly, delivered with documentation.",
+          "We work with startups, SMBs, and established brands around the world when they want one partner for campaigns and code.",
         ]}
         checklist={["Engineer-founded", "13 marketing + engineering services", "Custom quotes, no fixed list"]}
         image={sectionPhotos.aboutHero}
@@ -97,14 +97,14 @@ export default function AboutPage() {
           {aboutValues.map((v, i) => {
             const Icon = valueIcons[i] ?? Sparkles;
             return (
-              <Reveal key={v.title} delay={i * 0.03}>
-                <li>
+              <Reveal as="li" key={v.title} delay={i * 0.03}>
+                
                   <GlassCard className="h-full p-6 !bg-white/95">
                     <Icon className="h-8 w-8 text-accent-600" aria-hidden />
                     <h3 className="font-display mt-3 font-bold text-brand-900">{v.title}</h3>
                     <p className="mt-2 text-sm text-brand-600">{v.description}</p>
                   </GlassCard>
-                </li>
+                
               </Reveal>
             );
           })}
@@ -118,11 +118,11 @@ export default function AboutPage() {
           </Reveal>
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {whyChooseDigitech.map((item, i) => (
-              <Reveal key={item.title} delay={i * 0.03}>
-                <li className="rounded-2xl border border-brand-100 bg-white p-6 shadow-sm">
+              <Reveal as="li" key={item.title} delay={i * 0.03} className="rounded-2xl border border-brand-100 bg-white p-6 shadow-sm">
+                
                   <h3 className="font-display font-bold text-brand-900">{item.title}</h3>
                   <p className="mt-2 text-sm text-brand-600">{item.description}</p>
-                </li>
+                
               </Reveal>
             ))}
           </ul>

@@ -14,7 +14,7 @@ export const trustedClientLogos: ClientLogo[] = [
   {
     "id": "taaq-solutions",
     "name": "TAAQ Solutions",
-    "alt": "TAAQ Solutions — exhibition stalls, kiosks and signage, Lahore",
+    "alt": "TAAQ Solutions — exhibition stalls, kiosks and signage",
     "localFile": "taaq-solutions.webp",
     "format": "webp",
     "sourceUrl": "https://www.taaqsols.com/assets/brand/taaq-mark.png"
@@ -30,7 +30,7 @@ export const trustedClientLogos: ClientLogo[] = [
   {
     "id": "yasir-brothers-paradise",
     "name": "Yasir Brothers & Paradise Developers",
-    "alt": "Yasir Brothers & Paradise Developers – property development client, Lahore",
+    "alt": "Yasir Brothers & Paradise Developers – property development client",
     "localFile": "yasir-brothers-paradise.webp",
     "format": "webp",
     "sourceUrl": "https://www.taaqsols.com/assets/logos/yasir-brothers-paradise.png"
@@ -54,7 +54,7 @@ export const trustedClientLogos: ClientLogo[] = [
   {
     "id": "mecatech",
     "name": "Mecatech",
-    "alt": "Mecatech – industrial brand client for exhibition stall design in Lahore",
+    "alt": "Mecatech – industrial brand client for exhibition stall design",
     "localFile": "mecatech.webp",
     "format": "webp",
     "sourceUrl": "https://www.taaqsols.com/assets/logos/mecatech.png"
@@ -70,7 +70,7 @@ export const trustedClientLogos: ClientLogo[] = [
   {
     "id": "prime-marketing",
     "name": "Prime Marketing",
-    "alt": "Prime Marketing – real estate marketing client, Lahore",
+    "alt": "Prime Marketing – real estate marketing client",
     "localFile": "prime-marketing.svg",
     "format": "svg",
     "sourceUrl": "https://www.taaqsols.com/assets/logos/prime-marketing.svg"
@@ -118,7 +118,7 @@ export const trustedClientLogos: ClientLogo[] = [
   {
     "id": "bilal-estate",
     "name": "Bilal Estate",
-    "alt": "Bilal Estate – real estate agency client, Lahore",
+    "alt": "Bilal Estate – real estate agency client",
     "localFile": "bilal-estate.webp",
     "format": "webp",
     "sourceUrl": "https://www.taaqsols.com/assets/logos/bilal-estate.png"
@@ -142,7 +142,7 @@ export const trustedClientLogos: ClientLogo[] = [
   {
     "id": "etihad-marketing",
     "name": "Etihad Marketing",
-    "alt": "Etihad Marketing – real estate marketing client, Lahore",
+    "alt": "Etihad Marketing – real estate marketing client",
     "localFile": "etihad-marketing.webp",
     "format": "webp",
     "sourceUrl": "https://www.taaqsols.com/assets/logos/etihad-marketing.png"
@@ -166,7 +166,7 @@ export const trustedClientLogos: ClientLogo[] = [
   {
     "id": "dreamkey",
     "name": "DreamKey Real Estate & Marketing",
-    "alt": "DreamKey Real Estate & Marketing – property client, Lahore",
+    "alt": "DreamKey Real Estate & Marketing – property client",
     "localFile": "dreamkey.webp",
     "format": "webp",
     "sourceUrl": "https://www.taaqsols.com/assets/logos/dreamkey.png"
@@ -182,7 +182,7 @@ export const trustedClientLogos: ClientLogo[] = [
   {
     "id": "school-of-enablers",
     "name": "School of Enablers",
-    "alt": "School of Enablers – training institute client, Lahore",
+    "alt": "School of Enablers – training institute client",
     "localFile": "school-of-enablers.webp",
     "format": "webp",
     "sourceUrl": "https://www.taaqsols.com/assets/logos/school-of-enablers.png"
@@ -198,7 +198,7 @@ export const trustedClientLogos: ClientLogo[] = [
   {
     "id": "estate-4u",
     "name": "Estate 4U",
-    "alt": "Estate 4U – real estate agency client, Lahore",
+    "alt": "Estate 4U – real estate agency client",
     "localFile": "estate-4u.webp",
     "format": "webp",
     "sourceUrl": "https://www.taaqsols.com/assets/logos/estate-4u.png"
@@ -230,7 +230,7 @@ export const trustedClientLogos: ClientLogo[] = [
   {
     "id": "houses-stars",
     "name": "Houses Stars",
-    "alt": "Houses Stars – property marketing client, Lahore",
+    "alt": "Houses Stars – property marketing client",
     "localFile": "houses-stars.webp",
     "format": "webp",
     "sourceUrl": "https://www.taaqsols.com/assets/logos/houses-stars.png"
@@ -254,7 +254,7 @@ export const trustedClientLogos: ClientLogo[] = [
   {
     "id": "kips-education",
     "name": "KIPS Education System",
-    "alt": "KIPS Education System – education group client, Lahore",
+    "alt": "KIPS Education System – education group client",
     "localFile": "kips-education.webp",
     "format": "webp",
     "sourceUrl": "https://www.taaqsols.com/assets/logos/kips-education.png"
@@ -294,7 +294,7 @@ export const trustedClientLogos: ClientLogo[] = [
   {
     "id": "myfa-farm-houses",
     "name": "Myfa Farm Houses",
-    "alt": "Myfa Farm Houses – farm housing project client, Lahore",
+    "alt": "Myfa Farm Houses – farm housing project client",
     "localFile": "myfa-farm-houses.webp",
     "format": "webp",
     "sourceUrl": "https://www.taaqsols.com/assets/logos/myfa-farm-houses.png"
@@ -310,7 +310,7 @@ export const trustedClientLogos: ClientLogo[] = [
   {
     "id": "pasha-associates",
     "name": "Pasha Associates",
-    "alt": "Pasha Associates – real estate associates client, Lahore",
+    "alt": "Pasha Associates – real estate associates client",
     "localFile": "pasha-associates.webp",
     "format": "webp",
     "sourceUrl": "https://www.taaqsols.com/assets/logos/pasha-associates.png"

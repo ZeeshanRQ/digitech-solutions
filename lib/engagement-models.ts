@@ -37,7 +37,7 @@ export const engagementModels: EngagementModel[] = [
   {
     id: "dedicated-team",
     title: "Dedicated team",
-    summary: "Developers, QA, or marketers embedded with your workflow — Lahore or global clients.",
+    summary: "Developers, QA, or marketers embedded with your workflow, for clients around the world.",
     bestFor: "Product companies and agencies needing extra capacity for quarters or projects.",
     includes: [
       "Named skill mix (dev, QA, marketing)",

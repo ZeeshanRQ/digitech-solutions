@@ -54,8 +54,8 @@ export function HomeWhyChoose() {
           {whyChooseReasons.map((reason, i) => {
             const Icon = reason.icon;
             return (
-              <Reveal key={reason.title} delay={0.06 + i * 0.05}>
-                <li className="h-full">
+              <Reveal as="li" key={reason.title} delay={0.06 + i * 0.05} className="h-full">
+                
                   <GlassCard className="group h-full p-6 !bg-white/95 transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-accent-500/10">
                     <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-accent-100 text-accent-700 ring-1 ring-accent-400/25 transition group-hover:bg-accent-500/15">
                       <Icon className="h-5 w-5" strokeWidth={2} aria-hidden />
@@ -67,7 +67,7 @@ export function HomeWhyChoose() {
                       {reason.lines[1]}
                     </p>
                   </GlassCard>
-                </li>
+                
               </Reveal>
             );
           })}
@@ -82,7 +82,7 @@ function WhyChooseCopy() {
     <div>
       <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent-600">Why Digitech</p>
       <h2 className="font-display mt-3 text-3xl font-bold tracking-tight text-brand-900 sm:text-4xl">
-        Why Lahore businesses choose Digitech Solutions
+        Why businesses choose Digitech Solutions
       </h2>
       <p className="mt-4 max-w-lg text-base leading-relaxed text-brand-700">
         Most agencies stop at posts and plugins. We pair campaigns with engineering — fast sites, tested automations, and

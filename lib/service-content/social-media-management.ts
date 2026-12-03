@@ -2,13 +2,13 @@ import type { ServiceExtendedContent } from "./types";
 import { pricingFaqAnswer } from "./shared";
 
 export const serviceContent: ServiceExtendedContent = {
-  seoTitle: "Social Media Management Lahore",
+  seoTitle: "Social Media Management",
   metaDescription:
-    "Social media management in Lahore: content calendars, designed posts, reels, community replies and clear reporting for Pakistani and global brands.",
+    "Social media management: content calendars, designed posts, short video, community replies and clear reporting for brands that want a steady presence.",
   overviewParagraphs: [
-    "A social media account is not a noticeboard. It is the first place many customers check before they message you, trust you or buy from you. Our social media management service in Lahore keeps your brand active, consistent and recognisable, so people who find you on Instagram, Facebook, LinkedIn or TikTok see a business that is alive and worth contacting.",
+    "A social media account is not a noticeboard. It is the first place many customers check before they message you, trust you or buy from you. Our social media management service keeps your brand active, consistent and recognisable, so people who find you on Instagram, Facebook, LinkedIn or TikTok see a business that is alive and worth contacting.",
     "We begin with your audience and your goals: who you want to reach, what they care about and what action you want them to take. From there we build a content plan mixing educational posts, product or service highlights, behind-the-scenes moments, customer stories and short video. Every post is designed in your brand style, written in a voice that suits your market, whether that is polished English, conversational Urdu or Roman Urdu, and scheduled in advance so the calendar never runs dry.",
-    "Publishing is only half of the job. Our team also watches comments and messages, helps you respond promptly, flags genuine leads and keeps conversations on-brand. Each month we review what performed, what did not and what we should try next. We work with restaurants, clinics, boutiques, real estate firms, software companies and personal brands across Pakistan and overseas. You stay in control of approvals, and we handle the planning, creation, posting and analysis so you can focus on running your business.",
+    "Publishing is only half of the job. Our team also watches comments and messages, helps you respond promptly, flags genuine leads and keeps conversations on-brand. Each month we review what performed, what did not and what we should try next. We work with restaurants, clinics, boutiques, real estate firms, software companies and personal brands around the world. You stay in control of approvals, and we handle the planning, creation, posting and analysis so you can focus on running your business.",
   ],
   whoItsFor: [
     {
@@ -198,7 +198,7 @@ export const serviceContent: ServiceExtendedContent = {
     {
       question: "Which platforms should my business be on?",
       answer:
-        "Choose platforms where your customers actually spend time. Instagram and Facebook suit most consumer brands in Pakistan, LinkedIn suits B2B and professional services, and TikTok or YouTube Shorts suit short video storytelling. We recommend a focused set rather than spreading thin.",
+        "Choose platforms where your customers actually spend time. Instagram and Facebook suit most consumer brands, LinkedIn suits B2B and professional services, and TikTok or YouTube Shorts suit short video storytelling. We recommend a focused set rather than spreading thin.",
     },
     {
       question: "Do you create the photos and videos?",
@@ -226,7 +226,7 @@ export const serviceContent: ServiceExtendedContent = {
         "Organic growth takes consistent effort over months, not days. Early signs usually include better engagement and more profile visits, while enquiries build as content and trust accumulate. Paid promotion can accelerate reach when you want it.",
     },
     {
-      question: "Can you manage accounts for businesses outside Pakistan?",
+      question: "Can you manage accounts for international clients?",
       answer:
         "Yes. We work with clients in the Gulf, UK, North America and elsewhere, aligning posting times and cultural context to the audience you want to reach.",
     },

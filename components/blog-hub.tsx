@@ -46,7 +46,7 @@ export function BlogHub() {
         eyebrow="Insights"
         title="Blog"
         paragraphs={[
-          "Practical guides on SEO, web, automation, AI, and QA for businesses in Lahore, Pakistan, and worldwide.",
+          "Practical guides on SEO, web, automation, AI, and QA for businesses around the world.",
           "Search articles or filter by topic — including AI and agentic automation.",
         ]}
         image={sectionPhotos.blogHero}
@@ -105,10 +105,10 @@ export function BlogHub() {
             {filtered
               .filter((post) => !(featured && !query && category === "All" && !aiAgentsOnly && post.slug === featured.slug))
               .map((post, i) => (
-              <Reveal key={post.slug} delay={i * 0.03}>
-                <li>
+              <Reveal as="li" key={post.slug} delay={i * 0.03}>
+                
                   <PostCard post={post} />
-                </li>
+                
               </Reveal>
             ))}
           </ul>
@@ -159,8 +159,8 @@ function FeaturedPost({ post }: { post: BlogPost }) {
           </Link>
         </h2>
         <p className="mt-3 text-brand-600">{post.excerpt}</p>
-        <Link href={`/blog/${post.slug}`} className="mt-5 inline-flex text-sm font-bold text-accent-600 hover:underline">
-          Read article →
+        <Link href={`/blog/${post.slug}`} className="mt-4 -mb-1 inline-flex py-1 text-sm font-bold text-accent-600 hover:underline">
+          Read article<span className="sr-only"> about {post.title}</span>{" "}→
         </Link>
       </div>
     </article>
@@ -186,8 +186,8 @@ function PostCard({ post }: { post: BlogPost }) {
           </Link>
         </h3>
         <p className="mt-2 line-clamp-3 flex-1 text-sm text-brand-600">{post.excerpt}</p>
-        <Link href={`/blog/${post.slug}`} className="mt-4 text-sm font-semibold text-accent-600 hover:underline">
-          Read more →
+        <Link href={`/blog/${post.slug}`} className="mt-3 -mb-1 inline-block py-1 text-sm font-semibold text-accent-600 hover:underline">
+          Read more<span className="sr-only"> about {post.title}</span>{" "}→
         </Link>
       </div>
     </article>
@@ -197,7 +197,6 @@ function PostCard({ post }: { post: BlogPost }) {
 function PostMeta({ post }: { post: BlogPost }) {
   return (
     <div className="flex flex-wrap items-center gap-2 text-xs">
-      <span className="rounded-full bg-accent-500/10 px-2.5 py-0.5 font-semibold text-accent-700">{post.category}</span>
       {post.tags?.includes("AI Agents") ? (
         <span className="rounded-full border border-brand-200 px-2 py-0.5 font-medium text-brand-600">AI Agents</span>
       ) : null}

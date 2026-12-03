@@ -9,6 +9,7 @@ const footerServiceLinks = [
   ...engineeringServices.slice(-4),
 ];
 import { CtaButton } from "./cta-button";
+import { ExternalSocialLinks } from "./external-social-links";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -39,7 +40,7 @@ export function SiteFooter() {
                 Have a project in mind? Let&apos;s build it together.
               </h2>
               <p className="mt-3 max-w-lg text-sm leading-relaxed text-white/90 sm:text-base">
-                Marketing, websites or software, for clients in Pakistan and worldwide. Tell us your goal and we&apos;ll
+                Marketing, websites or software, for clients around the world. Tell us your goal and we&apos;ll
                 reply on WhatsApp with clear next steps.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
@@ -75,7 +76,7 @@ export function SiteFooter() {
                 </span>
                 <span>
                   <span className="block text-xs font-semibold uppercase tracking-wider text-white/70">Email us</span>
-                  <span className="mt-0.5 block text-sm font-bold text-white break-all">{siteConfig.contact.email}</span>
+                  <span className="mt-0.5 block text-[13px] font-bold text-white [overflow-wrap:anywhere] sm:text-sm">{siteConfig.contact.email}</span>
                 </span>
               </a>
             </div>
@@ -86,8 +87,12 @@ export function SiteFooter() {
         <div className="sm:col-span-2 lg:col-span-1">
           <Logo variant="onDark" />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-brand-300">
-            {siteConfig.tagline}. Marketing plus engineering — based in {siteConfig.contact.address.full}.
+            {siteConfig.tagline}. Marketing plus engineering — based in {siteConfig.contact.address.short}.
           </p>
+          <ExternalSocialLinks
+            className="mt-5 flex gap-2"
+            linkClassName="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-brand-200 transition-colors hover:border-accent-400/40 hover:bg-white/5 hover:text-white"
+          />
         </div>
         <div>
           <h3 className="mb-4 text-xs font-bold uppercase tracking-widest text-accent-400">Company</h3>
@@ -110,19 +115,19 @@ export function SiteFooter() {
         </div>
         <div>
           <h3 className="mb-4 text-xs font-bold uppercase tracking-widest text-accent-400">Services</h3>
-          <ul className="space-y-2.5 text-sm">
+          <ul className="space-y-2.5 text-sm max-lg:space-y-0.5">
             {footerServiceLinks.map((s) => (
               <li key={s.slug}>
                 <Link
                   href={`/services/${s.slug}`}
-                  className="line-clamp-1 text-brand-200 transition-colors hover:text-white"
+                  className="line-clamp-1 text-brand-200 transition-colors hover:text-white max-lg:py-1"
                 >
                   {s.title}
                 </Link>
               </li>
             ))}
             <li>
-              <Link href="/services" className="font-semibold text-accent-300 hover:underline">
+              <Link href="/services" className="font-semibold text-accent-300 hover:underline max-lg:inline-block max-lg:py-1">
                 View all →
               </Link>
             </li>
@@ -141,7 +146,7 @@ export function SiteFooter() {
                 {siteConfig.contact.email}
               </a>
             </li>
-            <li>{siteConfig.contact.address.full}</li>
+            <li className="hyphens-none break-words text-pretty">{siteConfig.contact.address.short}</li>
             <li>
               <Link href="/contact" className="font-semibold text-[#25D366] hover:underline">
                 WhatsApp us
@@ -151,7 +156,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="relative border-t border-white/10 py-5 text-center text-xs text-brand-400">
-        © {year} {siteConfig.name}. All rights reserved. · {siteConfig.domain} (domain placeholder)
+        © {year} {siteConfig.name}. All rights reserved. · digitechsolutionspk.com
       </div>
     </footer>
   );

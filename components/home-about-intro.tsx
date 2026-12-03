@@ -29,10 +29,10 @@ export function HomeAboutIntro({ nested = false }: HomeAboutIntroProps) {
           id="home-about-heading"
           className="font-display mt-3 text-3xl font-bold tracking-tight text-brand-900 sm:text-4xl lg:text-[2.35rem] lg:leading-tight"
         >
-          Lahore&apos;s Digital Marketing &amp; Software Agency
+          A web and AI agency for businesses worldwide
         </h2>
         <p className="mt-4 max-w-xl text-base leading-relaxed text-brand-700 lg:text-[1.05rem]">
-          Digitech Solutions is marketing and engineering under one roof in Lahore: strategic SEO, paid ads, and social
+          Digitech Solutions is marketing and engineering under one roof: strategic SEO, paid ads, and social
           content alongside fast websites, custom apps, QA automation, and WhatsApp workflows — founded and led by a
           software engineer, not a generic template shop.
         </p>
@@ -65,7 +65,7 @@ export function HomeAboutIntro({ nested = false }: HomeAboutIntroProps) {
         </div>
 
         <ul className="mt-6 hidden gap-4 text-sm text-brand-600 sm:flex">
-          {["One team for campaigns and code", "Lahore studio, remote delivery", "WhatsApp-first project updates"].map(
+          {["One team for campaigns and code", "Remote-friendly delivery", "WhatsApp-first project updates"].map(
             (t) => (
               <li key={t} className="flex items-center gap-1.5">
                 <Check className="h-4 w-4 text-accent-600" strokeWidth={2.5} aria-hidden />
@@ -120,9 +120,9 @@ function IntroImageStack({ reduce }: { reduce: boolean }) {
       };
 
   return (
-    <div className="relative aspect-[4/5] min-h-[18rem] w-full sm:min-h-[20rem] lg:aspect-auto lg:h-[22rem] xl:h-[24rem]">
+    <div className="relative aspect-square w-full lg:aspect-auto lg:h-[22rem] xl:h-[24rem]">
       <motion.div
-        className="absolute left-0 top-0 z-20 w-[58%] max-w-[220px] -rotate-3 shadow-2xl shadow-brand-900/20 lg:w-[52%]"
+        className="absolute left-0 top-0 z-20 w-[58%] -rotate-3 lg:max-w-[220px] shadow-2xl shadow-brand-900/20 lg:w-[52%]"
         {...float}
       >
         <div className="overflow-hidden rounded-2xl border-2 border-white/90 ring-1 ring-brand-900/10">

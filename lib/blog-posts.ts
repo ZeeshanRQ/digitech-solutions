@@ -131,14 +131,14 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "ai-chatbots-pakistan-24-7",
-    title: "How Small Businesses in Pakistan Can Use AI Chatbots to Stay Responsive 24/7",
-    metaTitle: "AI Chatbots in Pakistan",
+    title: "How Small Businesses Can Use AI Chatbots to Stay Responsive 24/7",
+    metaTitle: "AI Chatbots for Business",
     metaDescription:
-      "A practical guide for Pakistani small businesses on AI chatbots and WhatsApp: use cases, Urdu and Roman Urdu, limits, and how to run a safe pilot.",
+      "A practical guide for small businesses on AI chatbots and WhatsApp: use cases, Urdu and Roman Urdu, limits, and how to run a safe pilot.",
     excerpt:
-      "What an AI chatbot can and cannot do for a Pakistani SMB on WhatsApp, and how to start with a small, low-risk pilot.",
+      "What an AI chatbot can and cannot do for a small business on WhatsApp, and how to start with a small, low-risk pilot.",
     category: "AI",
-    tags: ["AI Chatbots", "WhatsApp", "Pakistan", "Automation"],
+    tags: ["AI Chatbots", "WhatsApp", "Automation"],
     publishedAt: "2026-11-16",
     readMinutes: estimateReadMinutes(aiChatbotsPakistan.body),
     body: aiChatbotsPakistan.body,
@@ -149,7 +149,7 @@ export const blogPosts: BlogPost[] = [
     title: "GoHighLevel vs HubSpot for Small Businesses: An Honest Comparison",
     metaTitle: "GoHighLevel vs HubSpot",
     metaDescription:
-      "GoHighLevel vs HubSpot for small teams in Lahore and abroad — pipelines, WhatsApp fit, cost of ownership, and how to pilot either tool without hype.",
+      "GoHighLevel vs HubSpot for small teams — pipelines, WhatsApp fit, cost of ownership, and how to pilot either tool without hype.",
     excerpt:
       "Which CRM fits your team? Compare GoHighLevel and HubSpot by pipeline, follow-up, WhatsApp reality, and total cost—without hype or invented stats.",
     category: "CRM",
@@ -159,12 +159,12 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "n8n-automation-ideas-pakistan",
-    title: "n8n Automation Ideas for Pakistani Businesses",
-    metaTitle: "n8n Ideas for Pakistan",
+    title: "n8n Automation Ideas for Growing Businesses",
+    metaTitle: "n8n Automation Ideas",
     metaDescription:
-      "Practical n8n workflow ideas for Pakistani businesses: lead routing, reminders, reporting, onboarding, and support triage—plus hosting and security tips.",
+      "Practical n8n workflow ideas for growing businesses: lead routing, reminders, reporting, onboarding, and support triage—plus hosting and security tips.",
     excerpt:
-      "Eight n8n workflow ideas for Lahore and Pakistani SMBs, from lead routing and invoice reminders to reporting and onboarding checklists.",
+      "Eight n8n workflow ideas for growing businesses, from lead routing and invoice reminders to reporting and onboarding checklists.",
     category: "Automation",
     publishedAt: "2026-11-12",
     readMinutes: estimateReadMinutes(n8nAutomationPakistanBody),
@@ -185,12 +185,12 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "whatsapp-automation-lahore-businesses",
-    title: "WhatsApp Automation for Lahore Businesses: Start With Routing, Not Spam",
-    metaTitle: "WhatsApp Automation Lahore",
+    title: "WhatsApp Automation: Start With Routing, Not Spam",
+    metaTitle: "WhatsApp Automation",
     metaDescription:
-      "How Lahore businesses can use WhatsApp routing, FAQs, and light automation without hurting trust—plus when to involve APIs and engineering.",
+      "How businesses can use WhatsApp routing, FAQs, and light automation without hurting trust—plus when to involve APIs and engineering.",
     excerpt:
-      "Unify your WhatsApp line, set business hours, and automate FAQs before broadcasts—patterns we see work for Lahore SMBs.",
+      "Unify your WhatsApp line, set business hours, and automate FAQs before broadcasts—patterns we see work for small businesses.",
     category: "Automation",
     publishedAt: "2026-11-05",
     readMinutes: estimateReadMinutes(whatsappAutomationBody),
@@ -198,10 +198,10 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "website-cost-pakistan-2026",
-    title: "How Much Does a Website Cost in Pakistan in 2026?",
-    metaTitle: "Website Cost in Pakistan",
+    title: "What Drives the Cost of a Website?",
+    metaTitle: "Website Cost Guide",
     metaDescription:
-      "What drives website cost in Pakistan—scope, content, integrations—and how to scope a custom quote without invented stats.",
+      "What drives the cost of a website: scope, content and integrations, and how to brief a custom quote without invented prices or filler features.",
     excerpt:
       "Brochure sites, stores, and custom portals need different scopes. Here is how to budget and what to include in a written brief.",
     category: "Web development",
@@ -211,12 +211,12 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "website-essentials-lahore-2026",
-    title: "Website Essentials for Lahore Companies in 2026",
-    metaTitle: "Lahore Website Essentials",
+    title: "Website Essentials for Growing Companies",
+    metaTitle: "Website Essentials",
     metaDescription:
-      "What Lahore buyers expect from a vendor website: fast mobile pages, WhatsApp CTAs, clear services, and proof—without fake metrics.",
+      "What buyers expect from a vendor website: fast mobile pages, WhatsApp CTAs, clear services, and proof—without fake metrics.",
     excerpt:
-      "What buyers expect from a Lahore vendor site: speed, WhatsApp, trust signals, and clarity on services.",
+      "What buyers expect from a vendor site: speed, WhatsApp, trust signals, and clarity on services.",
     category: "Web design",
     publishedAt: "2026-10-22",
     readMinutes: estimateReadMinutes(websiteEssentialsBody),
@@ -224,12 +224,12 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "local-seo-lahore-businesses",
-    title: "Local SEO for Lahore Businesses: What Actually Moves the Needle",
-    metaTitle: "Local SEO Lahore Guide",
+    title: "Local SEO: What Actually Moves the Needle",
+    metaTitle: "Local SEO Guide",
     metaDescription:
-      "Practical local SEO for Lahore SMBs: Google Business Profile, neighbourhood pages, citations, reviews, and WhatsApp tracking.",
+      "Practical local SEO for service businesses: Google Business Profile, neighbourhood pages, citations, reviews, and WhatsApp tracking.",
     excerpt:
-      "Google Business Profile, neighbourhood keywords, and fast pages — a practical local SEO checklist for Lahore SMBs.",
+      "Google Business Profile, neighbourhood keywords, and fast pages — a practical local SEO checklist for service businesses.",
     category: "SEO",
     publishedAt: "2026-10-15",
     readMinutes: estimateReadMinutes(localSeoBody),

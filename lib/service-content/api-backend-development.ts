@@ -4,11 +4,11 @@ import { pricingFaqAnswer } from "./shared";
 export const serviceContent: ServiceExtendedContent = {
   seoTitle: "API & Backend Development Services",
   metaDescription:
-    "API and backend development from Lahore: REST and GraphQL APIs, databases, integrations and secure, documented Node.js services.",
+    "API and backend development: REST and GraphQL APIs, databases, integrations and secure, documented Node.js services your own team can extend.",
   overviewParagraphs: [
-    "Behind every polished app is a backend doing the unglamorous work: storing data, enforcing rules, talking to payment providers and answering requests in milliseconds. When that layer is poorly designed, everything above it becomes slow, fragile and expensive to change. Our API and backend development service in Lahore builds that foundation carefully, so your web, mobile and partner integrations all rest on something solid.",
+    "Behind every polished app is a backend doing the unglamorous work: storing data, enforcing rules, talking to payment providers and answering requests in milliseconds. When that layer is poorly designed, everything above it becomes slow, fragile and expensive to change. Our API and backend development service builds that foundation carefully, so your web, mobile and partner integrations all rest on something solid.",
     "We design and build REST and GraphQL APIs, background job systems, authentication and authorisation, database schemas and third-party integrations. Typical projects include a backend for a new mobile app, a rebuilt service replacing a slow legacy system, a payment or logistics integration, a webhook processing pipeline, or a set of internal APIs that finally let separate tools share data. We work mainly with Node.js and TypeScript, along with PostgreSQL, MongoDB, Redis and queue systems, and we deploy using containers and common cloud providers.",
-    "Reliability is the focus. That means clear API contracts documented with OpenAPI, input validation, rate limiting, structured logging, automated tests and sensible error handling. We think about versioning so clients do not break when you evolve the API, and about monitoring so problems are noticed before customers report them. For Pakistani businesses connecting local gateways and couriers, and for companies abroad needing a dependable engineering partner, we deliver backend systems that are secure, documented and straightforward for your own developers to take over or extend.",
+    "Reliability is the focus. That means clear API contracts documented with OpenAPI, input validation, rate limiting, structured logging, automated tests and sensible error handling. We think about versioning so clients do not break when you evolve the API, and about monitoring so problems are noticed before customers report them. For businesses connecting payment gateways and couriers, and for companies that need a dependable engineering partner, we deliver backend systems that are secure, documented and straightforward for your own developers to take over or extend.",
   ],
   whoItsFor: [
     {
@@ -219,7 +219,7 @@ export const serviceContent: ServiceExtendedContent = {
     {
       question: "Can you integrate local payment gateways and couriers?",
       answer:
-        "Yes. We integrate Pakistani gateways, courier services and international providers where they offer APIs or documented workflows. We confirm technical requirements and account approvals early in the project.",
+        "Yes. We integrate local and international payment gateways and courier services where they offer APIs or documented workflows. We confirm technical requirements and account approvals early in the project.",
     },
     {
       question: "Can you fix or improve our existing backend?",

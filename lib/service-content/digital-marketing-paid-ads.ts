@@ -2,13 +2,13 @@ import type { ServiceExtendedContent } from "./types";
 import { pricingFaqAnswer } from "./shared";
 
 export const serviceContent: ServiceExtendedContent = {
-  seoTitle: "Digital Marketing Agency Lahore",
+  seoTitle: "Digital Marketing & Paid Ads",
   metaDescription:
-    "Performance marketing from Lahore: Meta, Google and TikTok ads with clean tracking, honest reporting and campaigns built around leads and sales.",
+    "Performance marketing on Meta, Google and TikTok: clean tracking, honest reporting and campaigns built around leads and sales, not vanity metrics.",
   overviewParagraphs: [
-    "Paid advertising works when the offer, the audience, the landing page and the tracking all agree with each other. Most campaigns that disappoint fail on one of those four, not on the ad platform itself. Our digital marketing team in Lahore starts by understanding what a lead or sale is actually worth to your business, then builds campaigns that can be judged against that number rather than against vanity metrics like clicks or impressions.",
-    "We plan and run campaigns on Meta (Facebook and Instagram), Google Search and Display, YouTube, TikTok and LinkedIn, depending on where your buyers really spend time. For Pakistani businesses that often means a mix of WhatsApp-driven lead generation, local service campaigns and e-commerce catalogue ads. For clients abroad it usually means lead forms, booking funnels and retargeting across several markets, with creative and copy adapted to each one.",
-    "You get a single team that handles strategy, ad creative, copy, audience setup, conversion tracking and weekly optimisation. Reporting is plain and honest: what we spent, what it produced, what we learned and what we will change next. If a channel is not working we say so and move budget, instead of defending a plan that is not earning its place. Whether you are a clinic in Gulberg, a Shopify store shipping nationwide or a SaaS company selling worldwide, the goal is the same: a paid engine you understand and can scale with confidence.",
+    "Paid advertising works when the offer, the audience, the landing page and the tracking all agree with each other. Most campaigns that disappoint fail on one of those four, not on the ad platform itself. Our digital marketing team starts by understanding what a lead or sale is actually worth to your business, then builds campaigns that can be judged against that number rather than against vanity metrics like clicks or impressions.",
+    "We plan and run campaigns on Meta (Facebook and Instagram), Google Search and Display, YouTube, TikTok and LinkedIn, depending on where your buyers really spend time. That often means a mix of WhatsApp-driven lead generation, local service campaigns, e-commerce catalogue ads, lead forms, booking funnels and retargeting, with creative and copy adapted to each market.",
+    "You get a single team that handles strategy, ad creative, copy, audience setup, conversion tracking and weekly optimisation. Reporting is plain and honest: what we spent, what it produced, what we learned and what we will change next. If a channel is not working we say so and move budget, instead of defending a plan that is not earning its place. Whether you run a local clinic, a Shopify store or a SaaS company selling worldwide, the goal is the same: a paid engine you understand and can scale with confidence.",
   ],
   whoItsFor: [
     {
@@ -29,7 +29,7 @@ export const serviceContent: ServiceExtendedContent = {
     {
       title: "Exporters and overseas sellers",
       description:
-        "Pakistani companies selling to the UK, Gulf, US or Europe that need market-specific campaigns and clear cross-border reporting.",
+        "Companies selling into the UK, the Gulf, the US or Europe that need market-specific campaigns and clear cross-border reporting.",
     },
     {
       title: "Businesses with wasted ad spend",
@@ -215,7 +215,7 @@ export const serviceContent: ServiceExtendedContent = {
         "Campaigns usually need a few weeks of data before patterns are reliable, because platforms need time to learn and we need time to test creative. Some businesses see early enquiries sooner, but we avoid promising timelines that depend on your market and offer.",
     },
     {
-      question: "Can you run ads for customers outside Pakistan?",
+      question: "Can you run ads for international clients?",
       answer:
         "Yes. We run campaigns targeting the UK, Gulf, North America, Europe and other regions, with local currency, language and cultural nuances considered. Reporting stays in one place so you can compare markets.",
     },
@@ -232,7 +232,7 @@ export const serviceContent: ServiceExtendedContent = {
     {
       question: "Can ads send leads directly to WhatsApp?",
       answer:
-        "Yes. Click-to-WhatsApp campaigns are common for Pakistani businesses. We can also connect them to chatbots or a CRM so replies are quick and every conversation is tracked.",
+        "Yes. Click-to-WhatsApp campaigns are common for businesses. We can also connect them to chatbots or a CRM so replies are quick and every conversation is tracked.",
     },
     {
       question: "How do you report results?",

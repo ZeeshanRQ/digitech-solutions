@@ -37,7 +37,7 @@ export const howWeWorkExpectations = [
   {
     title: "Communication",
     description:
-      "Named contact, WhatsApp for day-to-day, and a cadence that matches your timezone — Lahore, Pakistan, or clients abroad.",
+      "Named contact, WhatsApp for day-to-day, and a cadence that matches your timezone.",
   },
   {
     title: "Ownership",
@@ -73,9 +73,9 @@ export const howWeWorkFaqs: ServiceFAQ[] = [
       "Fixed-scope fits launches and one-off builds. Retainers suit ongoing SEO, social, ads, or site care. A dedicated team model works when you need extra dev, QA, or marketing capacity for a quarter or longer. We help you pick during discovery.",
   },
   {
-    question: "Can you work with clients outside Pakistan?",
+    question: "Do you work with clients internationally?",
     answer:
-      "Yes. We work with businesses in Lahore and across Pakistan, and with remote clients worldwide. Overlap hours and reporting rhythm are agreed in the proposal.",
+      "Yes. We work with clients around the world. Overlap hours and reporting rhythm are agreed in the proposal.",
   },
   {
     question: "Who owns the code, designs, and ad accounts?",

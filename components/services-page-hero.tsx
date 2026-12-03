@@ -19,10 +19,10 @@ export function ServicesPageHero() {
         <Reveal>
           <p className="text-xs font-bold uppercase tracking-widest text-accent-600">Capabilities</p>
           <h1 className="font-display mt-2 text-3xl font-bold tracking-tight text-brand-900 sm:text-4xl">
-            Marketing &amp; software services in Lahore
+            Web, marketing and AI services
           </h1>
           <p className="mt-4 max-w-lg text-base leading-relaxed text-brand-700 sm:text-lg">
-            Based in Lahore, we work with local businesses and international clients who want one team for campaigns,
+            We work with clients around the world who want one team for campaigns,
             websites, apps, and WhatsApp automation.
           </p>
           <p className="mt-3 max-w-lg text-sm text-brand-600 sm:text-base">

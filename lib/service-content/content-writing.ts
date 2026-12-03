@@ -2,13 +2,13 @@ import type { ServiceExtendedContent } from "./types";
 import { pricingFaqAnswer } from "./shared";
 
 export const serviceContent: ServiceExtendedContent = {
-  seoTitle: "Content Writing Services Lahore",
+  seoTitle: "Content Writing Services",
   metaDescription:
-    "Content writing in Lahore: SEO articles, website copy, product descriptions and Urdu or English content that is original, researched and on-brand.",
+    "Content writing for the web: SEO articles, website copy and product descriptions in a clear, researched voice that stays on-brand for your audience.",
   overviewParagraphs: [
-    "Words do much of the selling on the internet. They explain what you offer, answer the doubts a customer has at midnight and give search engines something meaningful to rank. Our content writing service in Lahore produces original, researched copy that sounds like a person wrote it for another person, not like text assembled to hit a word count.",
-    "We write website pages, blog articles, product descriptions, landing pages, email sequences, social captions, case studies, whitepapers and press-style announcements. Our writers work in English, Urdu and Roman Urdu, and we match tone to your audience, whether that is a formal corporate readership abroad or customers in Lahore who respond to warm, conversational language. Every piece starts with a brief and keyword research, then goes through drafting, fact-checking and editing before it reaches you.",
-    "Quality matters more than volume. We interview your team where needed, read your existing material and study what already ranks, so the finished content brings something genuinely useful rather than repeating what every other site says. We write in your brand voice, structure articles for easy reading, and add internal links, headings and metadata that support SEO. We do not copy from other websites and we do not publish unreviewed machine-generated text. For businesses in Pakistan and worldwide, our goal is simple: content that builds trust, earns search visibility and gives your sales team something strong to point customers toward.",
+    "Words do much of the selling on the internet. They explain what you offer, answer the doubts a customer has at midnight and give search engines something meaningful to rank. Our content writing service produces original, researched copy that sounds like a person wrote it for another person, not like text assembled to hit a word count.",
+    "We write website pages, blog articles, product descriptions, landing pages, email sequences, social captions, case studies, whitepapers and press-style announcements. Our writers work in English, Urdu and Roman Urdu, and we match tone to your audience, whether that is a formal corporate readership abroad or customers who respond to warm, conversational language. Every piece starts with a brief and keyword research, then goes through drafting, fact-checking and editing before it reaches you.",
+    "Quality matters more than volume. We interview your team where needed, read your existing material and study what already ranks, so the finished content brings something genuinely useful rather than repeating what every other site says. We write in your brand voice, structure articles for easy reading, and add internal links, headings and metadata that support SEO. We do not copy from other websites and we do not publish unreviewed machine-generated text. For businesses around the world, our goal is simple: content that builds trust, earns search visibility and gives your sales team something strong to point customers toward.",
   ],
   whoItsFor: [
     {

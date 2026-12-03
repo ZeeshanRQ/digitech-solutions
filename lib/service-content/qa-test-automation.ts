@@ -2,13 +2,13 @@ import type { ServiceExtendedContent } from "./types";
 import { pricingFaqAnswer } from "./shared";
 
 export const serviceContent: ServiceExtendedContent = {
-  seoTitle: "QA & Test Automation in Lahore",
+  seoTitle: "QA & Test Automation",
   metaDescription:
-    "QA and test automation from Lahore: manual testing, Playwright and Cypress suites, API checks and CI pipelines for confident software releases.",
+    "QA and test automation: manual testing, Playwright and Cypress suites, API checks and CI pipelines so releases go out with more confidence.",
   overviewParagraphs: [
-    "Software that works on the developer's laptop can still fail for a customer on a different phone, browser or network. Quality assurance exists to find those failures before your users do. Our QA and test automation service in Lahore gives product teams a dependable safety net, combining careful human testing with automated suites that run every time code changes.",
+    "Software that works on the developer's laptop can still fail for a customer on a different phone, browser or network. Quality assurance exists to find those failures before your users do. Our QA and test automation service gives product teams a dependable safety net, combining careful human testing with automated suites that run every time code changes.",
     "We work with web apps, mobile apps, APIs and e-commerce platforms. On the manual side, we write test plans, explore features with a tester's mindset, log clear bug reports and verify fixes. On the automation side, we build maintainable end-to-end tests with tools such as Playwright, Cypress and Selenium, add API tests with Postman or code-based frameworks, and connect everything to your CI pipeline so regressions are caught within minutes of a commit. We also cover performance checks, accessibility basics and cross-browser testing where they matter for your product.",
-    "Good QA is about trust and communication as much as tools. We join your sprint rhythm, ask questions early about requirements and report in the format your developers already use, such as Jira or GitHub issues. We focus automation on stable, high-value flows like sign-up, checkout and payments rather than chasing a vanity coverage figure. For startups in Pakistan and software companies working with clients abroad, this means fewer production incidents, calmer releases and a clearer view of the real state of the product before every launch.",
+    "Good QA is about trust and communication as much as tools. We join your sprint rhythm, ask questions early about requirements and report in the format your developers already use, such as Jira or GitHub issues. We focus automation on stable, high-value flows like sign-up, checkout and payments rather than chasing a vanity coverage figure. For startups and software companies working with clients around the world, this means fewer production incidents, calmer releases and a clearer view of the real state of the product before every launch.",
   ],
   whoItsFor: [
     {

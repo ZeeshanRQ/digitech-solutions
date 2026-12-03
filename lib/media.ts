@@ -2,6 +2,8 @@
  * Licensed stock photography — see CREDITS.md for source URLs and photographers.
  */
 
+import { caseStudyPortfolioCovers } from "@/lib/portfolio-images";
+
 export type SiteImage = {
   src: string;
   alt: string;
@@ -13,7 +15,7 @@ export type SiteImage = {
 /** Home hero — single showcase image (see heroPhotos archive in CREDITS) */
 export const heroShowcase = {
   src: "/images/hero/agency-showcase.webp",
-  alt: "Pakistani agency team in business formal attire reviewing marketing analytics in a premium boardroom",
+  alt: "Agency team in business formal attire reviewing marketing analytics in a premium boardroom",
   creditId: "hero-agency-showcase-v4",
   width: 960,
   height: 1200,
@@ -99,7 +101,7 @@ export const sectionPhotos = {
 export const aboutPhotos = {
   hero: {
     src: "/images/about/team-meeting.webp",
-    alt: "Team meeting in a bright Lahore-style modern office",
+    alt: "Team meeting in a bright modern office",
     creditId: "about-team-meeting",
     width: 1200,
     height: 750,
@@ -198,7 +200,7 @@ export const serviceImages: Record<string, SiteImage> = {
   "qa-test-automation": {
     src: "/images/services/qa-automation.webp",
     alt: "Quality engineer running automated tests on multiple screens",
-    creditId: "service-qa-automation",
+    creditId: "service-qa-automation-v57",
     width: 800,
     height: 533,
   },
@@ -212,7 +214,7 @@ export const serviceImages: Record<string, SiteImage> = {
   "ai-development-integration": {
     src: "/images/services/ai-development-integration.webp",
     alt: "Developer at a desk with an AI chat interface and code editor on screen",
-    creditId: "service-ai-development-integration-v36",
+    creditId: "service-ai-development-integration-v57",
     width: 800,
     height: 533,
   },
@@ -350,26 +352,7 @@ export const serviceHubImages: Record<string, SiteImage> = Object.fromEntries(
   }),
 );
 
-export const caseCovers: Record<string, SiteImage> = {
-  "taaq-solutions": {
-    src: "/images/cases/taaq-site.webp",
-    alt: "Live homepage of TAAQ Solutions — exhibition stalls, kiosks and signage in Lahore",
-    creditId: "case-taaq-site-screenshot",
-    width: 1440,
-    height: 900,
-  },
-  "placeholder-retail-brand": {
-    src: "/images/cases/placeholder-retail.webp",
-    alt: "Retail storefront interior — placeholder case study imagery",
-    creditId: "case-placeholder-retail",
-    width: 1200,
-    height: 675,
-  },
-  "placeholder-b2b-saas": {
-    src: "/images/cases/placeholder-saas.webp",
-    alt: "SaaS team reviewing product metrics — placeholder case study imagery",
-    creditId: "case-placeholder-saas",
-    width: 1200,
-    height: 675,
-  },
-};
+/** @deprecated import caseStudyPortfolioCovers — kept for existing imports */
+export const caseCovers: Record<string, SiteImage> = Object.fromEntries(
+  Object.entries(caseStudyPortfolioCovers).map(([slug, img]) => [slug, img]),
+);

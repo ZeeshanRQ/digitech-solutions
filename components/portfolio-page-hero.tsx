@@ -20,7 +20,7 @@ export function PortfolioPageHero() {
           <p className="text-xs font-bold uppercase tracking-widest text-accent-600">Our work</p>
           <h1 className="font-display mt-2 text-3xl font-bold tracking-tight text-brand-900 sm:text-4xl">Portfolio</h1>
           <p className="mt-4 max-w-lg text-base leading-relaxed text-brand-700 sm:text-lg">
-            Websites, software and QA automation we have built, for businesses in Pakistan and worldwide.
+            Websites, software and QA automation we have built, for businesses around the world.
           </p>
           <p className="mt-3 max-w-lg text-sm text-brand-600 sm:text-base">
             From marketing websites to APIs and automated test suites, every project is scoped clearly, built to last and

@@ -2,12 +2,12 @@ import type { ServiceExtendedContent } from "./types";
 import { pricingFaqAnswer } from "./shared";
 
 export const serviceContent: ServiceExtendedContent = {
-  seoTitle: "Graphic Design Lahore",
+  seoTitle: "Graphic Design & 3D Modelling",
   metaDescription:
-    "Graphic design and 3D modelling in Lahore: marketing creatives, packaging, product renders and visualisation for Pakistani and international clients.",
+    "Graphic design and 3D modelling: marketing creatives, packaging, product renders and visualisation for campaigns, pitches and the web.",
   overviewParagraphs: [
-    "Good design makes a business easier to understand. It guides the eye, communicates quality in a second and gives customers a reason to trust you before they read a word. Our graphic design and 3D modelling studio in Lahore creates visuals for marketing, products and spaces, so the way you present yourself matches the quality of what you actually deliver.",
-    "On the graphic design side we produce social media creatives, brochures, catalogues, packaging, menus, banners, pitch decks, infographics and ad artwork, all aligned to your brand. Our designers understand how Pakistani and international audiences respond to layout, colour and language, including bilingual designs with clean Urdu and English typography. On the 3D side we model and render products, packaging mockups, interiors, architectural concepts and simple animations, helping you show an idea before it is manufactured or built.",
+    "Good design makes a business easier to understand. It guides the eye, communicates quality in a second and gives customers a reason to trust you before they read a word. Our graphic design and 3D modelling studio creates visuals for marketing, products and spaces, so the way you present yourself matches the quality of what you actually deliver.",
+    "On the graphic design side we produce social media creatives, brochures, catalogues, packaging, menus, banners, pitch decks, infographics and ad artwork, all aligned to your brand. Our designers understand how different audiences respond to layout, colour and language, including bilingual designs with clean Urdu and English typography. On the 3D side we model and render products, packaging mockups, interiors, architectural concepts and simple animations, helping you show an idea before it is manufactured or built.",
     "3D work is particularly useful for brands that want polished product images without arranging a studio shoot, for manufacturers preparing catalogues, and for real estate and interior teams presenting concepts to clients. We also prepare files for print, web and manufacturing, with correct sizes, colour modes and formats. Revisions are built into the process, and we keep source files organised so future updates are easy. Whether you are a local shop needing a clear banner or an exporter needing realistic product visuals for overseas buyers, we focus on clean, purposeful work that supports your sales.",
   ],
   whoItsFor: [

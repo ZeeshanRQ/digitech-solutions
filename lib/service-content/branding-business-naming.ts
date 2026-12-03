@@ -2,13 +2,13 @@ import type { ServiceExtendedContent } from "./types";
 import { pricingFaqAnswer } from "./shared";
 
 export const serviceContent: ServiceExtendedContent = {
-  seoTitle: "Branding & Business Naming Lahore",
+  seoTitle: "Branding & Business Naming",
   metaDescription:
-    "Branding and business naming in Lahore: name ideas, logo, colours, tone of voice and brand guidelines that help Pakistani and global brands stand out.",
+    "Branding and business naming: name ideas, logo, colours, tone of voice and brand guidelines that help companies stand out on the web and in the market.",
   overviewParagraphs: [
-    "A brand is more than a logo. It is the feeling people have about your business when they see your name, hear about you or compare you with alternatives. Our branding and business naming service in Lahore helps you build that feeling on purpose, so your business looks, sounds and behaves consistently everywhere customers meet it.",
+    "A brand is more than a logo. It is the feeling people have about your business when they see your name, hear about you or compare you with alternatives. Our branding and business naming service helps you build that feeling on purpose, so your business looks, sounds and behaves consistently everywhere customers meet it.",
     "Many founders come to us at the very beginning, needing a name that is memorable, easy to spell in English and Urdu, and available as a domain and social handle. Others already have a business but feel their identity looks dated, inconsistent or similar to competitors. In both cases we start with research and conversation: your audience, your positioning, your values and the space your competitors occupy. Only then do we explore names, visual directions and messaging.",
-    "The result is a complete identity system rather than a single file. That includes your name options, logo suite, colour palette, typography, tone of voice and clear guidelines your team and suppliers can follow. We design for real-world use, from shopfront signage and packaging in Pakistan to social profiles, websites and pitch decks that travel abroad. We also check names for obvious conflicts and cultural meaning across the markets you plan to enter, although legal trademark registration should always be confirmed with a qualified professional. The goal is a brand you are proud to show and can grow with.",
+    "The result is a complete identity system rather than a single file. That includes your name options, logo suite, colour palette, typography, tone of voice and clear guidelines your team and suppliers can follow. We design for real-world use, from shopfront signage and packaging to social profiles, websites and pitch decks that travel abroad. We also check names for obvious conflicts and cultural meaning across the markets you plan to enter, although legal trademark registration should always be confirmed with a qualified professional. The goal is a brand you are proud to show and can grow with.",
   ],
   whoItsFor: [
     {

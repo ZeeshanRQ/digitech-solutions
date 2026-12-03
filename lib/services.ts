@@ -32,10 +32,11 @@ export const services: ServiceDetail[] = [
     slug: "digital-marketing-paid-ads",
     title: "Digital Marketing & Paid Ads",
     category: "marketing",
+    menuTagline: "Meta and Google ads that bring leads",
     shortDescription:
-      "Meta and Google campaigns built for Lahore audiences — tracking, creative, and optimization included.",
+      "Meta and Google campaigns built around your audience — tracking, creative, and optimization included.",
     overview:
-      "We plan and run paid campaigns that match your offer and budget. From audience research to conversion tracking, every rupee is accounted for with readable reports — not vanity metrics.",
+      "We plan and run paid campaigns that match your offer and budget. From audience research to conversion tracking, your ad spend is accounted for with readable reports — not vanity metrics.",
     includes: [
       "Channel strategy (Meta, Google, or both)",
       "Campaign setup with conversion tracking",
@@ -58,12 +59,13 @@ export const services: ServiceDetail[] = [
       },
     ],
     metaDescription:
-      "Meta & Google ads management in Lahore. Digitech Solutions runs trackable paid campaigns for local businesses.",
+      "Meta and Google ads management from Digitech Solutions: trackable paid campaigns, clear reporting, and creative built around your offer.",
   },
   {
     slug: "social-media-management",
     title: "Social Media Management",
     category: "marketing",
+    menuTagline: "Consistent posts, real engagement",
     shortDescription:
       "Consistent posting, community replies, and content calendars aligned with your brand.",
     overview:
@@ -80,7 +82,7 @@ export const services: ServiceDetail[] = [
     faqs: [
       {
         question: "Which platforms do you support?",
-        answer: "Instagram, Facebook, LinkedIn, and TikTok are most common for our Lahore clients.",
+        answer: "Instagram, Facebook, LinkedIn, and TikTok are the platforms we use most often.",
       },
       {
         question: "Do you shoot photo/video on-site?",
@@ -89,16 +91,17 @@ export const services: ServiceDetail[] = [
       },
     ],
     metaDescription:
-      "Social media management for Lahore businesses — content, design, and reporting by Digitech Solutions.",
+      "Social media management from Digitech Solutions — content, design, and reporting for your channels.",
   },
   {
     slug: "seo",
     title: "SEO & Local SEO",
     category: "marketing",
+    menuTagline: "Rank higher on Google and Maps",
     shortDescription:
-      "Technical SEO, local listings, and content that helps Lahore customers find you on Google.",
+      "Technical SEO, local listings, and content that helps customers find you on Google.",
     overview:
-      "Ranking in Lahore means sharp local signals and fast, trustworthy pages. We audit your site, fix technical issues, optimize Google Business Profile, and build content around real search intent.",
+      "Ranking well locally means sharp local signals and fast, trustworthy pages. We audit your site, fix technical issues, optimize Google Business Profile, and build content around real search intent.",
     includes: [
       "Technical SEO audit & fixes",
       "On-page optimization",
@@ -121,12 +124,13 @@ export const services: ServiceDetail[] = [
       },
     ],
     metaDescription:
-      "SEO and local SEO services in Lahore — technical fixes, GBP, and content from Digitech Solutions.",
+      "SEO and local SEO from Digitech Solutions — technical fixes, Google Business Profile work, and useful content.",
   },
   {
     slug: "website-ecommerce-design",
     title: "Website & E-commerce Design",
     category: "marketing",
+    menuTagline: "Fast sites built to convert",
     shortDescription:
       "Fast, mobile-first websites and stores — built to convert, not just to sit on a generic template.",
     overview:
@@ -153,12 +157,13 @@ export const services: ServiceDetail[] = [
       },
     ],
     metaDescription:
-      "Website and e-commerce development in Lahore — fast, modern sites by Digitech Solutions.",
+      "Website and e-commerce development from Digitech Solutions — fast, modern sites built to be clear and usable.",
   },
   {
     slug: "branding-business-naming",
     title: "Branding & Business Naming",
     category: "marketing",
+    menuTagline: "Names and visuals that fit you",
     shortDescription:
       "Naming workshops, identity systems, and guidelines that scale across web and print.",
     overview:
@@ -179,12 +184,13 @@ export const services: ServiceDetail[] = [
       },
     ],
     metaDescription:
-      "Branding and business naming in Lahore — logo, identity, and guidelines from Digitech Solutions.",
+      "Branding and business naming from Digitech Solutions — logo, identity, and guidelines you can use everywhere.",
   },
   {
     slug: "graphic-design-3d-modelling",
     title: "Graphic Design & 3D Modelling",
     category: "marketing",
+    menuTagline: "Print, social, and 3D visuals",
     shortDescription:
       "Campaign creatives, brochures, signage mockups, and 3D visuals for pitches and web.",
     overview:
@@ -205,14 +211,15 @@ export const services: ServiceDetail[] = [
       },
     ],
     metaDescription:
-      "Graphic design and 3D modelling in Lahore for marketing and signage — Digitech Solutions.",
+      "Graphic design and 3D modelling for marketing and signage, from Digitech Solutions.",
   },
   {
     slug: "content-writing",
     title: "Content Writing",
     category: "marketing",
+    menuTagline: "Web copy and blogs that read well",
     shortDescription:
-      "Website copy, blogs, and ad scripts tuned for Lahore audiences and search intent.",
+      "Website copy, blogs, and ad scripts tuned for your audience and search intent.",
     overview:
       "Clear writing turns traffic into leads. We produce landing pages, service pages, blogs, and ad copy with SEO structure — without keyword stuffing.",
     includes: [
@@ -231,12 +238,13 @@ export const services: ServiceDetail[] = [
       },
     ],
     metaDescription:
-      "SEO content writing for Lahore businesses — web copy and blogs by Digitech Solutions.",
+      "SEO content writing from Digitech Solutions — web copy and blogs that stay on-brand.",
   },
   {
     slug: "full-stack-web-development",
     title: "Full-Stack Web Development",
     category: "engineering",
+    menuTagline: "Web apps from UI to database",
     shortDescription:
       "React/Next.js frontends and Node/Python APIs in one team — portals, SaaS, and internal tools with QA built in.",
     overview:
@@ -258,12 +266,13 @@ export const services: ServiceDetail[] = [
       },
     ],
     metaDescription:
-      "Full-stack web development in Lahore — React, Next.js, Node, Python, APIs, and test automation by Digitech Solutions.",
+      "Full-stack web development from Digitech Solutions — React, Next.js, Node, Python, APIs, and test automation.",
   },
   {
     slug: "qa-test-automation",
     title: "QA & Test Automation",
     category: "engineering",
+    menuTagline: "Catch bugs before customers do",
     shortDescription:
       "Selenium, Playwright, and API tests that catch regressions before your users do.",
     overview:
@@ -284,16 +293,17 @@ export const services: ServiceDetail[] = [
       },
     ],
     metaDescription:
-      "QA test automation services in Lahore — Playwright, Selenium, API testing by Digitech Solutions.",
+      "QA and test automation from Digitech Solutions — Playwright, Selenium, and API testing.",
   },
   {
     slug: "ai-chatbots-whatsapp-automation",
     title: "AI Chatbots & WhatsApp Automation",
     category: "engineering",
+    menuTagline: "WhatsApp bots for FAQs and leads",
     shortDescription:
       "WhatsApp flows and AI assistants that qualify leads and answer FAQs 24/7.",
     overview:
-      "Most Lahore leads start on WhatsApp. We build compliant automation — menus, CRM handoff, and AI assistants grounded in your FAQs — so your team responds faster.",
+      "Many enquiries start on WhatsApp. We build compliant automation — menus, CRM handoff, and AI assistants grounded in your FAQs — so your team responds faster.",
     includes: [
       "Conversation flow design",
       "WhatsApp Business API guidance",
@@ -311,12 +321,13 @@ export const services: ServiceDetail[] = [
       },
     ],
     metaDescription:
-      "AI chatbots and WhatsApp automation in Lahore — Digitech Solutions.",
+      "AI chatbots and WhatsApp automation from Digitech Solutions.",
   },
   {
     slug: "ai-development-integration",
     title: "AI Development & Integration",
     category: "engineering",
+    menuTagline: "AI features inside your product",
     shortDescription:
       "LLM apps, agents, and RAG on your data — OpenAI, Claude, and Gemini integrated into web products with evals.",
     overview:
@@ -338,12 +349,13 @@ export const services: ServiceDetail[] = [
       },
     ],
     metaDescription:
-      "AI development and integration in Lahore — LLM apps, RAG, agents, and API integration by Digitech Solutions.",
+      "AI development and integration from Digitech Solutions — LLM apps, RAG, agents, and API integration.",
   },
   {
     slug: "gohighlevel-crm",
     title: "GoHighLevel CRM & Funnels",
     category: "engineering",
+    menuTagline: "Pipelines, funnels, follow-ups",
     shortDescription:
       "CRM pipelines, funnels, calendars, and follow-up automations configured for your sales process.",
     overview:
@@ -371,12 +383,13 @@ export const services: ServiceDetail[] = [
       },
     ],
     metaDescription:
-      "GoHighLevel CRM, funnels and automation setup in Lahore — pipelines, booking, and follow-ups by Digitech Solutions.",
+      "GoHighLevel CRM, funnels and automation setup from Digitech Solutions — pipelines, booking, and follow-ups.",
   },
   {
     slug: "n8n-automation",
     title: "n8n & Workflow Automation",
     category: "engineering",
+    menuTagline: "Connect your tools with n8n",
     shortDescription:
       "n8n workflows that connect forms, CRMs, Sheets, WhatsApp, Slack, and email without brittle one-off scripts.",
     overview:
@@ -404,7 +417,7 @@ export const services: ServiceDetail[] = [
       },
     ],
     metaDescription:
-      "n8n workflow automation in Lahore — CRM, Sheets, WhatsApp and reporting integrations by Digitech Solutions.",
+      "n8n workflow automation from Digitech Solutions — CRM, Sheets, WhatsApp and reporting integrations.",
   },
 ];
 

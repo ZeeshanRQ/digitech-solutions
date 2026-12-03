@@ -18,15 +18,15 @@ export function HomeServicesSection() {
         <Reveal>
           <SectionHeading
             eyebrow="Services"
-            title="Marketing plus engineering — one team in Lahore"
+            title="Marketing plus engineering — one team"
             description="Everything a typical digital agency offers, plus the software skills most don't — in one consistent service lineup."
           />
         </Reveal>
 
         <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((service, i) => (
-            <Reveal key={service.slug} delay={i * 0.03} className="h-full">
-              <li className="h-full">
+            <Reveal as="li" key={service.slug} delay={i * 0.03} className="h-full">
+              
                 <ServiceCardLink
                   service={service}
                   variant="light"
@@ -35,12 +35,12 @@ export function HomeServicesSection() {
                   categoryLabel={categoryLabel(service.category)}
                   lineClamp
                 />
-              </li>
+              
             </Reveal>
           ))}
 
-          <Reveal delay={services.length * 0.03} className="h-full">
-            <li className="h-full">
+          <Reveal as="li" delay={services.length * 0.03} className="h-full">
+            
               <Link
                 href="/services"
                 className="group glass-card-interactive relative flex h-full min-h-full flex-col overflow-hidden border-brand-200/60 bg-gradient-to-br from-brand-900 via-brand-950 to-accent-950 text-white"
@@ -78,7 +78,7 @@ export function HomeServicesSection() {
                   </span>
                 </div>
               </Link>
-            </li>
+            
           </Reveal>
         </ul>
       </div>

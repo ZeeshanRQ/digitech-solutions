@@ -7,9 +7,9 @@ export const servicesPageFaqs: ServiceFAQ[] = [
       "Yes. Websites, campaigns, and backends are often scoped together so tracking, forms, and WhatsApp flows stay consistent.",
   },
   {
-    question: "Do you work with clients outside Pakistan?",
+    question: "Do you work with clients internationally?",
     answer:
-      "We are based in Lahore and work with clients across Pakistan and worldwide. Discovery and delivery are remote-friendly.",
+      "Yes. We work with clients around the world, and discovery and delivery are remote-friendly. Our office is at 29 C, PGECHS Phase 2, College Road, Lahore 54000.",
   },
   {
     question: "How do quotes work?",

@@ -49,7 +49,7 @@ export const heroCollageTiles: CollageTile[] = [
   {
     id: "handshake",
     src: "/images/hero/collage/handshake.webp",
-    alt: "Pakistani business leaders shaking hands after a successful project kickoff",
+    alt: "Business leaders shaking hands after a successful project kickoff",
     creditId: "collage-handshake-ai",
     width: 500,
     height: 320,

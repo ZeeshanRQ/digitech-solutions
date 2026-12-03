@@ -20,8 +20,8 @@ const gradientSvg = `
   </defs>
   <rect width="1200" height="630" fill="url(#g)"/>
   <text x="200" y="115" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#67e8f9" letter-spacing="4">DIGITECH SOLUTIONS</text>
-  <text x="80" y="290" font-family="DejaVu Sans, sans-serif" font-size="52" font-weight="800" fill="#ffffff">Digital marketing</text>
-  <text x="80" y="360" font-family="DejaVu Sans, sans-serif" font-size="52" font-weight="800" fill="#ffffff">&amp; software in Lahore</text>
+  <text x="80" y="290" font-family="DejaVu Sans, sans-serif" font-size="52" font-weight="800" fill="#ffffff">Web design &amp; AI</text>
+  <text x="80" y="360" font-family="DejaVu Sans, sans-serif" font-size="52" font-weight="800" fill="#ffffff">for businesses worldwide</text>
   <text x="80" y="450" font-family="DejaVu Sans, sans-serif" font-size="26" fill="#cbd5e1">SEO · Websites · Apps · WhatsApp automation</text>
   <rect x="80" y="500" width="320" height="6" rx="3" fill="#22d3ee"/>
 </svg>`;

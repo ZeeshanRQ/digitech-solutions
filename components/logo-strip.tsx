@@ -50,7 +50,7 @@ export function LogoStrip() {
     <section className="overflow-hidden bg-brand-50 py-12">
       <h2 className="text-center font-display text-lg font-bold text-brand-900 sm:text-xl">{clientLogosHeading}</h2>
       <p className="mx-auto mt-2 max-w-xl text-center text-sm text-brand-600">
-        Brands we&apos;ve supported with websites, IT and digital marketing, from Lahore to clients worldwide.
+        Brands we&apos;ve supported with websites, IT and digital marketing, for clients around the world.
       </p>
       <div className="relative mt-8 mask-fade-x">
         <ul className="logo-marquee flex w-max items-center gap-3 px-4" aria-label="Client logos">

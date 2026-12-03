@@ -11,19 +11,19 @@ export function HomeMeetTeam() {
             People behind Digitech Solutions
           </h2>
           <p className="mx-auto mt-2 max-w-lg text-center text-sm font-medium text-accent-800">
-            Serving Lahore to worldwide
+            Working with clients worldwide
           </p>
         </Reveal>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {teamPlaceholders.map((m, i) => (
-            <Reveal key={m.id} delay={i * 0.05}>
-              <li className="flex h-full flex-col items-center rounded-2xl border border-brand-100 bg-brand-50/80 p-5 text-center shadow-sm">
+            <Reveal as="li" key={m.id} delay={i * 0.05} className="flex h-full flex-col items-center rounded-2xl border border-brand-100 bg-brand-50/80 p-5 text-center shadow-sm">
+              
                 <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-accent-400 to-accent-600 text-lg font-bold text-brand-950 ring-2 ring-white shadow-md">
                   {m.initials}
                 </span>
                 <p className="font-display mt-4 text-sm font-bold text-brand-900">{m.name}</p>
                 <p className="mt-1 text-xs text-brand-600">{m.role}</p>
-              </li>
+              
             </Reveal>
           ))}
         </ul>

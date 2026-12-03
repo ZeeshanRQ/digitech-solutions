@@ -47,7 +47,7 @@ export function HeroIllustration({ className = "" }: { className?: string }) {
         QA + Ads
       </text>
       <text x="192" y="362" fill="rgba(103,232,249,0.9)" fontSize="11" fontFamily="system-ui,sans-serif">
-        Lahore → WhatsApp leads
+        Search → WhatsApp leads
       </text>
     </svg>
   );

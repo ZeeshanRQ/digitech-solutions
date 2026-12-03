@@ -96,7 +96,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
             <p className="text-xs font-bold uppercase tracking-widest text-accent-600">Author</p>
             <p className="font-display mt-2 text-lg font-bold text-brand-900">Digitech Solutions team</p>
             <p className="mt-2 text-sm text-brand-600">
-              Marketing and engineering insights from our Lahore team — reviewed before publish.
+              Marketing, web and AI insights from our team — reviewed before we publish.
             </p>
           </div>
         </div>

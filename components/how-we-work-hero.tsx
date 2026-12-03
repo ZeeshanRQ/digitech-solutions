@@ -23,7 +23,7 @@ export function HowWeWorkHero() {
           </h1>
           <p className="mt-4 max-w-lg text-base leading-relaxed text-brand-700 sm:text-lg">
             Digitech Solutions scopes marketing and engineering work after a real conversation — not from a generic price list.
-            Whether you are in Lahore, elsewhere in Pakistan, or working with us from abroad, you get a clear proposal before anything starts.
+            Wherever you are in the world, you get a clear proposal before anything starts.
           </p>
           <p className="mt-3 max-w-lg text-sm text-brand-600 sm:text-base">
             We combine discovery, written scope, and steady WhatsApp updates so you always know what is in progress, what we need from you, and what ships next.

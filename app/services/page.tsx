@@ -8,19 +8,23 @@ import { servicesPageFaqs } from "@/lib/services-page-content";
 import { Reveal } from "@/components/motion/reveal";
 import { FaqSection } from "@/components/faq-section";
 import { JsonLd } from "@/components/json-ld";
-import { faqJsonLd } from "@/lib/json-ld";
+import { absoluteUrl } from "@/lib/site-url";
+import { breadcrumbJsonLd, faqJsonLd } from "@/lib/json-ld";
 
 export const metadata = buildMetadata({
   title: "Services",
   description:
-    "Marketing and software services in Lahore — SEO, paid ads, web design, custom apps, and WhatsApp automation for Pakistan and worldwide clients.",
+    "Web, marketing and AI services — SEO, paid ads, web design, custom apps and WhatsApp automation for clients around the world.",
   path: "/services",
 });
 
 export default function ServicesIndexPage() {
   return (
     <>
-      <JsonLd data={faqJsonLd(servicesPageFaqs)} />
+      <JsonLd data={[faqJsonLd(servicesPageFaqs), breadcrumbJsonLd([
+            { name: "Home", url: absoluteUrl("/") },
+            { name: "Services", url: absoluteUrl("/services") },
+          ])]} />
       <ServicesPageHero />
 
       <section className="section-pad mx-auto max-w-6xl space-y-14">
@@ -30,10 +34,10 @@ export default function ServicesIndexPage() {
           </Reveal>
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {marketingServices.map((s, i) => (
-              <Reveal key={s.slug} delay={i * 0.03}>
-                <li className="h-full">
+              <Reveal as="li" key={s.slug} delay={i * 0.03} className="h-full">
+                
                   <ServicesIndexCard service={s} />
-                </li>
+                
               </Reveal>
             ))}
           </ul>
@@ -48,10 +52,10 @@ export default function ServicesIndexPage() {
           </Reveal>
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {engineeringServices.map((s, i) => (
-              <Reveal key={s.slug} delay={i * 0.03}>
-                <li className="h-full">
+              <Reveal as="li" key={s.slug} delay={i * 0.03} className="h-full">
+                
                   <ServicesIndexCard service={s} />
-                </li>
+                
               </Reveal>
             ))}
           </ul>
