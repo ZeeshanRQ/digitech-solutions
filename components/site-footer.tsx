@@ -4,9 +4,11 @@ import { siteConfig } from "@/lib/site-config";
 import { Logo } from "./logo";
 import { engineeringServices, marketingServices } from "@/lib/services";
 
+const footerHighlightSlugs = new Set(["nextjs-development", "hire-developers"]);
 const footerServiceLinks = [
   ...marketingServices.slice(0, 4),
-  ...engineeringServices.slice(-4),
+  ...engineeringServices.filter((s) => footerHighlightSlugs.has(s.slug)),
+  ...engineeringServices.filter((s) => !footerHighlightSlugs.has(s.slug)).slice(-2),
 ];
 import { CtaButton } from "./cta-button";
 import { ExternalSocialLinks } from "./external-social-links";

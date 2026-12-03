@@ -14,6 +14,7 @@ import {
   Sparkles,
   Target,
   TestTube2,
+  UsersRound,
   Workflow,
   Zap,
 } from "lucide-react";
@@ -27,6 +28,8 @@ export const serviceIconBySlug: Record<string, LucideIcon> = {
   "graphic-design-3d-modelling": Brush,
   "content-writing": FileText,
   "full-stack-web-development": Layers,
+  "nextjs-development": Code2,
+  "hire-developers": UsersRound,
   "qa-test-automation": TestTube2,
   "ai-chatbots-whatsapp-automation": Bot,
   "ai-development-integration": Brain,

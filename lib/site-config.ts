@@ -78,6 +78,8 @@ export const siteConfig = {
       "software house Lahore",
       "SEO Lahore",
       "web design Pakistan",
+      "Next.js development agency",
+      "hire dedicated developers",
     ],
   },
 } as const;

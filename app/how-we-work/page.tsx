@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { buildMetadata } from "@/lib/metadata";
 import { absoluteUrl } from "@/lib/site-url";
 import { breadcrumbJsonLd, faqJsonLd } from "@/lib/json-ld";
@@ -25,6 +26,19 @@ export default function HowWeWorkPage() {
           ])]} />
       <HowWeWorkHero />
       <HowWeWorkEngagement />
+      <section className="border-b border-brand-100 bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-8 text-center text-sm leading-relaxed text-brand-700 sm:px-6 sm:text-base">
+          Need extra engineering capacity? See how to{" "}
+          <Link href="/services/hire-developers/" className="font-semibold text-accent-700 hover:underline">
+            hire dedicated developers
+          </Link>
+          , or start a{" "}
+          <Link href="/services/nextjs-development/" className="font-semibold text-accent-700 hover:underline">
+            Next.js development
+          </Link>{" "}
+          project.
+        </div>
+      </section>
       <HowWeWorkProcess />
       <HowWeWorkExpectations />
       <section className="border-t border-brand-100 bg-white">

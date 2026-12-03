@@ -8,7 +8,7 @@ import { blogPosts } from "@/lib/blog-posts";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUpdated = new Date("2026-12-01");
+  const siteUpdated = new Date("2026-12-03");
   const staticRoutes = [
     "",
     "/services",

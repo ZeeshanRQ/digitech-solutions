@@ -7,6 +7,8 @@ import { serviceContent as brandingBusinessNaming } from "./branding-business-na
 import { serviceContent as graphicDesign3dModelling } from "./graphic-design-3d-modelling";
 import { serviceContent as contentWriting } from "./content-writing";
 import { serviceContent as fullStackWebDevelopment } from "./full-stack-web-development";
+import { serviceContent as nextjsDevelopment } from "./nextjs-development";
+import { serviceContent as hireDevelopers } from "./hire-developers";
 import { serviceContent as qaTestAutomation } from "./qa-test-automation";
 import { serviceContent as aiChatbotsWhatsappAutomation } from "./ai-chatbots-whatsapp-automation";
 import { serviceContent as aiDevelopmentIntegration } from "./ai-development-integration";
@@ -22,6 +24,8 @@ export const serviceContentBySlug: Record<string, ServiceExtendedContent> = {
   "graphic-design-3d-modelling": graphicDesign3dModelling,
   "content-writing": contentWriting,
   "full-stack-web-development": fullStackWebDevelopment,
+  "nextjs-development": nextjsDevelopment,
+  "hire-developers": hireDevelopers,
   "qa-test-automation": qaTestAutomation,
   "ai-chatbots-whatsapp-automation": aiChatbotsWhatsappAutomation,
   "ai-development-integration": aiDevelopmentIntegration,

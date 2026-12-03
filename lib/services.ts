@@ -269,6 +269,66 @@ export const services: ServiceDetail[] = [
       "Full-stack web development from Digitech Solutions — React, Next.js, Node, Python, APIs, and test automation.",
   },
   {
+    slug: "nextjs-development",
+    title: "Next.js Development",
+    category: "engineering",
+    menuTagline: "Fast sites and apps in Next.js",
+    shortDescription:
+      "A Next.js development agency for marketing sites, e-commerce, web apps and headless CMS builds — with speed, SEO and Core Web Vitals in mind.",
+    overview:
+      "We design and build with Next.js for businesses in Europe and around the world: marketing sites, storefronts, web apps and headless CMS experiences that stay fast and ready for search.",
+    includes: [
+      "Discovery and information architecture",
+      "Next.js architecture and rendering plan",
+      "Marketing sites and landing pages",
+      "E-commerce storefronts",
+      "Web apps and customer portals",
+      "Headless CMS setup",
+      "Performance, SEO and Core Web Vitals",
+      "Launch, documentation and handover",
+    ],
+    process: defaultProcess,
+    faqs: [
+      {
+        question: "What do you build with Next.js?",
+        answer:
+          "Marketing sites, e-commerce storefronts, web apps and headless CMS builds, with performance and SEO planned from the start.",
+      },
+    ],
+    metaDescription:
+      "Next.js development agency for marketing sites, e-commerce and web apps. Fast, SEO-ready builds with strong Core Web Vitals and a clear process.",
+  },
+  {
+    slug: "hire-developers",
+    title: "Hire Developers",
+    category: "engineering",
+    menuTagline: "Dedicated devs for your team",
+    shortDescription:
+      "Hire dedicated Next.js, React, Node and Python developers — plus QA and AI skills — as a dedicated engineer, team extension or scoped project.",
+    overview:
+      "Add engineering capacity you can direct. Hire a dedicated developer, extend your team, or run a project-based engagement with skills in Next.js, React, Node, Python, QA and AI integration.",
+    includes: [
+      "Dedicated developer engagements",
+      "Team extension alongside your staff",
+      "Project-based delivery with milestones",
+      "Next.js, React, Node and Python",
+      "QA and test automation",
+      "Practical AI integration",
+      "Work in repositories you control",
+      "Agreed overlap and communication rhythm",
+    ],
+    process: defaultProcess,
+    faqs: [
+      {
+        question: "Which skills can we hire for?",
+        answer:
+          "Next.js, React, Node, Python, QA and test automation, and AI integration, agreed in discovery around the work you need.",
+      },
+    ],
+    metaDescription:
+      "Hire dedicated developers for Next.js, React, Node, Python, QA and AI work. Choose a dedicated engineer, team extension or a scoped project.",
+  },
+  {
     slug: "qa-test-automation",
     title: "QA & Test Automation",
     category: "engineering",

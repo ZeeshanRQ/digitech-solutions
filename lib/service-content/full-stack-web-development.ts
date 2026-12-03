@@ -280,9 +280,9 @@ export const serviceContent: ServiceExtendedContent = {
     },
   ],
   relatedSlugs: [
+    "nextjs-development",
+    "hire-developers",
     "qa-test-automation",
     "website-ecommerce-design",
-    "ai-development-integration",
-    "ai-chatbots-whatsapp-automation",
   ],
 };

@@ -8,6 +8,8 @@ export const relatedBlogPostsByServiceSlug: Record<string, string[]> = {
   "graphic-design-3d-modelling": ["website-essentials-lahore-2026"],
   "content-writing": ["local-seo-lahore-businesses", "ai-digital-marketing-practical"],
   "full-stack-web-development": ["website-cost-pakistan-2026", "website-essentials-lahore-2026"],
+  "nextjs-development": ["website-essentials-lahore-2026", "website-cost-pakistan-2026"],
+  "hire-developers": ["why-qa-automation-saves-launch-time", "website-essentials-lahore-2026"],
   "qa-test-automation": ["why-qa-automation-saves-launch-time", "website-essentials-lahore-2026"],
   "ai-chatbots-whatsapp-automation": ["ai-chatbots-pakistan-24-7", "whatsapp-automation-lahore-businesses"],
   "ai-development-integration": ["what-are-ai-agents-business", "chatgpt-vs-custom-ai-assistants"],

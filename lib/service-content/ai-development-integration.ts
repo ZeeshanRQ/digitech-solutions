@@ -231,8 +231,8 @@ export const serviceContent: ServiceExtendedContent = {
   ],
   relatedSlugs: [
     "full-stack-web-development",
+    "hire-developers",
     "ai-chatbots-whatsapp-automation",
     "n8n-automation",
-    "qa-test-automation",
   ],
 };

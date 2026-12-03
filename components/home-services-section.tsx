@@ -62,7 +62,7 @@ export function HomeServicesSection() {
                       <ArrowRight className="h-5 w-5" aria-hidden />
                     </span>
                     <span className="font-mono text-xs font-bold text-brand-600" aria-hidden>
-                      12
+                      {services.length}
                     </span>
                   </div>
                   <span className="mb-2 mt-3 w-fit rounded-full bg-accent-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-accent-200">

@@ -247,6 +247,7 @@ export const serviceContent: ServiceExtendedContent = {
   ],
   relatedSlugs: [
     "full-stack-web-development",
+    "hire-developers",
     "website-ecommerce-design",
   ],
 };
