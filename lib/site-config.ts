@@ -5,12 +5,12 @@
 import { getSiteUrl } from "./site-url";
 
 /** Single public contact email for UI, mailto, and JSON-LD (future: info@digitechsolutionspk.com). */
-export const publicContactEmail = "digitechsolspk@gmail.com";
+export const publicContactEmail = "info@digitechsolutionspk.com";
 
 export const siteConfig = {
   name: "Digitech Solutions",
   legalName: "Digitech Solutions",
-  tagline: "Digital marketing & software engineering in Lahore",
+  tagline: "Web and AI agency",
   /** Display / email domain (business identity) */
   domain: "digitechsolutions.pk",
   /** Canonical public URL — set NEXT_PUBLIC_SITE_URL at build (default .com) */
@@ -21,10 +21,24 @@ export const siteConfig = {
     phoneHref: "tel:+923244495957",
     email: publicContactEmail,
     address: {
-      line1: "Lahore",
-      region: "Punjab",
-      country: "Pakistan",
-      full: "Lahore, Pakistan",
+      /** JSON-LD street address — matches the Google Business Profile wording */
+      streetAddress: "29 C, PGECHS Phase 2, College Road",
+      addressLocality: "Lahore",
+      addressRegion: "Punjab",
+      postalCode: "54000",
+      addressCountry: "PK",
+      /** Visible UI: contact card, footer, top bar (no long society name) */
+      short: "29 C, PGECHS Phase 2, College Road, Lahore, Pakistan",
+      /** Legacy one-line alias — same as short for templates */
+      full: "29 C, PGECHS Phase 2, College Road, Lahore, Pakistan",
+    },
+    mapSearchQuery:
+      "29 C, Punjab Government Employees Cooperative Housing Society, Phase 2, College Road, Lahore 54000, Pakistan",
+    get mapSearchUrl() {
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(this.mapSearchQuery)}`;
+    },
+    get mapEmbedUrl() {
+      return `https://www.google.com/maps?q=${encodeURIComponent(this.mapSearchQuery)}&hl=en&z=17&output=embed`;
     },
     whatsapp: {
       number: "923244495957",
@@ -32,30 +46,21 @@ export const siteConfig = {
       defaultMessage:
         "Hi Digitech Solutions — I'd like a free quote for your services.",
     },
-    mapEmbedUrl: "", // Paste Google Maps embed URL when ready
   },
 
-  /** Swap to Formspree (or similar) — set action URL and remove mailto fallback */
+  /** Web3Forms public access key (safe to expose). Empty falls back to mailto. */
   form: {
-    provider: "mailto" as "mailto" | "formspree",
-    formspreeEndpoint: "https://formspree.io/f/YOUR_FORM_ID",
+    web3formsKey: "f31e083c-4f90-4d95-8d35-7b71bca7c014",
   },
 
   social: {
-    // TODO: replace with Digitech Facebook page URL
-    facebook: "https://facebook.com/",
-    // TODO: replace with Digitech Instagram profile
-    instagram: "https://instagram.com/",
-    // TODO: replace with Digitech LinkedIn company page
-    linkedin: "https://linkedin.com/",
-    // TODO: replace with Digitech X profile
-    x: "https://x.com/",
-    // TODO: replace with Digitech YouTube channel
-    youtube: "https://youtube.com/",
-    // TODO: replace with Digitech TikTok profile (leave "" to hide)
-    tiktok: "https://tiktok.com/",
-    // TODO: optional Pinterest — empty string hides the icon
-    pinterest: "",
+    facebook: "https://www.facebook.com/profile.php?id=61596928989746",
+    instagram: "https://www.instagram.com/digitech.sols",
+    linkedin: "https://www.linkedin.com/company/digitech-solutions-pk",
+    x: "https://x.com/digitech_sols",
+    youtube: "",
+    tiktok: "https://www.tiktok.com/@digitech.sols",
+    pinterest: "https://www.pinterest.com/digitechsolspk/",
   },
 
   founder: {
@@ -64,9 +69,9 @@ export const siteConfig = {
   },
 
   seo: {
-    defaultTitle: "Digitech Solutions | Lahore Marketing & Web Apps",
+    defaultTitle: "Digitech Solutions | Web & AI Agency",
     defaultDescription:
-      "Lahore digital marketing and software studio — SEO, paid ads, fast websites, custom apps, and WhatsApp automation. Built by engineers. Free quote.",
+      "Digitech Solutions is a web and AI agency. We design and build websites, digital products, and practical AI tools for businesses around the world.",
     keywords: [
       "digital marketing agency Lahore",
       "website development Lahore",

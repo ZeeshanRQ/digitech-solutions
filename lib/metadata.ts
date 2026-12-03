@@ -34,7 +34,7 @@ export function buildMetadata({ title, description, path = "" }: PageMeta): Meta
           url: ogImageUrl,
           width: 1200,
           height: 630,
-          alt: `${siteConfig.name} — digital marketing and software in Lahore`,
+          alt: `${siteConfig.name} — web and AI agency`,
         },
       ],
     },

@@ -1,4 +1,5 @@
 import { siteConfig } from "./site-config";
+import { postalAddressSchema } from "./postal-address";
 import { absoluteUrl } from "./site-url";
 import { getSameAsSocialUrls } from "./social-same-as";
 import type { BlogPost } from "./blog-posts";
@@ -14,15 +15,23 @@ export function organizationJsonLd() {
     "@type": "Organization",
     "@id": ORG_ID(),
     name: siteConfig.legalName,
+    alternateName: "Digitech Solutions PK",
     url: siteConfig.url,
-    logo: absoluteUrl("/icon-512.png"),
+    logo: {
+      "@type": "ImageObject",
+      url: absoluteUrl("/icon-512.png"),
+    },
+    description: siteConfig.seo.defaultDescription,
     email: siteConfig.contact.email,
     telephone: siteConfig.contact.phone,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Lahore",
-      addressRegion: "Punjab",
-      addressCountry: "PK",
+    address: postalAddressSchema(),
+    areaServed: "Worldwide",
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: siteConfig.contact.phone,
+      email: siteConfig.contact.email,
+      contactType: "customer service",
+      areaServed: ["PK", "Worldwide"],
     },
     ...(sameAs.length ? { sameAs } : {}),
   };
@@ -53,12 +62,7 @@ export function localBusinessJsonLd() {
     image: absoluteUrl("/images/og/default-og.webp"),
     email: siteConfig.contact.email,
     telephone: siteConfig.contact.phone,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Lahore",
-      addressRegion: "Punjab",
-      addressCountry: "PK",
-    },
+    address: postalAddressSchema(),
     areaServed: [
       { "@type": "City", name: "Lahore" },
       { "@type": "Country", name: "Pakistan" },
@@ -145,11 +149,7 @@ export function buildContactPageJsonLd() {
       name: siteConfig.name,
       telephone: siteConfig.contact.phone,
       email: siteConfig.contact.email,
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Lahore",
-        addressCountry: "PK",
-      },
+      address: postalAddressSchema(),
     },
   };
 }
