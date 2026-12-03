@@ -51,7 +51,7 @@ export const homeTestimonials: Testimonial[] = [
   {
     quote:
       "They improved how our pages load and set up the SEO basics we had been putting off. Lead forms and tracking were wired properly, so the site supports campaigns instead of getting in the way.",
-    name: "Imran Adnan Qureshi",
+    name: "Imran",
     role: "Founder",
     company: "Mint Solutions",
     url: "https://www.mintsols.com",

@@ -21,7 +21,7 @@ await page.locator("#home-testimonials").scrollIntoViewIfNeeded();
 await page.waitForTimeout(400);
 const imranCard = page
   .locator("#home-testimonials li")
-  .filter({ has: page.getByText("Imran Adnan Qureshi", { exact: true }) });
+  .filter({ has: page.getByText("Imran", { exact: true }) });
 const rehanCard = page
   .locator("#home-testimonials li")
   .filter({ has: page.getByText("Rehan Adnan Qureshi", { exact: true }) });
