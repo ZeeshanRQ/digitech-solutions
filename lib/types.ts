@@ -10,6 +10,7 @@ export type ServiceDetail = {
   title: string;
   category: ServiceCategory;
   shortDescription: string;
+  menuTagline: string;
   overview: string;
   includes: string[];
   process: { step: string; title: string; description: string }[];
