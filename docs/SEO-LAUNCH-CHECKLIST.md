@@ -9,6 +9,7 @@ Use this after the live domain (`https://digitechsolutionspk.com`) and DNS point
 - [ ] Set `NEXT_PUBLIC_SITE_URL=https://digitechsolutionspk.com` in production build environment.
 - [ ] Confirm `out/sitemap.xml` and `out/robots.txt` deploy with the static export.
 - [ ] Confirm default OG image: `/images/og/default-og.webp` (1200×630).
+- [ ] Confirm the Digitech favicon is deployed at `/favicon.ico` and `/icon-512.png`; Google may take time to recrawl and update its search result icon.
 - [ ] Run `npm run build` (includes internal link + meta length checks).
 - [ ] Legacy service URLs: `/services/custom-web-apps-saas/` and `/services/api-backend-development/` redirect to full-stack (static client redirect + `next.config` for Node hosts).
 - [ ] **Industry news** (`/news/`): separate from the blog; headlines come from `data/news.json` (RSS at build via `scripts/fetch-industry-news.mjs`). After launch, run a **daily rebuild** so stories stay fresh (static export does not update at runtime).
