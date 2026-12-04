@@ -21,6 +21,7 @@ const tile = brandMarkTileSvg("icons");
 
 await rasterize(tile, 32, path.join(PUBLIC, "favicon-32.png"));
 await rasterize(tile, 16, path.join(PUBLIC, "favicon-16.png"));
+await rasterize(tile, 48, path.join(PUBLIC, "favicon-48.png"));
 await rasterize(tile, 32, path.join(APP, "favicon.ico"));
 await writeFile(
   path.join(APP, "icon.png"),

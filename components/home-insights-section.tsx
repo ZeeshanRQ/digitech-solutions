@@ -10,6 +10,7 @@ import { formatBlogDate, getLatestBlogPosts } from "@/lib/blog-posts";
 import { getIndustryNews } from "@/lib/industry-news";
 import { IndustryNewsCard } from "@/components/industry-news-card";
 import { blogCovers } from "@/lib/media";
+import { uniqueNewsFallbackImagesForItems } from "@/lib/news-fallback-images";
 
 type InsightsTab = "blog" | "news";
 
@@ -17,6 +18,7 @@ export function HomeInsightsSection() {
   const [tab, setTab] = useState<InsightsTab>("blog");
   const posts = getLatestBlogPosts(3);
   const industryItems = getIndustryNews(3);
+  const fallbackImages = uniqueNewsFallbackImagesForItems(industryItems);
 
   return (
     <section id="home-insights" className="border-y border-brand-100 bg-gradient-to-b from-white to-brand-50/80">
@@ -85,7 +87,7 @@ export function HomeInsightsSection() {
               {industryItems.map((item, i) => (
                 <Reveal as="li" key={item.id} delay={i * 0.05} className="list-none h-full">
                   
-                    <IndustryNewsCard item={item} compact />
+                    <IndustryNewsCard item={item} compact fallbackImage={fallbackImages.get(item.id)} />
                   
                 </Reveal>
               ))}

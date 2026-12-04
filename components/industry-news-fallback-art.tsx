@@ -8,6 +8,7 @@ type IndustryNewsFallbackArtProps = {
   title: string;
   className?: string;
   priority?: boolean;
+  imageSrc?: string;
 };
 
 export function IndustryNewsFallbackArt({
@@ -16,8 +17,9 @@ export function IndustryNewsFallbackArt({
   title,
   className = "",
   priority = false,
+  imageSrc,
 }: IndustryNewsFallbackArtProps) {
-  const src = newsFallbackImageForItem(articleUrl, topic);
+  const src = imageSrc ?? newsFallbackImageForItem(articleUrl, topic);
   const label = newsFallbackTopicLabel(topic);
 
   return (

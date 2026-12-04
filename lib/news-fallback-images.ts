@@ -1,4 +1,4 @@
-import type { NewsTopic } from "@/lib/news-topic";
+import { newsTopicFromTitle, type NewsTopic } from "@/lib/news-topic";
 
 function hashString(input: string): number {
   let h = 2166136261;
@@ -55,6 +55,15 @@ export const NEWS_FALLBACK_BY_TOPIC: Record<NewsTopic, string[]> = {
   ],
 };
 
+const ALL_NEWS_FALLBACKS = Object.values(NEWS_FALLBACK_BY_TOPIC).flat();
+
+type NewsFallbackItem = {
+  id: string;
+  title: string;
+  url: string;
+  topic?: NewsTopic;
+};
+
 const TOPIC_LABEL: Record<NewsTopic, string> = {
   seo: "SEO",
   social: "Social",
@@ -72,4 +81,26 @@ export function newsFallbackImageForItem(articleUrl: string, topic: NewsTopic): 
   const pool = NEWS_FALLBACK_BY_TOPIC[topic] ?? NEWS_FALLBACK_BY_TOPIC.marketing;
   const idx = hashString(articleUrl) % pool.length;
   return pool[idx]!;
+}
+
+/** Assigns each card a different fallback on the same page whenever the pool allows it. */
+export function uniqueNewsFallbackImagesForItems(items: NewsFallbackItem[]): Map<string, string> {
+  const assigned = new Map<string, string>();
+  const used = new Set<string>();
+
+  for (const item of items) {
+    const topic = item.topic ?? newsTopicFromTitle(item.title);
+    const preferred = NEWS_FALLBACK_BY_TOPIC[topic] ?? NEWS_FALLBACK_BY_TOPIC.marketing;
+    const start = hashString(item.url) % preferred.length;
+    let image = Array.from({ length: preferred.length }, (_, offset) => preferred[(start + offset) % preferred.length]!)
+      .find((candidate) => !used.has(candidate));
+
+    image ??= ALL_NEWS_FALLBACKS.find((candidate) => !used.has(candidate));
+    image ??= ALL_NEWS_FALLBACKS[hashString(`${item.id}:${item.url}`) % ALL_NEWS_FALLBACKS.length]!;
+
+    used.add(image);
+    assigned.set(item.id, image);
+  }
+
+  return assigned;
 }

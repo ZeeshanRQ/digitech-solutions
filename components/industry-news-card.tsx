@@ -7,9 +7,10 @@ import { IndustryNewsCardImage } from "@/components/industry-news-card-image";
 type IndustryNewsCardProps = {
   item: IndustryNewsItem;
   compact?: boolean;
+  fallbackImage?: string;
 };
 
-export function IndustryNewsCard({ item, compact }: IndustryNewsCardProps) {
+export function IndustryNewsCard({ item, compact, fallbackImage }: IndustryNewsCardProps) {
   const hasSnippet = Boolean(item.snippet?.trim());
   const topic = item.topic ?? newsTopicFromTitle(item.title);
 
@@ -21,6 +22,7 @@ export function IndustryNewsCard({ item, compact }: IndustryNewsCardProps) {
         topic={topic}
         articleUrl={item.url}
         itemId={item.id}
+        fallbackImage={fallbackImage}
       />
       <div className={`flex min-h-0 flex-1 flex-col ${compact ? "p-4" : "p-5 sm:p-6"}`}>
         <time dateTime={item.publishedAt} className="text-xs font-medium text-brand-500">

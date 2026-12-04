@@ -4,6 +4,7 @@ import { IndustryNewsCard } from "@/components/industry-news-card";
 import { Reveal } from "@/components/motion/reveal";
 import { getIndustryNews, getIndustryNewsFetchedAt } from "@/lib/industry-news";
 import { formatBlogDate } from "@/lib/blog-posts";
+import { uniqueNewsFallbackImagesForItems } from "@/lib/news-fallback-images";
 
 type IndustryNewsBlockProps = {
   limit?: number;
@@ -14,6 +15,7 @@ type IndustryNewsBlockProps = {
 export function IndustryNewsBlock({ limit = 6, showHeading = true, className = "" }: IndustryNewsBlockProps) {
   const items = getIndustryNews(limit);
   const fetchedAt = getIndustryNewsFetchedAt();
+  const fallbackImages = uniqueNewsFallbackImagesForItems(items);
 
   if (!items.length) return null;
 
@@ -49,7 +51,7 @@ export function IndustryNewsBlock({ limit = 6, showHeading = true, className = "
         {items.map((item, i) => (
           <Reveal as="li" key={item.id} delay={i * 0.03} className="h-full list-none">
             
-              <IndustryNewsCard item={item} compact />
+              <IndustryNewsCard item={item} compact fallbackImage={fallbackImages.get(item.id)} />
             
           </Reveal>
         ))}

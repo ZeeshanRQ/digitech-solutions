@@ -10,11 +10,12 @@ type IndustryNewsCardImageProps = {
   topic: NewsTopic;
   articleUrl: string;
   itemId: string;
+  fallbackImage?: string;
 };
 
 const LOAD_TIMEOUT_MS = 4500;
 
-export function IndustryNewsCardImage({ imageUrl, title, topic, articleUrl, itemId }: IndustryNewsCardImageProps) {
+export function IndustryNewsCardImage({ imageUrl, title, topic, articleUrl, itemId, fallbackImage }: IndustryNewsCardImageProps) {
   const [useFallback, setUseFallback] = useState(!imageUrl?.trim());
 
   const markFailed = useCallback(() => setUseFallback(true), []);
@@ -49,7 +50,7 @@ export function IndustryNewsCardImage({ imageUrl, title, topic, articleUrl, item
   return (
     <div className="relative aspect-video w-full shrink-0 overflow-hidden bg-brand-950">
       {useFallback ? (
-        <IndustryNewsFallbackArt topic={topic} articleUrl={articleUrl} title={title} />
+        <IndustryNewsFallbackArt topic={topic} articleUrl={articleUrl} title={title} imageSrc={fallbackImage} />
       ) : (
         // eslint-disable-next-line @next/next/no-img-element
         <img

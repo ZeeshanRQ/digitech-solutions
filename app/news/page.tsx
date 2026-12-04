@@ -10,6 +10,7 @@ import { ArrowRight } from "lucide-react";
 import { JsonLd } from "@/components/json-ld";
 import { breadcrumbJsonLd } from "@/lib/json-ld";
 import { absoluteUrl } from "@/lib/site-url";
+import { uniqueNewsFallbackImagesForItems } from "@/lib/news-fallback-images";
 
 export const metadata = buildMetadata({
   title: "Industry news — SEO, marketing, AI",
@@ -21,6 +22,7 @@ export const metadata = buildMetadata({
 export default function IndustryNewsPage() {
   const items = getIndustryNews(12);
   const fetchedAt = getIndustryNewsFetchedAt();
+  const fallbackImages = uniqueNewsFallbackImagesForItems(items);
 
   return (
     <>
@@ -55,7 +57,7 @@ export default function IndustryNewsPage() {
           {items.map((item, i) => (
             <Reveal as="li" key={item.id} delay={i * 0.03} className="h-full list-none">
               
-                <IndustryNewsCard item={item} />
+                <IndustryNewsCard item={item} fallbackImage={fallbackImages.get(item.id)} />
               
             </Reveal>
           ))}
