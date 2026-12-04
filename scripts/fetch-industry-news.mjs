@@ -189,8 +189,8 @@ async function resolvePublisherUrl(url) {
   return url;
 }
 
-async function imageUrlReachable(url) {
-  if (!url) return false;
+async function fetchImageFingerprint(url) {
+  if (!url) return "";
   try {
     const res = await fetch(url, {
       method: "GET",
@@ -198,11 +198,13 @@ async function imageUrlReachable(url) {
       headers: { "User-Agent": "DigitechSolutions-NewsBot/1.0", Accept: "image/*" },
       signal: AbortSignal.timeout(6_000),
     });
-    if (!res.ok) return false;
+    if (!res.ok) return "";
     const ct = res.headers.get("content-type") || "";
-    return ct.includes("image");
+    if (!ct.includes("image")) return "";
+    const bytes = Buffer.from(await res.arrayBuffer());
+    return createHash("sha1").update(bytes).digest("hex");
   } catch {
-    return false;
+    return "";
   }
 }
 
@@ -241,14 +243,26 @@ async function enrichItemImages(items) {
           imageUrl = "";
         }
       }
-      if (imageUrl && !(await imageUrlReachable(imageUrl))) {
-        imageUrl = "";
+      let imageFingerprint = "";
+      if (imageUrl) {
+        imageFingerprint = await fetchImageFingerprint(imageUrl);
+        if (!imageFingerprint) imageUrl = "";
       }
       item.imageUrl = imageUrl;
+      item._imageFingerprint = imageFingerprint;
       delete item._rssImage;
     }
   }
   await Promise.all(Array.from({ length: workers }, () => runWorker()));
+
+  const seenImages = new Set();
+  for (const item of items) {
+    if (item._imageFingerprint) {
+      if (seenImages.has(item._imageFingerprint)) item.imageUrl = "";
+      else seenImages.add(item._imageFingerprint);
+    }
+    delete item._imageFingerprint;
+  }
 }
 
 function isRelevant(title, snippet, source) {
