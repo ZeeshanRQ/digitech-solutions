@@ -5,21 +5,25 @@ import type { ReactNode } from "react";
 
 type RevealProps = {
   children: ReactNode;
+  as?: "div" | "li";
   className?: string;
   delay?: number;
   y?: number;
 };
 
 /** Subtle in-view motion — content stays visible (opacity 1) for SSR, export, and no-JS. */
-export function Reveal({ children, className, delay = 0, y = 12 }: RevealProps) {
+export function Reveal({ children, as = "div", className, delay = 0, y = 12 }: RevealProps) {
   const reduce = useReducedMotion();
 
   if (reduce) {
-    return <div className={className}>{children}</div>;
+    const Element = as;
+    return <Element className={className}>{children}</Element>;
   }
 
+  const MotionElement = as === "li" ? motion.li : motion.div;
+
   return (
-    <motion.div
+    <MotionElement
       className={className}
       initial={{ opacity: 1, y: Math.min(y, 14) }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -27,6 +31,6 @@ export function Reveal({ children, className, delay = 0, y = 12 }: RevealProps) 
       transition={{ duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
-    </motion.div>
+    </MotionElement>
   );
 }

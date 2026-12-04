@@ -20,15 +20,7 @@ export function ContactForm() {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const form = e.currentTarget;
-    const data = new FormData(form);
-
-    if (siteConfig.form.provider === "formspree") {
-      form.action = siteConfig.form.formspreeEndpoint;
-      form.method = "POST";
-      form.submit();
-      return;
-    }
+    const data = new FormData(e.currentTarget);
 
     const subject = encodeURIComponent(`Quote request — ${data.get("name")}`);
     const body = encodeURIComponent(buildMessage(data));
