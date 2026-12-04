@@ -17,8 +17,8 @@ export function AboutTestimonialsStrip() {
         </Reveal>
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {homeTestimonials.map((t, i) => (
-            <Reveal key={t.name} delay={i * 0.04}>
-              <li className="h-full">
+            <Reveal as="li" key={t.name} delay={i * 0.04} className="h-full">
+              
                 <GlassCard className="flex h-full flex-col p-5 !bg-white/95">
                   <Quote className="h-8 w-8 text-accent-500/40" aria-hidden />
                   <blockquote className="mt-3 flex-1 text-sm leading-relaxed text-brand-700">&ldquo;{t.quote}&rdquo;</blockquote>
@@ -31,7 +31,7 @@ export function AboutTestimonialsStrip() {
                     {t.logoFile ? (
                       <Image
                         src={testimonialLogoSrc(t.logoFile)}
-                        alt=""
+                        alt={`${t.company} logo`}
                         width={40}
                         height={40}
                         className="ml-auto h-8 w-auto max-w-[4rem] object-contain opacity-80"
@@ -39,7 +39,7 @@ export function AboutTestimonialsStrip() {
                     ) : null}
                   </footer>
                 </GlassCard>
-              </li>
+              
             </Reveal>
           ))}
         </ul>

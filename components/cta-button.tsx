@@ -20,7 +20,7 @@ export function CtaButton({
   const variants = {
     primary: `${base} bg-gradient-to-r from-accent-400 to-accent-500 text-brand-950 hover:from-accent-300 hover:to-accent-400 focus-visible:outline-accent-500`,
     secondary: `${base} border border-brand-200/80 bg-white/90 text-brand-800 hover:bg-brand-50 focus-visible:outline-brand-500 backdrop-blur-sm`,
-    whatsapp: `${base} bg-[#25D366] text-white hover:bg-[#1fb855] focus-visible:outline-[#25D366] shadow-lg shadow-[#25D366]/25`,
+    whatsapp: `${base} bg-[#25D366] text-[#0b3d2e] hover:bg-[#1fb855] focus-visible:outline-[#25D366] shadow-lg shadow-[#25D366]/25`,
   };
 
   const target = href ?? whatsappUrl();

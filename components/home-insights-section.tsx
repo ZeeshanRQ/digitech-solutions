@@ -61,10 +61,10 @@ export function HomeInsightsSection() {
               {posts.map((post, i) => {
                 const cover = blogCovers[post.slug];
                 return (
-                  <Reveal key={post.slug} delay={i * 0.05}>
-                    <li className="h-full list-none">
+                  <Reveal as="li" key={post.slug} delay={i * 0.05} className="h-full list-none">
+                    
                       <InsightBlogCard post={post} cover={cover} />
-                    </li>
+                    
                   </Reveal>
                 );
               })}
@@ -72,7 +72,7 @@ export function HomeInsightsSection() {
             <div className="mt-8 text-center">
               <Link
                 href="/blog"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-accent-600 hover:underline"
+                className="-my-1 inline-flex items-center gap-2 py-1 text-sm font-semibold text-accent-600 hover:underline"
               >
                 View all articles
                 <ArrowRight className="h-4 w-4" aria-hidden />
@@ -83,10 +83,10 @@ export function HomeInsightsSection() {
           <>
             <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {industryItems.map((item, i) => (
-                <Reveal key={item.id} delay={i * 0.05}>
-                  <li className="list-none h-full">
+                <Reveal as="li" key={item.id} delay={i * 0.05} className="list-none h-full">
+                  
                     <IndustryNewsCard item={item} compact />
-                  </li>
+                  
                 </Reveal>
               ))}
             </ul>
@@ -124,7 +124,6 @@ function InsightBlogCard({
         </Link>
       ) : null}
       <div className="flex flex-1 flex-col p-5">
-        <span className="text-xs font-semibold text-accent-700">{post.category}</span>
         <time dateTime={post.publishedAt} className="mt-1 block text-xs text-brand-500">
           {formatBlogDate(post.publishedAt)}
         </time>
@@ -136,9 +135,9 @@ function InsightBlogCard({
         <p className="mt-2 line-clamp-2 flex-1 text-sm text-brand-600">{post.excerpt}</p>
         <Link
           href={`/blog/${post.slug}`}
-          className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-accent-600 hover:underline"
+          className="mt-3 -mb-1 inline-flex items-center gap-1 py-1 text-sm font-semibold text-accent-600 hover:underline"
         >
-          Read more
+          Read more<span className="sr-only"> about {post.title}</span>
           <ArrowRight className="h-3.5 w-3.5" aria-hidden />
         </Link>
       </div>

@@ -12,28 +12,28 @@
     "from": "v31-unique-photos.mjs"
   },
   "blog/ai-chatbots-pakistan-cover.webp": {
-    "sourceId": "photo-1551836022-deb4988cc6c0",
-    "from": "v36-service-relevant-photos.mjs"
+    "sourceId": "photo-1677442136019-v62-blog-chatbots-pk",
+    "from": "v62-replace-verified-images.mjs"
   },
   "blog/ai-marketing-cover.webp": {
-    "sourceId": "pexels-8386440",
-    "from": "v31-unique-photos.mjs"
+    "sourceId": "photo-1551288049-v62-blog-ai-mkt",
+    "from": "v62-replace-verified-images.mjs"
   },
   "blog/ai-n8n-whatsapp-cover.webp": {
-    "sourceId": "photo-1518432031374-f6bf46155137",
-    "from": "v30-photos.mjs"
+    "sourceId": "photo-1504639725590-v62-blog-n8n-wa",
+    "from": "v62-replace-verified-images.mjs"
   },
   "blog/building-agents-n8n-cover.webp": {
     "sourceId": "photo-1504639725590-34d0984388bd",
     "from": "v30-photos.mjs"
   },
   "blog/chatgpt-vs-custom-cover.webp": {
-    "sourceId": "photo-1676299081847-c1a69934ffea",
-    "from": "v30-photos.mjs"
+    "sourceId": "photo-1620712943543-v62-blog-chatgpt",
+    "from": "v62-replace-verified-images.mjs"
   },
   "blog/gohighlevel-vs-hubspot-cover.webp": {
-    "sourceId": "pexels-6476359",
-    "from": "v32-relevant-photos.mjs"
+    "sourceId": "pexels-7414948-v61a-blog-ghl",
+    "from": "v61-fix-audit-dupes.mjs"
   },
   "blog/local-seo-cover.webp": {
     "sourceId": "pexels-6476582",
@@ -52,8 +52,8 @@
     "from": "v22-unique-photos.mjs"
   },
   "blog/website-essentials-cover.webp": {
-    "sourceId": "photo-1519389950473-47ba0277781b",
-    "from": "download-photos.sh"
+    "sourceId": "photo-1498050108023-v62-blog-web",
+    "from": "v62-replace-verified-images.mjs"
   },
   "blog/what-are-ai-agents-cover.webp": {
     "sourceId": "photo-1620712943543-bcc4688e7485",
@@ -64,12 +64,12 @@
     "from": "v22-unique-photos.mjs"
   },
   "cases/placeholder-retail.webp": {
-    "sourceId": "pexels-5632402",
-    "from": "v32-relevant-photos.mjs"
+    "sourceId": "pexels-5632401-v60-case-retail",
+    "from": "v60-dedupe-all.mjs"
   },
   "cases/placeholder-saas.webp": {
-    "sourceId": "pexels-7375666",
-    "from": "v32-relevant-photos.mjs"
+    "sourceId": "photo-1516321318423-v62-case-saas",
+    "from": "v62-replace-verified-images.mjs"
   },
   "cases/taaq-exhibition.webp": {
     "sourceId": "photo-1540575467064-4a9524192710",
@@ -107,6 +107,170 @@
     "sourceId": "pexels-3184291",
     "from": "v22-unique-photos.mjs"
   },
+  "news-fallback/ai-1.webp": {
+    "sourceId": "pexels-8439110-v60b-news-ai1",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/ai-2.webp": {
+    "sourceId": "pexels-8386445-v61c-news-ai2",
+    "from": "v61-fix-round3.mjs"
+  },
+  "news-fallback/ai-3.webp": {
+    "sourceId": "pexels-8439118-v60b-news-ai3",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/ai-4.webp": {
+    "sourceId": "pexels-7372302-v61i-ai4",
+    "from": "v61-fix-round9.mjs"
+  },
+  "news-fallback/ai-5.webp": {
+    "sourceId": "pexels-8439126-v60b-news-ai5",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/google-1.webp": {
+    "sourceId": "pexels-8439090-v60b-news-google1",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/google-2.webp": {
+    "sourceId": "pexels-8439094-v60b-news-google2",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/google-3.webp": {
+    "sourceId": "pexels-8439098-v60b-news-google3",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/google-4.webp": {
+    "sourceId": "pexels-8439102-v60b-news-google4",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/google-5.webp": {
+    "sourceId": "pexels-669610-v60b-news-google5",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/marketing-1.webp": {
+    "sourceId": "pexels-8439158-v60b-news-marketing1",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/marketing-2.webp": {
+    "sourceId": "pexels-8439162-v60b-news-marketing2",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/marketing-3.webp": {
+    "sourceId": "pexels-8439166-v60b-news-marketing3",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/marketing-4.webp": {
+    "sourceId": "pexels-5902955-v60b-news-marketing4",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/marketing-5.webp": {
+    "sourceId": "pexels-5902956-v60b-news-marketing5",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/seo-1.webp": {
+    "sourceId": "pexels-8294381-v60b-news-seo1",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/seo-2.webp": {
+    "sourceId": "pexels-5902954-v60b-news-seo2",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/seo-3.webp": {
+    "sourceId": "pexels-6197094-v60b-news-seo3",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/seo-4.webp": {
+    "sourceId": "pexels-6472375-v60b-news-seo4",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/seo-5.webp": {
+    "sourceId": "pexels-7567440-v60b-news-seo5",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/social-1.webp": {
+    "sourceId": "pexels-6195293-v60b-news-social1",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/social-2.webp": {
+    "sourceId": "pexels-6330648-v60b-news-social2",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/social-3.webp": {
+    "sourceId": "pexels-267350-v61c-news-social3",
+    "from": "v61-fix-round3.mjs"
+  },
+  "news-fallback/social-4.webp": {
+    "sourceId": "pexels-6504485-v60b-news-social4",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/social-5.webp": {
+    "sourceId": "pexels-3197643-v60b-news-social5",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/web-1.webp": {
+    "sourceId": "pexels-8439130-v60b-news-web1",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/web-2.webp": {
+    "sourceId": "pexels-8439134-v60b-news-web2",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/web-3.webp": {
+    "sourceId": "pexels-1181676-v60b-news-web3",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/web-4.webp": {
+    "sourceId": "pexels-1181310-v60b-news-web4",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/web-5.webp": {
+    "sourceId": "pexels-12899188-v60b-news-web5",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "portfolio/ask-my-documents/cover.webp": {
+    "sourceId": "portfolio-ask-my-documents-photo-mockup-v59",
+    "from": "portfolio-sources.json"
+  },
+  "portfolio/b2b-saas-platform-build/cover.webp": {
+    "sourceId": "portfolio-b2b-saas-cover-v70",
+    "from": "portfolio-sources.json"
+  },
+  "portfolio/b2b-saas-platform-build/pipeline.webp": {
+    "sourceId": "portfolio-b2b-saas-pipeline-v70",
+    "from": "portfolio-sources.json"
+  },
+  "portfolio/b2b-saas-platform-build/planning.webp": {
+    "sourceId": "portfolio-b2b-saas-planning-v70",
+    "from": "portfolio-sources.json"
+  },
+  "portfolio/eyecare-x-mobile/cover.webp": {
+    "sourceId": "portfolio-eyecare-x-mobile-photo-mockup-v59",
+    "from": "portfolio-sources.json"
+  },
+  "portfolio/eyecarex-test-automation/cover.webp": {
+    "sourceId": "portfolio-eyecarex-test-automation-photo-mockup-v59",
+    "from": "portfolio-sources.json"
+  },
+  "portfolio/retail-brand-paid-social-launch/cover.webp": {
+    "sourceId": "portfolio-retail-paid-social-cover-v70",
+    "from": "portfolio-sources.json"
+  },
+  "portfolio/retail-brand-paid-social-launch/creative.webp": {
+    "sourceId": "portfolio-retail-paid-social-creative-v70",
+    "from": "portfolio-sources.json"
+  },
+  "portfolio/retail-brand-paid-social-launch/tracking.webp": {
+    "sourceId": "portfolio-retail-paid-social-tracking-v70",
+    "from": "portfolio-sources.json"
+  },
+  "portfolio/smart-printers-website/cover.webp": {
+    "sourceId": "portfolio-smart-printers-readme-home-v52",
+    "from": "portfolio-sources.json"
+  },
+  "portfolio/taaq-solutions/cover.webp": {
+    "sourceId": "portfolio-taaq-live-site-v52",
+    "from": "portfolio-sources.json"
+  },
   "sections/about-page-hero.webp": {
     "sourceId": "pexels-3183150",
     "from": "v31-unique-photos.mjs"
@@ -120,8 +284,8 @@
     "from": "v30-photos.mjs"
   },
   "sections/how-we-work-hero.webp": {
-    "sourceId": "photo-1522071820081-009f0129c71c",
-    "from": "v29-how-we-work-hero.mjs"
+    "sourceId": "pexels-3184434-v61-how-we-work",
+    "from": "v61-fix-images.mjs"
   },
   "sections/process-workspace.webp": {
     "sourceId": "photo-1552664730-d307ca884978",
@@ -132,32 +296,92 @@
     "from": "v22-unique-photos.mjs"
   },
   "sections/why-us-team.webp": {
-    "sourceId": "photo-1522202176988-66273c2fd55f",
-    "from": "download-photos.sh"
+    "sourceId": "photo-1522071820081-v62-why-us",
+    "from": "v62-finalize-images.mjs"
+  },
+  "services/ai-chatbots-whatsapp-automation/inline-1.webp": {
+    "sourceId": "pexels-6458062-v62-inline-wa1",
+    "from": "v62-finalize-images.mjs"
+  },
+  "services/ai-chatbots-whatsapp-automation/inline-2.webp": {
+    "sourceId": "pexels-4132538-service-inline",
+    "from": "inline-sources.json"
+  },
+  "services/ai-chatbots-whatsapp-automation/inline-3.webp": {
+    "sourceId": "pexels-4491443-v62-inline-wa3",
+    "from": "v62-finalize-images.mjs"
   },
   "services/ai-chatbots.webp": {
-    "sourceId": "photo-1555949963-aa79dcee981c",
-    "from": "v23-fix-photos.mjs"
+    "sourceId": "photo-1460925895917-v62-card-chatbots",
+    "from": "v62-replace-verified-images.mjs"
   },
   "services/ai-development-integration.webp": {
-    "sourceId": "photo-1677442136019-21780ecad995",
-    "from": "v36-service-relevant-photos.mjs"
+    "sourceId": "photo-1555949963-v62-card-aidev",
+    "from": "v62-replace-verified-images.mjs"
+  },
+  "services/ai-development-integration/inline-1.webp": {
+    "sourceId": "pexels-30530419-service-inline",
+    "from": "inline-sources.json"
+  },
+  "services/ai-development-integration/inline-2.webp": {
+    "sourceId": "pexels-16037280-service-inline",
+    "from": "inline-sources.json"
+  },
+  "services/ai-development-integration/inline-3.webp": {
+    "sourceId": "pexels-8438996-v61b-ai3",
+    "from": "v61-fix-round2.mjs"
   },
   "services/api-backend.webp": {
     "sourceId": "photo-1558494949-ef010cbdcc31",
     "from": "download-photos.sh"
+  },
+  "services/branding-business-naming/inline-1.webp": {
+    "sourceId": "pexels-4219153-service-inline",
+    "from": "inline-sources.json"
+  },
+  "services/branding-business-naming/inline-2.webp": {
+    "sourceId": "pexels-3184418-service-inline",
+    "from": "inline-sources.json"
+  },
+  "services/branding-business-naming/inline-3.webp": {
+    "sourceId": "pexels-3782032-service-inline",
+    "from": "inline-sources.json"
   },
   "services/branding.webp": {
     "sourceId": "photo-1556761175-5973dc0f32e7",
     "from": "v36-service-relevant-photos.mjs"
   },
   "services/content-writing.webp": {
-    "sourceId": "photo-1455390572263-0448deaecc1f",
-    "from": "download-photos.sh"
+    "sourceId": "pexels-8811478-v60-card-cw",
+    "from": "v60-dedupe-all.mjs"
+  },
+  "services/content-writing/inline-1.webp": {
+    "sourceId": "pexels-7129010-service-inline",
+    "from": "inline-sources.json"
+  },
+  "services/content-writing/inline-2.webp": {
+    "sourceId": "pexels-8511933-v61c-cw2",
+    "from": "v61-fix-round3.mjs"
+  },
+  "services/content-writing/inline-3.webp": {
+    "sourceId": "photo-1516321318423-inline-v61",
+    "from": "v61-apply-protected-inlines.mjs"
   },
   "services/custom-apps.webp": {
-    "sourceId": "photo-1559136555-9303baea8ebd",
-    "from": "v36-service-relevant-photos.mjs"
+    "sourceId": "photo-1498050108023-v62-card-apps",
+    "from": "v62-replace-verified-images.mjs"
+  },
+  "services/digital-marketing-paid-ads/inline-1.webp": {
+    "sourceId": "pexels-6476805-service-inline",
+    "from": "inline-sources.json"
+  },
+  "services/digital-marketing-paid-ads/inline-2.webp": {
+    "sourceId": "pexels-669996-service-inline",
+    "from": "inline-sources.json"
+  },
+  "services/digital-marketing-paid-ads/inline-3.webp": {
+    "sourceId": "pexels-265087-service-inline",
+    "from": "inline-sources.json"
   },
   "services/digital-marketing.webp": {
     "sourceId": "photo-1460925895917-afdab827c52f",
@@ -167,21 +391,73 @@
     "sourceId": "photo-1555066931-4365d14bab8c",
     "from": "v36-service-relevant-photos.mjs"
   },
+  "services/full-stack-web-development/inline-1.webp": {
+    "sourceId": "pexels-12899189-service-inline",
+    "from": "inline-sources.json"
+  },
+  "services/full-stack-web-development/inline-2.webp": {
+    "sourceId": "pexels-574077-service-inline",
+    "from": "inline-sources.json"
+  },
+  "services/full-stack-web-development/inline-3.webp": {
+    "sourceId": "pexels-6424590-service-inline",
+    "from": "inline-sources.json"
+  },
   "services/gohighlevel-crm.webp": {
-    "sourceId": "photo-1551288049-bebda4e38f71",
-    "from": "v26-service-photos.mjs"
+    "sourceId": "pexels-5466250-v62-card-ghl",
+    "from": "v62-finalize-images.mjs"
+  },
+  "services/gohighlevel-crm/inline-1.webp": {
+    "sourceId": "pexels-5466250-service-inline",
+    "from": "inline-sources.json"
+  },
+  "services/gohighlevel-crm/inline-2.webp": {
+    "sourceId": "pexels-4974912-service-inline",
+    "from": "inline-sources.json"
+  },
+  "services/gohighlevel-crm/inline-3.webp": {
+    "sourceId": "pexels-7108092-service-inline",
+    "from": "inline-sources.json"
+  },
+  "services/graphic-design-3d-modelling/inline-1.webp": {
+    "sourceId": "pexels-196650-service-inline",
+    "from": "inline-sources.json"
+  },
+  "services/graphic-design-3d-modelling/inline-2.webp": {
+    "sourceId": "pexels-7504746-service-inline",
+    "from": "inline-sources.json"
+  },
+  "services/graphic-design-3d-modelling/inline-3.webp": {
+    "sourceId": "pexels-29485989-service-inline",
+    "from": "inline-sources.json"
   },
   "services/graphic-design.webp": {
-    "sourceId": "photo-1626785774573-4b799bcad2b6",
-    "from": "download-photos.sh"
+    "sourceId": "pexels-196644-v62-card-graphic",
+    "from": "v62-replace-verified-images.mjs"
+  },
+  "services/hire-developers.webp": {
+    "sourceId": "pexels-3194518",
+    "from": "v63-nextjs-hire-images"
+  },
+  "services/hire-developers/inline-1.webp": {
+    "sourceId": "pexels-3861958-service-inline",
+    "from": "v63-nextjs-hire-images"
+  },
+  "services/hire-developers/inline-2.webp": {
+    "sourceId": "photo-1521737604893-d14cc237f11d",
+    "from": "v63-nextjs-hire-images"
+  },
+  "services/hire-developers/inline-3.webp": {
+    "sourceId": "pexels-4050290-service-inline",
+    "from": "v63-nextjs-hire-images"
   },
   "services/hub/ai-chatbots-whatsapp-automation.webp": {
-    "sourceId": "photo-1600880292203-757bb62b4baf",
-    "from": "v23-fix-photos.mjs"
+    "sourceId": "pexels-4132538-v62-hub-wa",
+    "from": "v62-finalize-images.mjs"
   },
   "services/hub/ai-development-integration.webp": {
-    "sourceId": "photo-1498050108023-c5249f4df085",
-    "from": "v36-service-relevant-photos.mjs"
+    "sourceId": "pexels-17485702-v61a-hub-aidev",
+    "from": "v61-fix-audit-dupes.mjs"
   },
   "services/hub/api-backend-development.webp": {
     "sourceId": "pexels-security-protection-anti-virus-software-60504.jpeg",
@@ -196,8 +472,8 @@
     "from": "v22-unique-photos.mjs"
   },
   "services/hub/custom-web-apps-saas.webp": {
-    "sourceId": "pexels-1181677",
-    "from": "v22-unique-photos.mjs"
+    "sourceId": "pexels-1779487-v61b-hub-saas",
+    "from": "v61-fix-round2.mjs"
   },
   "services/hub/digital-marketing-paid-ads.webp": {
     "sourceId": "pexels-590022",
@@ -215,13 +491,21 @@
     "sourceId": "pexels-5474294",
     "from": "v31-unique-photos.mjs"
   },
+  "services/hub/hire-developers.webp": {
+    "sourceId": "photo-1551434678-e076c223a692",
+    "from": "v63-nextjs-hire-images"
+  },
   "services/hub/n8n-automation.webp": {
     "sourceId": "photo-1454165804606-c3d57bc86b40",
     "from": "v27-service-hero-photos.mjs"
   },
+  "services/hub/nextjs-development.webp": {
+    "sourceId": "photo-1587614382346-4ec70e388b28",
+    "from": "v63-nextjs-hire-images"
+  },
   "services/hub/qa-test-automation.webp": {
-    "sourceId": "pexels-3861979",
-    "from": "v31-unique-photos.mjs"
+    "sourceId": "pexels-6212801-v62-hub-qa",
+    "from": "v62-finalize-images.mjs"
   },
   "services/hub/seo.webp": {
     "sourceId": "pexels-6476589",
@@ -236,23 +520,103 @@
     "from": "v22-unique-photos.mjs"
   },
   "services/n8n-automation.webp": {
-    "sourceId": "photo-1517077304055-6e89abbf09b0",
-    "from": "v27-service-hero-photos.mjs"
+    "sourceId": "photo-1517077304055-v61a-n8n-card",
+    "from": "v61-fix-audit-dupes.mjs"
+  },
+  "services/n8n-automation/inline-1.webp": {
+    "sourceId": "pexels-1181311-service-inline",
+    "from": "inline-sources.json"
+  },
+  "services/n8n-automation/inline-2.webp": {
+    "sourceId": "pexels-1181345-service-inline",
+    "from": "inline-sources.json"
+  },
+  "services/n8n-automation/inline-3.webp": {
+    "sourceId": "pexels-4623494-service-inline",
+    "from": "inline-sources.json"
+  },
+  "services/nextjs-development.webp": {
+    "sourceId": "photo-1507238691740-187a5b1d37b8",
+    "from": "v63-nextjs-hire-images"
+  },
+  "services/nextjs-development/inline-1.webp": {
+    "sourceId": "photo-1522542550221-31fd19575a2d",
+    "from": "v63-nextjs-hire-images"
+  },
+  "services/nextjs-development/inline-2.webp": {
+    "sourceId": "pexels-1181271-service-inline",
+    "from": "v63-nextjs-hire-images"
+  },
+  "services/nextjs-development/inline-3.webp": {
+    "sourceId": "pexels-1181243-service-inline",
+    "from": "v63-nextjs-hire-images"
   },
   "services/qa-automation.webp": {
-    "sourceId": "photo-1581091226825-a6a2a5aee158",
-    "from": "download-photos.sh"
+    "sourceId": "pexels-1181356-v60-card-qa",
+    "from": "v60-dedupe-all.mjs"
+  },
+  "services/qa-test-automation/inline-1.webp": {
+    "sourceId": "pexels-34804018-v61h-qa1",
+    "from": "v61-fix-round8.mjs"
+  },
+  "services/qa-test-automation/inline-2.webp": {
+    "sourceId": "pexels-6212801-v61i-qa2",
+    "from": "v61-fix-round9.mjs"
+  },
+  "services/qa-test-automation/inline-3.webp": {
+    "sourceId": "pexels-270557-v61i-qa3",
+    "from": "v61-fix-round9.mjs"
   },
   "services/seo.webp": {
-    "sourceId": "photo-1432888622747-0eb33fd77392",
-    "from": "download-photos.sh"
+    "sourceId": "pexels-6476359-v60-card-seo",
+    "from": "v60-dedupe-all.mjs"
+  },
+  "services/seo/inline-1.webp": {
+    "sourceId": "pexels-3184359-service-inline",
+    "from": "inline-sources.json"
+  },
+  "services/seo/inline-2.webp": {
+    "sourceId": "pexels-3184360-service-inline",
+    "from": "inline-sources.json"
+  },
+  "services/seo/inline-3.webp": {
+    "sourceId": "pexels-3861957-service-inline",
+    "from": "inline-sources.json"
+  },
+  "services/social-media-management/inline-1.webp": {
+    "sourceId": "pexels-19826629-service-inline",
+    "from": "inline-sources.json"
+  },
+  "services/social-media-management/inline-2.webp": {
+    "sourceId": "pexels-7567444-service-inline",
+    "from": "inline-sources.json"
+  },
+  "services/social-media-management/inline-3.webp": {
+    "sourceId": "pexels-3183153-service-inline",
+    "from": "inline-sources.json"
   },
   "services/social-media.webp": {
-    "sourceId": "pexels-267350",
-    "from": "v22-unique-photos.mjs"
+    "sourceId": "photo-1563986768609-v62-card-social",
+    "from": "v62-replace-verified-images.mjs"
   },
   "services/website-design.webp": {
     "sourceId": "photo-1551650975-87deedd944c3",
     "from": "v36-service-relevant-photos.mjs"
+  },
+  "services/website-ecommerce-design/inline-1.webp": {
+    "sourceId": "photo-1498050108023-inline-v61",
+    "from": "v61-apply-protected-inlines.mjs"
+  },
+  "services/website-ecommerce-design/inline-2.webp": {
+    "sourceId": "pexels-3184460-service-inline",
+    "from": "inline-sources.json"
+  },
+  "services/website-ecommerce-design/inline-3.webp": {
+    "sourceId": "pexels-7191162-service-inline",
+    "from": "inline-sources.json"
+  },
+  "testimonials/imran-adnan-fallback.webp": {
+    "sourceId": "generated-initials-v60b",
+    "from": "v60-fix-remaining.mjs"
   }
 }

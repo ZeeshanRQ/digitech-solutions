@@ -1,0 +1,103 @@
+{
+  "canvas": { "width": 1280, "height": 800 },
+  "slugOrder": [
+    "placeholder-retail-brand",
+    "placeholder-b2b-saas",
+    "ask-my-documents",
+    "eyecarex-test-automation",
+    "eyecare-x-mobile"
+  ],
+  "projects": {
+    "placeholder-retail-brand": {
+      "photo": {
+        "url": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1920&h=1200&fit=crop&q=85&fm=jpg",
+        "sourceId": "photo-1498050108023-v62-retail-mock",
+        "license": "Unsplash License",
+        "credit": "Unsplash — laptop side angle, screen visible for retail mockup"
+      },
+      "focus": [0.55, 0.42],
+      "zoom": 1.12,
+      "screens": [
+        {
+          "uiSlug": "placeholder-retail-brand",
+          "selector": ".laptop-ui",
+          "autoQuad": "laptop",
+          "quadScale": 1.008
+        }
+      ]
+    },
+    "placeholder-b2b-saas": {
+      "photo": {
+        "url": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1920&h=1200&fit=crop&q=85&fm=jpg",
+        "sourceId": "photo-1522202176988-66273c2fd55f-v58-b2b",
+        "license": "Unsplash License",
+        "credit": "Unsplash — co-working table, team laptops (3/4 angle)"
+      },
+      "focus": [0.42, 0.55],
+      "zoom": 1.22,
+      "screens": [
+        {
+          "uiSlug": "placeholder-b2b-saas",
+          "selector": ".laptop-ui",
+          "autoQuad": "bright",
+          "quadScale": 1.01
+        }
+      ]
+    },
+    "ask-my-documents": {
+      "photo": {
+        "url": "https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1200&fit=crop",
+        "sourceId": "pexels-1181244-v58-ask",
+        "license": "Pexels License",
+        "credit": "Pexels — laptop at café table, warm indoor light"
+      },
+      "focus": [0.55, 0.5],
+      "zoom": 1.08,
+      "screens": [
+        {
+          "uiSlug": "ask-my-documents",
+          "selector": ".laptop-ui",
+          "autoQuad": "dark",
+          "quadScale": 1.01
+        }
+      ]
+    },
+    "eyecarex-test-automation": {
+      "photo": {
+        "url": "https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=1920&h=1200&fit=crop&q=85&fm=jpg",
+        "sourceId": "photo-1581092160562-v62-eyecarex",
+        "license": "Unsplash License",
+        "credit": "Unsplash — engineer at test workstation"
+      },
+      "focus": [0.5, 0.45],
+      "zoom": 1.06,
+      "screens": [
+        {
+          "uiSlug": "eyecarex-test-automation",
+          "selector": ".laptop-ui",
+          "autoQuad": "bright",
+          "quadScale": 1.01
+        }
+      ]
+    },
+    "eyecare-x-mobile": {
+      "photo": {
+        "url": "https://images.pexels.com/photos/699122/pexels-photo-699122.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1200&fit=crop",
+        "sourceId": "pexels-699122-v59-mobile",
+        "license": "Pexels License",
+        "credit": "Pexels — smartphone on desk, blank bright screen for mockup"
+      },
+      "focus": [0.5, 0.5],
+      "zoom": 1.06,
+      "screens": [
+        {
+          "uiSlug": "eyecare-x-mobile",
+          "selector": ".layout .phone .phone-screen",
+          "autoQuad": "bright",
+          "quadCrop": 0.52,
+          "quadScale": 1.006
+        }
+      ]
+    }
+  }
+}

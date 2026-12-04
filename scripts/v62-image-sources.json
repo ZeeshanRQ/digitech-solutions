@@ -1,0 +1,70 @@
+{
+  "blog/ai-chatbots-pakistan-cover.webp": {
+    "sourceId": "photo-1677442136019-v62-blog-chatbots-pk",
+    "from": "v62-replace-verified-images.mjs"
+  },
+  "blog/ai-marketing-cover.webp": {
+    "sourceId": "photo-1551288049-v62-blog-ai-mkt",
+    "from": "v62-replace-verified-images.mjs"
+  },
+  "blog/ai-n8n-whatsapp-cover.webp": {
+    "sourceId": "photo-1504639725590-v62-blog-n8n-wa",
+    "from": "v62-replace-verified-images.mjs"
+  },
+  "blog/chatgpt-vs-custom-cover.webp": {
+    "sourceId": "photo-1620712943543-v62-blog-chatgpt",
+    "from": "v62-replace-verified-images.mjs"
+  },
+  "blog/website-essentials-cover.webp": {
+    "sourceId": "photo-1498050108023-v62-blog-web",
+    "from": "v62-replace-verified-images.mjs"
+  },
+  "cases/placeholder-saas.webp": {
+    "sourceId": "photo-1516321318423-v62-case-saas",
+    "from": "v62-replace-verified-images.mjs"
+  },
+  "services/ai-development-integration.webp": {
+    "sourceId": "photo-1555949963-v62-card-aidev",
+    "from": "v62-replace-verified-images.mjs"
+  },
+  "services/gohighlevel-crm.webp": {
+    "sourceId": "pexels-5466250-v62-card-ghl",
+    "from": "v62-finalize-images.mjs"
+  },
+  "services/graphic-design.webp": {
+    "sourceId": "pexels-196644-v62-card-graphic",
+    "from": "v62-replace-verified-images.mjs"
+  },
+  "services/hub/ai-chatbots-whatsapp-automation.webp": {
+    "sourceId": "pexels-4132538-v62-hub-wa",
+    "from": "v62-finalize-images.mjs"
+  },
+  "services/hub/qa-test-automation.webp": {
+    "sourceId": "pexels-6212801-v62-hub-qa",
+    "from": "v62-finalize-images.mjs"
+  },
+  "services/social-media.webp": {
+    "sourceId": "photo-1563986768609-v62-card-social",
+    "from": "v62-replace-verified-images.mjs"
+  },
+  "services/custom-apps.webp": {
+    "sourceId": "photo-1498050108023-v62-card-apps",
+    "from": "v62-replace-verified-images.mjs"
+  },
+  "services/ai-chatbots.webp": {
+    "sourceId": "photo-1460925895917-v62-card-chatbots",
+    "from": "v62-replace-verified-images.mjs"
+  },
+  "services/ai-chatbots-whatsapp-automation/inline-1.webp": {
+    "sourceId": "pexels-6458062-v62-inline-wa1",
+    "from": "v62-finalize-images.mjs"
+  },
+  "services/ai-chatbots-whatsapp-automation/inline-3.webp": {
+    "sourceId": "pexels-4491443-v62-inline-wa3",
+    "from": "v62-finalize-images.mjs"
+  },
+  "sections/why-us-team.webp": {
+    "sourceId": "photo-1522071820081-v62-why-us",
+    "from": "v62-finalize-images.mjs"
+  }
+}

@@ -4,10 +4,14 @@ import { caseStudies, getCaseStudyBySlug } from "@/lib/case-studies";
 import { visibleCaseResults } from "@/lib/case-study-utils";
 import { buildMetadata } from "@/lib/metadata";
 import { CtaButton } from "@/components/cta-button";
-import { caseCovers } from "@/lib/media";
+import { caseStudyPortfolioCovers } from "@/lib/portfolio-images";
 import { SiteImage } from "@/components/ui/site-image";
+import Image from "next/image";
 import { formatTestimonialAttribution, taaqTestimonial } from "@/lib/testimonials";
 import { GlassCard } from "@/components/glass-card";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbJsonLd } from "@/lib/json-ld";
+import { absoluteUrl } from "@/lib/site-url";
 
 export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
@@ -17,20 +21,10 @@ export async function generateMetadata({ params }: PageProps<"/portfolio/[slug]"
   const { slug } = await params;
   const study = getCaseStudyBySlug(slug);
   if (!study) return {};
-  const shortTitle =
-    slug === "taaq-solutions"
-      ? "TAAQ Solutions website"
-      : slug === "placeholder-retail-brand"
-        ? "Retail brand case study"
-        : "SaaS product case study";
-  const defaultDesc =
-    "Placeholder portfolio entry from Digitech Solutions in Lahore — labelled clearly until a client-approved case study with real metrics is available.";
+  const shortTitle = study.shortTitle ?? (slug === "taaq-solutions" ? "TAAQ Solutions website" : study.title);
   const desc =
-    study.isPlaceholder
-      ? defaultDesc
-      : study.summary.length > 158
-        ? `${study.summary.slice(0, 155)}…`
-        : study.summary;
+    study.metaDescription ??
+    (study.summary.length > 158 ? `${study.summary.slice(0, 155)}…` : study.summary);
   return buildMetadata({
     title: shortTitle,
     description: desc,
@@ -42,10 +36,17 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
   const { slug } = await params;
   const study = getCaseStudyBySlug(slug);
   if (!study) notFound();
-  const cover = caseCovers[slug];
+  const cover = caseStudyPortfolioCovers[slug];
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", url: absoluteUrl("/") },
+          { name: "Portfolio", url: absoluteUrl("/portfolio") },
+          { name: study.title, url: absoluteUrl(`/portfolio/${slug}`) },
+        ])}
+      />
       {cover && (
         <div className="relative aspect-[21/9] max-h-80 w-full bg-brand-950">
           <SiteImage image={cover} priority fill sizes="100vw" />
@@ -57,11 +58,6 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
           <Link href="/portfolio" className="text-sm text-accent-300 hover:text-accent-200">
             ← All case studies
           </Link>
-          {study.isPlaceholder && (
-            <p className="mt-4 inline-block text-xs font-bold uppercase tracking-wider text-amber-900 bg-amber-300 px-2 py-1 rounded">
-              Placeholder case study
-            </p>
-          )}
           <h1 className="mt-4 text-3xl sm:text-4xl font-bold max-w-3xl">{study.title}</h1>
           <p className="mt-2 text-brand-300">
             {study.client} · {study.industry}
@@ -86,12 +82,79 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
           <h2 className="text-xl font-bold text-brand-900">Solution</h2>
           <p className="mt-2 text-brand-700 leading-relaxed">{study.solution}</p>
         </section>
-        {visibleCaseResults(study.results).length > 0 && (
+        {study.gallery && study.gallery.length > 0 && (
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {study.gallery.map((g) => (
+              <li key={g.src}>
+                <figure>
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-brand-100 shadow-md shadow-brand-900/5">
+                    <Image
+                      src={g.src}
+                      alt={g.alt}
+                      fill
+                      sizes="(max-width: 640px) 100vw, 360px"
+                      loading="lazy"
+                      className="object-cover"
+                    />
+                  </div>
+                  <figcaption className="mt-2 text-sm text-brand-600">{g.caption}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        )}
+        {study.approach && study.approach.length > 0 && (
           <section>
-            <h2 className="text-xl font-bold text-brand-900">Result</h2>
+            <h2 className="text-xl font-bold text-brand-900">How we approached it</h2>
+            <ol className="mt-4 space-y-4">
+              {study.approach.map((step, i) => (
+                <li key={step.title} className="flex gap-4">
+                  <span
+                    className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-500/10 text-sm font-bold text-accent-600 ring-1 ring-accent-400/30"
+                    aria-hidden
+                  >
+                    {i + 1}
+                  </span>
+                  <div>
+                    <h3 className="font-semibold text-brand-900">{step.title}</h3>
+                    <p className="mt-1 text-brand-700 leading-relaxed">{step.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+        {study.deliverables && study.deliverables.length > 0 && (
+          <section>
+            <h2 className="text-xl font-bold text-brand-900">What we delivered</h2>
             <ul className="mt-2 list-disc pl-5 text-brand-700 space-y-1">
-              {visibleCaseResults(study.results).map((r) => (
-                <li key={r}>{r}</li>
+              {study.deliverables.map((d) => (
+                <li key={d}>{d}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {(study.outcome || visibleCaseResults(study.results).length > 0) && (
+          <section>
+            <h2 className="text-xl font-bold text-brand-900">{study.outcome ? "Outcome" : "Result"}</h2>
+            {study.outcome && <p className="mt-2 text-brand-700 leading-relaxed">{study.outcome}</p>}
+            {visibleCaseResults(study.results).length > 0 && (
+              <ul className="mt-3 list-disc pl-5 text-brand-700 space-y-1">
+                {visibleCaseResults(study.results).map((r) => (
+                  <li key={r}>{r}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
+        {study.tools && study.tools.length > 0 && (
+          <section>
+            <h2 className="text-xl font-bold text-brand-900">Channels and tools</h2>
+            <ul className="mt-2 flex flex-wrap gap-2">
+              {study.tools.map((t) => (
+                <li key={t} className="text-sm border border-brand-200 bg-white text-brand-800 px-3 py-1 rounded-full">
+                  {t}
+                </li>
               ))}
             </ul>
           </section>
@@ -115,7 +178,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
               {taaqTestimonial.url && (
                 <a
                   href={taaqTestimonial.url}
-                  className="mt-2 inline-block text-sm font-semibold text-accent-600 hover:underline"
+                  className="mt-1 -mb-1 inline-block py-1 text-sm font-semibold text-accent-600 hover:underline"
                   target="_blank"
                   rel="noopener noreferrer"
                 >

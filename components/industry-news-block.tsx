@@ -37,7 +37,7 @@ export function IndustryNewsBlock({ limit = 6, showHeading = true, className = "
             </div>
             <Link
               href="/news/"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-accent-600 hover:underline"
+              className="-my-1 inline-flex items-center gap-2 py-1 text-sm font-semibold text-accent-600 hover:underline"
             >
               View all
               <ArrowRight className="h-4 w-4" aria-hidden />
@@ -47,10 +47,10 @@ export function IndustryNewsBlock({ limit = 6, showHeading = true, className = "
       ) : null}
       <ul className={`grid gap-4 sm:grid-cols-2 lg:grid-cols-3 ${showHeading ? "mt-8" : "mt-0"}`}>
         {items.map((item, i) => (
-          <Reveal key={item.id} delay={i * 0.03}>
-            <li className="h-full list-none">
+          <Reveal as="li" key={item.id} delay={i * 0.03} className="h-full list-none">
+            
               <IndustryNewsCard item={item} compact />
-            </li>
+            
           </Reveal>
         ))}
       </ul>

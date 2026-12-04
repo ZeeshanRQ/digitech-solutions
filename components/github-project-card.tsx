@@ -1,11 +1,22 @@
 import Link from "next/link";
 import type { GithubPortfolioProject } from "@/lib/github-portfolio";
-import { GithubProjectCover } from "@/components/github-project-cover";
+import { getEngineeringPortfolioCover } from "@/lib/portfolio-images";
+import { SiteImage } from "@/components/ui/site-image";
 
 export function GithubProjectCard({ project }: { project: GithubPortfolioProject }) {
+  const cover = getEngineeringPortfolioCover(project.id);
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-accent-200/60 hover:shadow-lg hover:shadow-accent-500/10">
-      <GithubProjectCover category={project.category} title={project.title} />
+      {cover ? (
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-brand-100">
+          <SiteImage
+            image={cover}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 576px"
+            className="transition-transform duration-500 hover:scale-[1.02]"
+          />
+        </div>
+      ) : null}
       <div className="flex flex-1 flex-col p-6">
         <span className="text-xs font-bold uppercase tracking-widest text-accent-600">{project.category}</span>
         <h3 className="font-display mt-2 text-lg font-bold text-brand-900">{project.title}</h3>

@@ -23,7 +23,7 @@ Displayed avatars are 256×256 WebP (face-centred, Lanczos upscale + light sharp
 | File | Person | Source URL | Source resolution | Face match | Notes |
 |------|--------|------------|-------------------|------------|-------|
 | `public/images/testimonials/ahmed-raza.webp` | Ahmed Raza, TAAQ Solutions | Owner Facebook profile (Marketing Director at Taaq Solutions); searched Facebook page [taaq.solutions](https://www.facebook.com/taaq.solutions), Instagram @taaq.sols, [taaqsols.com](https://www.taaqsols.com), image search — no higher-res public headshot verified | 62×62 | Yes (owner crop) | No upgrade; primary = upscale of owner crop |
-| `public/images/testimonials/imran-adnan.webp` | Imran Adnan Qureshi, Mint Solutions | [unavatar.io/linkedin/imranadnan](https://unavatar.io/linkedin/imranadnan) → LinkedIn [in/imranadnan](https://www.linkedin.com/in/imranadnan) | 200×200 | Yes (grey moustache, suit, striped tie) | Replaced 145×146 owner crop; mintsols.com team JPG was not this portrait |
+| `public/images/testimonials/imran-adnan.webp` | Imran, Mint Solutions | [unavatar.io/linkedin/imranadnan](https://unavatar.io/linkedin/imranadnan) → LinkedIn [in/imranadnan](https://www.linkedin.com/in/imranadnan) | 200×200 | Yes (grey moustache, suit, striped tie) | Replaced 145×146 owner crop; mintsols.com team JPG was not this portrait |
 | `public/images/testimonials/imran-adnan-fallback.webp` | *(same)* | Owner-confirmed low-res crop | 145×146 → 256 | Yes | Fallback if LinkedIn/unavatar unavailable |
 | `public/images/testimonials/rehan-adnan.webp` | Rehan Adnan Qureshi, Enabling Solutions | [unavatar.io/linkedin/rehan-adnan-qureshi-25062416](https://unavatar.io/linkedin/rehan-adnan-qureshi-25062416) → [in/rehan-adnan-qureshi-25062416](https://www.linkedin.com/in/rehan-adnan-qureshi-25062416) | 200×200 | Yes (navy suit, arms crossed, beard) | Replaced owner crop; mintsols.com `rehan-adnan.jpg` (300×300) was a different person |
 | `public/images/testimonials/rehan-adnan-fallback.webp` | *(same)* | Owner-confirmed low-res crop | 166×146 → 256 | Yes | Fallback |
@@ -98,10 +98,40 @@ Created November 2025 for Digitech Solutions. **Not photographs of real people o
 | `public/images/blog/website-cost-pakistan-cover.webp` | `service-website-design` (re-export) | Olia Gozha | https://unsplash.com/photos/person-using-macintosh-desk-Ihs1tj9-rGU |
 | `public/images/blog/whatsapp-automation-cover.webp` | `service-social-media` (re-export) | Kaboompics.com | https://www.pexels.com/photo/social-media-icons-267350/ |
 | `public/images/cases/taaq-exhibition.webp` | `case-taaq-exhibition` | Hrvoje Romac | https://www.pexels.com/photo/people-in-exhibition-176851/ |
-| `public/images/cases/placeholder-retail.webp` | `case-placeholder-retail` | Bagus Pangestu | https://unsplash.com/photos/people-inside-store-1441986300917-64674bd600d8 |
-| `public/images/cases/placeholder-saas.webp` | `case-placeholder-saas` | Rebrand Cities | https://unsplash.com/photos/person-using-laptop-computer-1553877522-43269d4ea984 |
 
-> **Note:** `placeholder-retail` and `placeholder-saas` were downloaded from Unsplash mirrors when Pexels/Unsplash direct URLs were used interchangeably during build — verify links in Unsplash if migrating credits.
+
+## Case study images (AI-generated, v70)
+
+Original AI-generated artwork created for Digitech Solutions — no third-party stock. Files: `public/images/portfolio/retail-brand-paid-social-launch/{cover,creative,tracking}.webp` and `public/images/portfolio/b2b-saas-platform-build/{cover,planning,pipeline}.webp` (see `public/images/portfolio/sources.json`).
+
+## Portfolio preview covers (photo composites v56)
+
+Regenerate: `node scripts/render-portfolio-photo-mockups.mjs` (UI from `scripts/portfolio-preview-covers/`, stock from `scripts/portfolio-photo-mockups.json`). Perspective composite via `scripts/composite-portfolio-mockup.py` (OpenCV). Full manifest: `public/images/portfolio/sources.json`.
+
+| Cover | Stock source | License |
+|------|----------------|--------|
+| `portfolio/ask-my-documents/cover.webp` | [Unsplash photo-1496181133206](https://unsplash.com/photos/photo-1496181133206-80ce9b88a853) | Unsplash |
+| `portfolio/eyecarex-test-automation/cover.webp` | [Unsplash photo-1496181133206](https://unsplash.com/photos/photo-1496181133206-80ce9b88a853) | Unsplash |
+| `portfolio/eyecare-x-mobile/cover.webp` | [Pexels 699122](https://www.pexels.com/photo/iphone-on-brown-wooden-table-699122/) | Pexels |
+
+## Service heroes & inline (v57 relevance audit)
+
+Regenerate heroes: `node scripts/v57-service-relevant-images.mjs`  
+Regenerate inlines: `node scripts/seed-service-inline-images.mjs`  
+Contact sheets: `node scripts/service-heroes-contact-sheet.mjs`, `node scripts/service-inline-contact-sheet.mjs`
+
+| Asset | Source (approx.) |
+|--------|------------------|
+| `services/hub/qa-test-automation.webp` | Unsplash `photo-1551288049` (analytics dashboard) |
+| `services/qa-automation.webp` | Unsplash `photo-1555949963` (desk + devices) |
+| `services/hub/social-media-management.webp` | Pexels 7567537 |
+| `services/hub/content-writing.webp` | Pexels 3197649 |
+| `services/content-writing.webp` | Pexels 7688336 |
+| `services/hub/ai-chatbots-whatsapp-automation.webp` | Pexels 6458062 |
+| `services/ai-development-integration.webp` | Pexels 30530419 |
+| `services/graphic-design.webp` | Pexels 1703329 |
+
+Inline swaps are recorded in `public/images/services/inline-sources.json`.
 
 ## Refreshing assets
 

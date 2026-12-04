@@ -56,8 +56,8 @@ export function HomeProcessSteps({ compact }: HomeProcessStepsProps = {} as Home
         {steps.map((step, i) => {
           const Icon = step.icon;
           return (
-            <Reveal key={step.num} delay={i * 0.06}>
-              <li className="relative flex h-full">
+            <Reveal as="li" key={step.num} delay={i * 0.06} className="relative flex h-full">
+              
                 {/* Mobile vertical connector */}
                 {i < steps.length - 1 && (
                   <span
@@ -80,7 +80,7 @@ export function HomeProcessSteps({ compact }: HomeProcessStepsProps = {} as Home
                   <h3 className="font-display mt-5 text-lg font-bold text-brand-900">{step.title}</h3>
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-brand-600">{step.description}</p>
                 </GlassCard>
-              </li>
+              
             </Reveal>
           );
         })}
@@ -90,7 +90,7 @@ export function HomeProcessSteps({ compact }: HomeProcessStepsProps = {} as Home
         <Reveal delay={0.08}>
           <Link
             href="/how-we-work"
-            className="mt-10 inline-flex items-center gap-2 text-sm font-bold text-accent-600 transition hover:text-accent-700 hover:underline"
+            className="mt-9 -mb-1 inline-flex items-center gap-2 py-1 text-sm font-bold text-accent-600 transition hover:text-accent-700 hover:underline"
           >
             See how we work
             <ArrowRight className="h-4 w-4" aria-hidden />

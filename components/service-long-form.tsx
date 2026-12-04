@@ -10,6 +10,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { FaqSection } from "@/components/faq-section";
 import { GlassCard } from "@/components/glass-card";
+import { ServiceInlineMediaRow } from "@/components/service-inline-media";
 
 type ServiceLongFormProps = {
   content: ServiceExtendedContent;
@@ -41,6 +42,8 @@ export function ServiceLongForm({ content, serviceName, serviceSlug }: ServiceLo
         ))}
       </Reveal>
     </section>
+
+    <ServiceInlineMediaRow slug={serviceSlug} content={content} blockIndex={0} className="!pt-4" />
 
     {content.stackLayers?.length ? (
       <section className="border-y border-brand-100 bg-gradient-to-b from-brand-50 to-white">
@@ -86,8 +89,8 @@ export function ServiceLongForm({ content, serviceName, serviceSlug }: ServiceLo
         </Reveal>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {content.whoItsFor.map((card, i) => (
-            <Reveal key={card.title} delay={i * 0.04}>
-              <li className="h-full">
+            <Reveal as="li" key={card.title} delay={i * 0.04} className="h-full">
+              
                 <GlassCard className="flex h-full flex-col gap-3 p-6 !bg-white/95">
                   <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent-500/15 text-accent-700">
                     <Users className="h-5 w-5" aria-hidden />
@@ -95,7 +98,7 @@ export function ServiceLongForm({ content, serviceName, serviceSlug }: ServiceLo
                   <h3 className="font-display text-base font-bold text-brand-900">{card.title}</h3>
                   <p className="text-sm leading-relaxed text-brand-600">{card.description}</p>
                 </GlassCard>
-              </li>
+              
             </Reveal>
           ))}
         </ul>
@@ -108,17 +111,19 @@ export function ServiceLongForm({ content, serviceName, serviceSlug }: ServiceLo
       </Reveal>
       <ul className="mt-8 grid gap-4 sm:grid-cols-2">
         {content.deliverables.map((item, i) => (
-          <Reveal key={item.title} delay={i * 0.03}>
-            <li>
+          <Reveal as="li" key={item.title} delay={i * 0.03}>
+            
               <GlassCard className="h-full p-6 !bg-white/90">
                 <h3 className="font-display text-base font-bold text-brand-900">{item.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-brand-600">{item.description}</p>
               </GlassCard>
-            </li>
+            
           </Reveal>
         ))}
       </ul>
     </section>
+
+    <ServiceInlineMediaRow slug={serviceSlug} content={content} blockIndex={1} />
 
     <section className="border-y border-accent-200/25 bg-gradient-to-b from-[#eaf8fa] via-white to-brand-50">
       <div className="section-pad mx-auto max-w-6xl">
@@ -144,18 +149,20 @@ export function ServiceLongForm({ content, serviceName, serviceSlug }: ServiceLo
       </Reveal>
       <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {content.process.map((step, i) => (
-          <Reveal key={step.step} delay={i * 0.04}>
-            <li>
+          <Reveal as="li" key={step.step} delay={i * 0.04}>
+            
               <GlassCard className="h-full p-6 !bg-white/90">
                 <span className="font-mono text-sm font-bold text-accent-600">{step.step}</span>
                 <h3 className="font-display mt-2 text-lg font-bold text-brand-900">{step.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-brand-600">{step.description}</p>
               </GlassCard>
-            </li>
+            
           </Reveal>
         ))}
       </ol>
     </section>
+
+    <ServiceInlineMediaRow slug={serviceSlug} content={content} blockIndex={2} />
 
     <section className="border-y border-brand-100 bg-white">
       <div className="section-pad mx-auto max-w-6xl">
@@ -164,8 +171,8 @@ export function ServiceLongForm({ content, serviceName, serviceSlug }: ServiceLo
         </Reveal>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {content.benefits.map((item, i) => (
-            <Reveal key={item.title} delay={i * 0.03}>
-              <li>
+            <Reveal as="li" key={item.title} delay={i * 0.03}>
+              
                 <GlassCard className="flex h-full gap-3 p-5 !bg-white/95">
                   <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-accent-600" aria-hidden />
                   <div>
@@ -173,7 +180,7 @@ export function ServiceLongForm({ content, serviceName, serviceSlug }: ServiceLo
                     <p className="mt-1 text-sm leading-relaxed text-brand-600">{item.description}</p>
                   </div>
                 </GlassCard>
-              </li>
+              
             </Reveal>
           ))}
         </ul>
@@ -186,8 +193,8 @@ export function ServiceLongForm({ content, serviceName, serviceSlug }: ServiceLo
       </Reveal>
       <ul className="mt-8 space-y-4">
         {content.mistakes.map((item, i) => (
-          <Reveal key={item.title} delay={i * 0.03}>
-            <li>
+          <Reveal as="li" key={item.title} delay={i * 0.03}>
+            
               <GlassCard className="flex gap-4 p-5 !bg-brand-50/80">
                 <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" aria-hidden />
                 <div>
@@ -195,7 +202,7 @@ export function ServiceLongForm({ content, serviceName, serviceSlug }: ServiceLo
                   <p className="mt-1 text-sm leading-relaxed text-brand-600">{item.description}</p>
                 </div>
               </GlassCard>
-            </li>
+            
           </Reveal>
         ))}
       </ul>

@@ -49,10 +49,10 @@ export function PortfolioGithubGrid() {
 
       <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-2">
         {filtered.map((project, i) => (
-          <Reveal key={project.id} delay={i * 0.05}>
-            <li className="h-full">
+          <Reveal as="li" key={project.id} delay={i * 0.05} className="h-full">
+            
               <GithubProjectCard project={project} />
-            </li>
+            
           </Reveal>
         ))}
       </ul>

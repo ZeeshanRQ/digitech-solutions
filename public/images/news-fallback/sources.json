@@ -1,122 +1,152 @@
 {
   "news-fallback/seo-1.webp": {
-    "sourceId": "pexels-6476589-news",
-    "sourceUrl": "https://images.pexels.com/photos/6476589/pexels-photo-6476589.jpeg"
+    "sourceId": "generated-news-v62-seo-1",
+    "topic": "seo",
+    "generated": true
   },
   "news-fallback/seo-2.webp": {
-    "sourceId": "pexels-590022-news",
-    "sourceUrl": "https://images.pexels.com/photos/590022/pexels-photo-590022.jpeg"
+    "sourceId": "generated-news-v62-seo-2",
+    "topic": "seo",
+    "generated": true
   },
   "news-fallback/seo-3.webp": {
-    "sourceId": "pexels-265087-news",
-    "sourceUrl": "https://images.pexels.com/photos/265087/pexels-photo-265087.jpeg"
+    "sourceId": "generated-news-v62-seo-3",
+    "topic": "seo",
+    "generated": true
   },
   "news-fallback/seo-4.webp": {
-    "sourceId": "pexels-7567537-news",
-    "sourceUrl": "https://images.pexels.com/photos/7567537/pexels-photo-7567537.jpeg"
+    "sourceId": "generated-news-v62-seo-4",
+    "topic": "seo",
+    "generated": true
   },
   "news-fallback/seo-5.webp": {
-    "sourceId": "pexels-669610-news-seo5",
-    "sourceUrl": "https://images.pexels.com/photos/669610/pexels-photo-669610.jpeg"
-  },
-  "news-fallback/social-1.webp": {
-    "sourceId": "pexels-267350-news",
-    "sourceUrl": "https://images.pexels.com/photos/267350/pexels-photo-267350.jpeg"
-  },
-  "news-fallback/social-2.webp": {
-    "sourceId": "pexels-1438072-news-social2",
-    "sourceUrl": "https://images.pexels.com/photos/1438072/pexels-photo-1438072.jpeg"
-  },
-  "news-fallback/social-3.webp": {
-    "sourceId": "pexels-1438081-news",
-    "sourceUrl": "https://images.pexels.com/photos/1438081/pexels-photo-1438081.jpeg"
-  },
-  "news-fallback/social-4.webp": {
-    "sourceId": "pexels-5474294-news",
-    "sourceUrl": "https://images.pexels.com/photos/5474294/pexels-photo-5474294.jpeg"
-  },
-  "news-fallback/social-5.webp": {
-    "sourceId": "pexels-147413-news",
-    "sourceUrl": "https://images.pexels.com/photos/147413/twitter-facebook-together-exchange-of-information-147413.jpeg"
+    "sourceId": "generated-news-v62-seo-5",
+    "topic": "seo",
+    "generated": true
   },
   "news-fallback/google-1.webp": {
-    "sourceId": "pexels-16368540-news-google1",
-    "sourceUrl": "https://images.pexels.com/photos/16368540/pexels-photo-16368540.jpeg"
+    "sourceId": "generated-news-v62-google-1",
+    "topic": "google",
+    "generated": true
   },
   "news-fallback/google-2.webp": {
-    "sourceId": "pexels-4050287-news-google2",
-    "sourceUrl": "https://images.pexels.com/photos/4050287/pexels-photo-4050287.jpeg"
+    "sourceId": "generated-news-v62-google-2",
+    "topic": "google",
+    "generated": true
   },
   "news-fallback/google-3.webp": {
-    "sourceId": "pexels-3184292-news",
-    "sourceUrl": "https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg"
+    "sourceId": "generated-news-v62-google-3",
+    "topic": "google",
+    "generated": true
   },
   "news-fallback/google-4.webp": {
-    "sourceId": "pexels-2861984-news-google4",
-    "sourceUrl": "https://images.pexels.com/photos/2861984/pexels-photo-2861984.jpeg"
+    "sourceId": "generated-news-v62-google-4",
+    "topic": "google",
+    "generated": true
   },
   "news-fallback/google-5.webp": {
-    "sourceId": "pexels-3183172-news",
-    "sourceUrl": "https://images.pexels.com/photos/3183172/pexels-photo-3183172.jpeg"
-  },
-  "news-fallback/ai-1.webp": {
-    "sourceId": "pexels-8386440-news",
-    "sourceUrl": "https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg"
-  },
-  "news-fallback/ai-2.webp": {
-    "sourceId": "pexels-4974915-news",
-    "sourceUrl": "https://images.pexels.com/photos/4974915/pexels-photo-4974915.jpeg"
-  },
-  "news-fallback/ai-3.webp": {
-    "sourceId": "pexels-7567444-news",
-    "sourceUrl": "https://images.pexels.com/photos/7567444/pexels-photo-7567444.jpeg"
-  },
-  "news-fallback/ai-4.webp": {
-    "sourceId": "pexels-3861969-news",
-    "sourceUrl": "https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg"
-  },
-  "news-fallback/ai-5.webp": {
-    "sourceId": "pexels-8294605-news",
-    "sourceUrl": "https://images.pexels.com/photos/8294605/pexels-photo-8294605.jpeg"
-  },
-  "news-fallback/web-1.webp": {
-    "sourceId": "pexels-1181677-news",
-    "sourceUrl": "https://images.pexels.com/photos/1181677/pexels-photo-1181677.jpeg"
-  },
-  "news-fallback/web-2.webp": {
-    "sourceId": "pexels-196644-news",
-    "sourceUrl": "https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg"
-  },
-  "news-fallback/web-3.webp": {
-    "sourceId": "pexels-546819-news-web3",
-    "sourceUrl": "https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg"
-  },
-  "news-fallback/web-4.webp": {
-    "sourceId": "pexels-577585-news",
-    "sourceUrl": "https://images.pexels.com/photos/577585/pexels-photo-577585.jpeg"
-  },
-  "news-fallback/web-5.webp": {
-    "sourceId": "pexels-1181263-news",
-    "sourceUrl": "https://images.pexels.com/photos/1181263/pexels-photo-1181263.jpeg"
+    "sourceId": "generated-news-v62-google-5",
+    "topic": "google",
+    "generated": true
   },
   "news-fallback/marketing-1.webp": {
-    "sourceId": "pexels-7688336-news",
-    "sourceUrl": "https://images.pexels.com/photos/7688336/pexels-photo-7688336.jpeg"
+    "sourceId": "generated-news-v62-marketing-1",
+    "topic": "marketing",
+    "generated": true
   },
   "news-fallback/marketing-2.webp": {
-    "sourceId": "pexels-5632402-news",
-    "sourceUrl": "https://images.pexels.com/photos/5632402/pexels-photo-5632402.jpeg"
+    "sourceId": "generated-news-v62-marketing-2",
+    "topic": "marketing",
+    "generated": true
   },
   "news-fallback/marketing-3.webp": {
-    "sourceId": "pexels-3183150-news",
-    "sourceUrl": "https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg"
+    "sourceId": "generated-news-v62-marketing-3",
+    "topic": "marketing",
+    "generated": true
   },
   "news-fallback/marketing-4.webp": {
-    "sourceId": "pexels-3184291-news",
-    "sourceUrl": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg"
+    "sourceId": "generated-news-v62-marketing-4",
+    "topic": "marketing",
+    "generated": true
   },
   "news-fallback/marketing-5.webp": {
-    "sourceId": "pexels-3184418-news-marketing5",
-    "sourceUrl": "https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg"
+    "sourceId": "generated-news-v62-marketing-5",
+    "topic": "marketing",
+    "generated": true
+  },
+  "news-fallback/social-1.webp": {
+    "sourceId": "generated-news-v62-social-1",
+    "topic": "social",
+    "generated": true
+  },
+  "news-fallback/social-2.webp": {
+    "sourceId": "generated-news-v62-social-2",
+    "topic": "social",
+    "generated": true
+  },
+  "news-fallback/social-3.webp": {
+    "sourceId": "generated-news-v62-social-3",
+    "topic": "social",
+    "generated": true
+  },
+  "news-fallback/social-4.webp": {
+    "sourceId": "generated-news-v62-social-4",
+    "topic": "social",
+    "generated": true
+  },
+  "news-fallback/social-5.webp": {
+    "sourceId": "generated-news-v62-social-5",
+    "topic": "social",
+    "generated": true
+  },
+  "news-fallback/web-1.webp": {
+    "sourceId": "generated-news-v62-web-1",
+    "topic": "web",
+    "generated": true
+  },
+  "news-fallback/web-2.webp": {
+    "sourceId": "generated-news-v62-web-2",
+    "topic": "web",
+    "generated": true
+  },
+  "news-fallback/web-3.webp": {
+    "sourceId": "generated-news-v62-web-3",
+    "topic": "web",
+    "generated": true
+  },
+  "news-fallback/web-4.webp": {
+    "sourceId": "generated-news-v62-web-4",
+    "topic": "web",
+    "generated": true
+  },
+  "news-fallback/web-5.webp": {
+    "sourceId": "generated-news-v62-web-5",
+    "topic": "web",
+    "generated": true
+  },
+  "news-fallback/ai-1.webp": {
+    "sourceId": "generated-news-v62-ai-1",
+    "topic": "ai",
+    "generated": true
+  },
+  "news-fallback/ai-2.webp": {
+    "sourceId": "generated-news-v62-ai-2",
+    "topic": "ai",
+    "generated": true
+  },
+  "news-fallback/ai-3.webp": {
+    "sourceId": "generated-news-v62-ai-3",
+    "topic": "ai",
+    "generated": true
+  },
+  "news-fallback/ai-4.webp": {
+    "sourceId": "generated-news-v62-ai-4",
+    "topic": "ai",
+    "generated": true
+  },
+  "news-fallback/ai-5.webp": {
+    "sourceId": "generated-news-v62-ai-5",
+    "topic": "ai",
+    "generated": true
   }
 }

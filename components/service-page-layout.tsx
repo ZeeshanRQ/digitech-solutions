@@ -51,18 +51,6 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
       </section>
 
       <ServiceLongForm content={content} serviceName={service.title} serviceSlug={service.slug} />
-
-      <section className="relative overflow-hidden text-white">
-        <div className="absolute inset-0 bg-brand-950" />
-        <HeroMesh />
-        <div className="relative mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-14 sm:flex-row sm:items-center sm:px-6">
-          <div>
-            <h2 className="font-display text-2xl font-bold sm:text-3xl">Ready for {service.title.toLowerCase()}?</h2>
-            <p className="mt-2 text-brand-200">Get a free quote — usually same-day on WhatsApp.</p>
-          </div>
-          <CtaButton variant="whatsapp" className="shadow-glow-accent" />
-        </div>
-      </section>
     </>
   );
 }
@@ -83,6 +71,7 @@ function ServiceHeroGrid({
       <div className="flex max-w-xl flex-col items-start">
         <div className="mb-5 w-full">
           <BreadcrumbsNav
+            variant="onDark"
             items={[
               { label: "Home", href: "/" },
               { label: "Services", href: "/services" },

@@ -1,0 +1,58 @@
+# Digitech Solutions
+
+> Digitech Solutions is a Lahore-based digital marketing agency and software house. The founding team has 10+ years of combined experience and offers 13 marketing and engineering services. 100+ projects delivered. WhatsApp support is available 24/7.
+
+Digitech Solutions helps businesses grow online with websites, custom software, social media marketing, SEO, Google and Meta ads, graphic design and branding. Work is quoted after a short discovery call — there is no public fixed price list. The studio serves clients in Lahore, across Pakistan, and worldwide.
+
+## Contact
+
+- Website: https://digitechsolutionspk.com/
+- Email: info@digitechsolutionspk.com
+- Phone / WhatsApp: +92 324 4495957
+- WhatsApp: https://wa.me/923244495957
+- Address: 29 C, PGECHS Phase 2, College Road, Lahore 54000, Pakistan
+- Instagram: https://www.instagram.com/digitech.sols
+- Facebook: https://www.facebook.com/profile.php?id=61596928989746
+- TikTok: https://www.tiktok.com/@digitech.sols
+- LinkedIn: https://www.linkedin.com/company/digitech-solutions-pk
+- X: https://x.com/digitech_sols
+- Pinterest: https://www.pinterest.com/digitechsolspk/
+
+## Services
+
+Marketing:
+
+- [Digital Marketing & Paid Ads](https://digitechsolutionspk.com/services/digital-marketing-paid-ads/): Meta and Google campaigns with tracking, creative, and optimization.
+- [Social Media Management](https://digitechsolutionspk.com/services/social-media-management/): Content calendars, posts, and community replies.
+- [SEO & Local SEO](https://digitechsolutionspk.com/services/seo/): Technical SEO, local listings, and content for Google.
+- [Website & E-commerce Design](https://digitechsolutionspk.com/services/website-ecommerce-design/): Fast, mobile-first websites and stores.
+- [Branding & Business Naming](https://digitechsolutionspk.com/services/branding-business-naming/): Naming, identity systems, and brand guidelines.
+- [Graphic Design & 3D Modelling](https://digitechsolutionspk.com/services/graphic-design-3d-modelling/): Campaign creatives, brochures, signage mockups, and 3D visuals.
+- [Content Writing](https://digitechsolutionspk.com/services/content-writing/): Website copy, blogs, and ad scripts.
+
+Engineering:
+
+- [Full-Stack Web Development](https://digitechsolutionspk.com/services/full-stack-web-development/): React/Next.js frontends and Node/Python APIs, portals, and SaaS tools.
+- [QA & Test Automation](https://digitechsolutionspk.com/services/qa-test-automation/): Selenium, Playwright, and API tests.
+- [AI Chatbots & WhatsApp Automation](https://digitechsolutionspk.com/services/ai-chatbots-whatsapp-automation/): WhatsApp flows and AI assistants for leads and FAQs.
+- [AI Development & Integration](https://digitechsolutionspk.com/services/ai-development-integration/): LLM apps, agents, and RAG integrated into web products.
+- [GoHighLevel CRM & Funnels](https://digitechsolutionspk.com/services/gohighlevel-crm/): CRM pipelines, funnels, calendars, and follow-up automations.
+- [n8n & Workflow Automation](https://digitechsolutionspk.com/services/n8n-automation/): Workflows connecting forms, CRMs, Sheets, WhatsApp, Slack, and email.
+
+## Key pages
+
+- [Home](https://digitechsolutionspk.com/)
+- [Services](https://digitechsolutionspk.com/services/)
+- [Portfolio](https://digitechsolutionspk.com/portfolio/)
+- [TAAQ Solutions case study](https://digitechsolutionspk.com/portfolio/taaq-solutions/)
+- [Lahore Apparel Retailer — Paid Social Launch](https://digitechsolutionspk.com/portfolio/retail-brand-paid-social-launch/)
+- [B2B SaaS Platform Build — Billing, Onboarding & Automated QA](https://digitechsolutionspk.com/portfolio/b2b-saas-platform-build/)
+- [How we work](https://digitechsolutionspk.com/how-we-work/)
+- [About](https://digitechsolutionspk.com/about/)
+- [Blog](https://digitechsolutionspk.com/blog/)
+- [Industry news](https://digitechsolutionspk.com/news/)
+- [Contact](https://digitechsolutionspk.com/contact/)
+
+## Optional longer source
+
+- [Full company summary](https://digitechsolutionspk.com/llms-full.txt)

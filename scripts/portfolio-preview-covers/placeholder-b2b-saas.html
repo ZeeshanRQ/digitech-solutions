@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="base.css" />
+  <style>
+    :root {
+      --g1: #38bdf8; --g2: #2563eb; --g3: #020617;
+      --blob-a: #22d3ee; --blob-b: #6366f1; --blob-c: #818cf8;
+      --accent: #38bdf8;
+    }
+    .dash { display: grid; grid-template-columns: 1fr 280px; min-height: 420px; font-size: 12px; color: #0f172a; background: #f1f5f9; }
+    .main { padding: 18px 20px; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .top h1 { font-size: 16px; font-weight: 700; }
+    .avatars { display: flex; }
+    .avatars span { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; margin-left: -8px; background: linear-gradient(135deg, #94a3b8, #64748b); }
+    .avatars span:first-child { margin-left: 0; background: linear-gradient(135deg, #22d3ee, #2563eb); }
+    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    .kpi { background: #fff; border-radius: 12px; padding: 12px; border: 1px solid #e2e8f0; }
+    .kpi label { font-size: 10px; color: #64748b; }
+    .kpi strong { font-size: 18px; display: block; margin-top: 4px; }
+    .pipe { background: #fff; border-radius: 12px; border: 1px solid #e2e8f0; padding: 14px; }
+    .pipe h3 { font-size: 13px; margin-bottom: 12px; }
+    .steps { display: flex; align-items: center; gap: 0; }
+    .step { flex: 1; text-align: center; position: relative; }
+    .step .node { height: 36px; border-radius: 10px; margin: 0 6px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: #fff; }
+    .s1 .node { background: linear-gradient(135deg, #22d3ee, #0891b2); }
+    .s2 .node { background: linear-gradient(135deg, #34d399, #059669); }
+    .s3 .node { background: linear-gradient(135deg, #60a5fa, #2563eb); }
+    .s4 .node { background: linear-gradient(135deg, #a78bfa, #7c3aed); }
+    .step span { font-size: 9px; color: #64748b; display: block; margin-top: 6px; }
+    .chart { margin-top: 14px; height: 90px; display: flex; align-items: flex-end; gap: 6px; }
+    .chart div { flex: 1; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, #3b82f6, #1d4ed8); opacity: 0.85; }
+    .chart div:nth-child(1) { height: 40%; } .chart div:nth-child(2) { height: 70%; } .chart div:nth-child(3) { height: 55%; }
+    .chart div:nth-child(4) { height: 85%; } .chart div:nth-child(5) { height: 60%; } .chart div:nth-child(6) { height: 78%; }
+    .aside { background: #0f172a; color: #cbd5e1; padding: 18px 16px; }
+    .aside h3 { color: #f8fafc; font-size: 13px; margin-bottom: 12px; }
+    .run { padding: 10px; border-radius: 10px; background: rgba(255,255,255,0.06); margin-bottom: 8px; border: 1px solid rgba(255,255,255,0.08); }
+    .run-title { font-size: 11px; font-weight: 600; color: #e2e8f0; }
+    .run-meta { font-size: 10px; color: #94a3b8; margin-top: 4px; }
+    .pass { color: #34d399; font-weight: 700; font-size: 10px; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="bg"></div>
+    <div class="grid"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="chip"><span class="chip-dot"></span>B2B portal · Regression pipeline</div>
+    <div class="stage">
+      <div class="laptop">
+        <div class="laptop-screen">
+          <div class="laptop-bar"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+          <div class="laptop-ui" style="min-height:420px">
+            <div class="dash">
+              <div class="main">
+                <div class="top">
+                  <h1>Product workspace — illustrative</h1>
+                  <div class="avatars"><span></span><span></span><span></span></div>
+                </div>
+                <div class="kpi-row">
+                  <div class="kpi"><label>Active users (mock)</label><strong>1,284</strong></div>
+                  <div class="kpi"><label>API uptime (mock)</label><strong>99.9%</strong></div>
+                  <div class="kpi"><label>Open tasks (mock)</label><strong>18</strong></div>
+                  <div class="kpi"><label>Build (mock)</label><strong>#412</strong></div>
+                </div>
+                <div class="pipe">
+                  <h3>Release regression pipeline</h3>
+                  <div class="steps">
+                    <div class="step s1"><div class="node">Lint</div><span>static</span></div>
+                    <div class="step s2"><div class="node">Unit</div><span>tests</span></div>
+                    <div class="step s3"><div class="node">E2E</div><span>smoke</span></div>
+                    <div class="step s4"><div class="node">QA</div><span>sign-off</span></div>
+                  </div>
+                  <div class="chart"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+                </div>
+              </div>
+              <aside class="aside">
+                <h3>Latest runs</h3>
+                <div class="run"><div class="run-title">checkout.spec.ts</div><div class="run-meta">smoke · 2m 14s</div><div class="pass">✓ 12 passed</div></div>
+                <div class="run"><div class="run-title">roles.api.test.ts</div><div class="run-meta">contract · 48s</div><div class="pass">✓ 8 passed</div></div>
+                <div class="run"><div class="run-title">portal.e2e.cy.js</div><div class="run-meta">nightly · running</div><div class="pass" style="color:#60a5fa">◌ in progress</div></div>
+              </aside>
+            </div>
+          </div>
+        </div>
+        <div class="laptop-base"></div>
+      </div>
+    </div>
+    <div class="disclaimer">Illustrative SaaS + QA preview · placeholder case study</div>
+  </div>
+</body>
+</html>

@@ -8,18 +8,22 @@ type RevealProps = {
   className?: string;
   delay?: number;
   y?: number;
+  /** Render the animated wrapper as a list item so <li> stays a direct child of <ul>/<ol>. */
+  as?: "div" | "li";
 };
 
 /** Subtle in-view motion — content stays visible (opacity 1) for SSR, export, and no-JS. */
-export function Reveal({ children, className, delay = 0, y = 12 }: RevealProps) {
+export function Reveal({ children, className, delay = 0, y = 12, as = "div" }: RevealProps) {
   const reduce = useReducedMotion();
 
   if (reduce) {
-    return <div className={className}>{children}</div>;
+    return as === "li" ? <li className={className}>{children}</li> : <div className={className}>{children}</div>;
   }
 
+  const Tag = as === "li" ? motion.li : motion.div;
+
   return (
-    <motion.div
+    <Tag
       className={className}
       initial={{ opacity: 1, y: Math.min(y, 14) }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -27,6 +31,6 @@ export function Reveal({ children, className, delay = 0, y = 12 }: RevealProps) 
       transition={{ duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
-    </motion.div>
+    </Tag>
   );
 }

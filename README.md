@@ -101,7 +101,7 @@ Set `NEXT_PUBLIC_SITE_URL` at build time (default `https://digitechsolutionspk.c
 - WhatsApp number in `site-config.ts`
 - **Engagement models** (no public prices) in `lib/engagement-models.ts`
 - **Testimonials** in `lib/testimonials.ts` (TAAQ verified; others placeholder)
-- **Two case studies** in `lib/case-studies.ts` (TAAQ Solutions is real)
+- **Case studies** in `lib/case-studies.ts` (TAAQ Solutions is a live client; the other two are written as generic project case studies)
 - **Map embed** on Contact page
 - Domain purchase / DNS for `digitechsolutions.pk`
 

@@ -81,6 +81,7 @@ function TestimonialsCarousel() {
 
   useEffect(() => {
     if (paused || !ready) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = window.setInterval(goNext, AUTOPLAY_MS);
     return () => window.clearInterval(id);
   }, [paused, goNext, ready]);
@@ -123,7 +124,7 @@ function TestimonialsCarousel() {
       }}
     >
       <div className="flex items-stretch gap-2 sm:gap-4">
-        <CarouselNavButton label="Previous testimonial" onClick={goPrev}>
+        <CarouselNavButton label="Previous testimonial" onClick={goPrev} className="max-sm:hidden">
           <ChevronLeft className="h-5 w-5" aria-hidden />
         </CarouselNavButton>
 
@@ -132,7 +133,7 @@ function TestimonialsCarousel() {
           data-testid="testimonials-viewport"
         >
           <div
-            className="flex items-stretch transition-transform duration-300 ease-out motion-reduce:transition-none"
+            className="flex touch-pan-y items-stretch transition-transform duration-300 ease-out motion-reduce:transition-none"
             data-testid="testimonials-track"
             style={{
               width: `${trackWidthPercent}%`,
@@ -164,7 +165,7 @@ function TestimonialsCarousel() {
           </div>
         </div>
 
-        <CarouselNavButton label="Next testimonial" onClick={goNext}>
+        <CarouselNavButton label="Next testimonial" onClick={goNext} className="max-sm:hidden">
           <ChevronRight className="h-5 w-5" aria-hidden />
         </CarouselNavButton>
       </div>
@@ -173,20 +174,33 @@ function TestimonialsCarousel() {
         {primaryName ? `Showing testimonial from ${primaryName}${paused ? ", autoplay paused" : ""}` : ""}
       </p>
 
-      <div className="mt-6 flex justify-center gap-2" role="tablist" aria-label="Testimonial slides">
-        {Array.from({ length: dotCount }, (_, dot) => (
-          <button
-            key={dot}
-            type="button"
-            role="tab"
-            aria-selected={dot === index}
-            aria-label={`Go to slide ${dot + 1} of ${dotCount}`}
-            onClick={() => setIndex(dot)}
-            className={`h-2.5 rounded-full transition-all duration-300 ${
-              dot === index ? "w-8 bg-accent-500" : "w-2.5 bg-brand-300 hover:bg-accent-400"
-            }`}
-          />
-        ))}
+      <div className="mt-4 flex items-center justify-center gap-3 sm:mt-[1.0625rem] sm:-mb-[7px]">
+        {/* Phones: arrows sit beside the dots so the card can use the full width */}
+        <CarouselNavButton label="Previous testimonial" onClick={goPrev} className="sm:hidden">
+          <ChevronLeft className="h-5 w-5" aria-hidden />
+        </CarouselNavButton>
+        <div className="flex items-center justify-center" role="tablist" aria-label="Testimonial slides">
+          {Array.from({ length: dotCount }, (_, dot) => (
+            <button
+              key={dot}
+              type="button"
+              role="tab"
+              aria-selected={dot === index}
+              aria-label={`Go to slide ${dot + 1} of ${dotCount}`}
+              onClick={() => setIndex(dot)}
+              className="group flex h-6 items-center justify-center px-[7px]"
+            >
+              <span
+                className={`block h-2.5 rounded-full transition-all duration-300 ${
+                  dot === index ? "w-8 bg-accent-500" : "w-2.5 bg-brand-300 group-hover:bg-accent-400"
+                }`}
+              />
+            </button>
+          ))}
+        </div>
+        <CarouselNavButton label="Next testimonial" onClick={goNext} className="sm:hidden">
+          <ChevronRight className="h-5 w-5" aria-hidden />
+        </CarouselNavButton>
       </div>
     </div>
   );
@@ -196,17 +210,19 @@ function CarouselNavButton({
   children,
   label,
   onClick,
+  className = "",
 }: {
   children: ReactNode;
   label: string;
   onClick: () => void;
+  className?: string;
 }) {
   return (
     <button
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center self-center rounded-full border border-accent-300/50 bg-white text-accent-700 shadow-sm transition hover:border-accent-500 hover:bg-accent-50 hover:text-accent-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500 sm:h-11 sm:w-11"
+      className={`relative z-10 flex h-10 w-10 shrink-0 items-center justify-center self-center rounded-full border border-accent-300/50 bg-white text-accent-700 shadow-sm transition hover:border-accent-500 hover:bg-accent-50 hover:text-accent-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500 sm:h-11 sm:w-11 ${className}`}
     >
       {children}
     </button>
@@ -246,7 +262,7 @@ function TestimonialCard({
           {t.url ? (
             <a
               href={t.url}
-              className="mt-0.5 inline-block truncate text-xs font-semibold text-accent-600 hover:underline"
+              className="mt-0 -mb-1 inline-block truncate py-1 text-xs font-semibold text-accent-600 hover:underline"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -258,7 +274,7 @@ function TestimonialCard({
           <div className="relative flex h-9 w-16 shrink-0 items-center justify-end">
             <Image
               src={testimonialLogoSrc(t.logoFile)}
-              alt=""
+              alt={`${t.company} logo`}
               width={64}
               height={36}
               className="max-h-9 w-auto max-w-16 object-contain opacity-80 grayscale transition group-hover:grayscale-0"
@@ -272,7 +288,7 @@ function TestimonialCard({
 
 function TestimonialStars() {
   return (
-    <div className="mt-3 flex gap-0.5" aria-label="5 out of 5 stars">
+    <div className="mt-3 flex gap-0.5" role="img" aria-label="5 out of 5 stars">
       {Array.from({ length: 5 }).map((_, i) => (
         <Star key={i} className="h-4 w-4 fill-accent-400 text-accent-400" aria-hidden />
       ))}

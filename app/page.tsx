@@ -23,7 +23,7 @@ export const metadata = buildMetadata({
 });
 
 export default function HomePage() {
-  const featuredCase = caseStudies.find((c) => !c.isPlaceholder);
+  const featuredCase = caseStudies.find((c) => c.slug === "taaq-solutions");
 
   return (
     <>
