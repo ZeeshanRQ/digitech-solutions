@@ -1,5 +1,42 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
-  "outputDirectory": "out"
+  "outputDirectory": "out",
+  "redirects": [
+    {
+      "source": "/pricing",
+      "destination": "/how-we-work",
+      "permanent": true
+    },
+    {
+      "source": "/blog/website-essentials-lahore-2025",
+      "destination": "/blog/website-essentials-lahore-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/website-essentials-lahore-2025/",
+      "destination": "/blog/website-essentials-lahore-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/services/custom-web-apps-saas",
+      "destination": "/services/full-stack-web-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/custom-web-apps-saas/",
+      "destination": "/services/full-stack-web-development/",
+      "permanent": true
+    },
+    {
+      "source": "/services/api-backend-development",
+      "destination": "/services/full-stack-web-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/api-backend-development/",
+      "destination": "/services/full-stack-web-development/",
+      "permanent": true
+    }
+  ]
 }
