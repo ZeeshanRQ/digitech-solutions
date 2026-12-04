@@ -77,11 +77,6 @@ const iconById: Record<UtilitySocialId, ComponentType<{ className?: string }>> =
   tiktok: TikTokIcon,
 };
 
-export function UtilitySocialIcon({ id, className }: { id: UtilitySocialId; className?: string }) {
-  const Icon = iconById[id];
-  return <Icon className={className} />;
-}
-
 /** Slim dark utility strip above the main header — contact left, social right. */
 export function TopUtilityBar() {
   const socials = utilitySocialLinks();
@@ -113,6 +108,7 @@ export function TopUtilityBar() {
 
         <div className="flex shrink-0 items-center gap-0.5 overflow-x-auto sm:gap-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
           {socials.map((item) => {
+            const Icon = iconById[item.id];
             const hideOnMobile = item.priority > 3;
             return (
               <a
@@ -125,7 +121,7 @@ export function TopUtilityBar() {
                   hideOnMobile ? "hidden sm:inline-flex" : ""
                 }`}
               >
-                <UtilitySocialIcon id={item.id} className="h-4 w-4" />
+                <Icon className="h-4 w-4" />
               </a>
             );
           })}
