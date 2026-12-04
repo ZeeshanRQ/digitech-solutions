@@ -1,0 +1,169 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1280px; height: 800px; overflow: hidden; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+
+.canvas {
+  position: relative;
+  width: 1280px;
+  height: 800px;
+  overflow: hidden;
+  color: #e2e8f0;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--g1, #22d3ee) 0%, var(--g2, #2563eb) 42%, var(--g3, #0b1530) 100%);
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, black, transparent);
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+}
+.blob-1 { width: 420px; height: 420px; background: var(--blob-a, #22d3ee); top: -80px; left: -60px; }
+.blob-2 { width: 380px; height: 380px; background: var(--blob-b, #60a5fa); bottom: -120px; right: -40px; }
+.blob-3 { width: 280px; height: 280px; background: var(--blob-c, #a78bfa); top: 35%; right: 18%; opacity: 0.35; }
+
+.chip {
+  position: absolute;
+  top: 36px;
+  left: 40px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(12px);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+.chip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent, #22d3ee);
+  box-shadow: 0 0 12px var(--accent, #22d3ee);
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 40px;
+}
+
+/* Laptop shell */
+.laptop {
+  position: relative;
+  width: 920px;
+  transform: perspective(1400px) rotateY(-8deg) rotateX(4deg);
+  filter: drop-shadow(0 40px 80px rgba(0, 0, 0, 0.45));
+}
+.laptop-screen {
+  background: #0f172a;
+  border-radius: 16px 16px 0 0;
+  border: 3px solid #1e293b;
+  border-bottom: none;
+  padding: 14px 14px 0;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+.laptop-bar {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 12px;
+  padding-left: 4px;
+}
+.laptop-bar span { width: 11px; height: 11px; border-radius: 50%; }
+.laptop-bar .r { background: #f87171; }
+.laptop-bar .y { background: #fbbf24; }
+.laptop-bar .g { background: #34d399; }
+.laptop-ui {
+  border-radius: 10px 10px 0 0;
+  overflow: hidden;
+  background: #f8fafc;
+  min-height: var(--ui-h, 420px);
+}
+.laptop-base {
+  height: 18px;
+  background: linear-gradient(180deg, #cbd5e1, #94a3b8);
+  border-radius: 0 0 12px 12px;
+  margin: 0 40px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* Phone */
+.phone {
+  position: absolute;
+  width: 220px;
+  height: 440px;
+  border-radius: 32px;
+  background: linear-gradient(145deg, #1e293b, #0f172a);
+  border: 3px solid #334155;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  padding: 10px;
+  transform: perspective(1200px) rotateY(14deg) rotateX(-2deg);
+}
+.phone-notch {
+  width: 72px;
+  height: 22px;
+  background: #020617;
+  border-radius: 0 0 14px 14px;
+  margin: 0 auto 8px;
+}
+.phone-screen {
+  border-radius: 24px;
+  overflow: hidden;
+  height: calc(100% - 34px);
+  background: #fff;
+}
+
+.badge-pass {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #047857;
+  font-size: 11px;
+  font-weight: 700;
+}
+.badge-run {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+.disclaimer {
+  position: absolute;
+  bottom: 18px;
+  left: 40px;
+  font-size: 11px;
+  color: rgba(226, 232, 240, 0.65);
+  z-index: 5;
+}

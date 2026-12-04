@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="base.css" />
+  <style>
+    :root {
+      --g1: #34d399; --g2: #2563eb; --g3: #042f2e;
+      --blob-a: #34d399; --blob-b: #22d3ee; --blob-c: #059669;
+      --accent: #34d399;
+    }
+    .qa-ui { min-height: 420px; background: #0f172a; color: #e2e8f0; padding: 20px 22px; font-size: 12px; }
+    .qa-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .qa-top h2 { font-size: 15px; font-weight: 700; color: #f8fafc; }
+    .pills { display: flex; gap: 8px; }
+    .pill { padding: 6px 12px; border-radius: 999px; font-size: 10px; font-weight: 700; }
+    .pill-green { background: rgba(52, 211, 153, 0.2); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.4); }
+    .pill-blue { background: rgba(96, 165, 250, 0.2); color: #93c5fd; border: 1px solid rgba(96, 165, 250, 0.35); }
+    .grid-qa { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; }
+    .panel { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 14px; }
+    .panel h3 { font-size: 12px; color: #94a3b8; margin-bottom: 10px; font-weight: 600; }
+    .spec { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 10px; background: rgba(15,23,42,0.8); margin-bottom: 8px; border: 1px solid rgba(255,255,255,0.06); }
+    .spec-name { font-family: ui-monospace, monospace; font-size: 11px; color: #cbd5e1; }
+    .donut-row { display: flex; gap: 16px; align-items: center; }
+    .donut { width: 88px; height: 88px; border-radius: 50%; background: conic-gradient(#34d399 0 300deg, #1e293b 300deg); display: flex; align-items: center; justify-content: center; position: relative; }
+    .donut::after { content: ""; position: absolute; inset: 14px; border-radius: 50%; background: #0f172a; }
+    .donut span { position: relative; z-index: 1; font-weight: 800; color: #6ee7b7; font-size: 16px; }
+    .stats { flex: 1; }
+    .stats div { margin-bottom: 8px; font-size: 11px; color: #94a3b8; }
+    .stats strong { color: #f1f5f9; font-size: 13px; }
+    .spark { display: flex; align-items: flex-end; gap: 4px; height: 64px; margin-top: 8px; }
+    .spark i { flex: 1; background: linear-gradient(180deg, #34d399, #059669); border-radius: 3px 3px 0 0; opacity: 0.9; }
+    .spark i:nth-child(1){height:30%}.spark i:nth-child(2){height:55%}.spark i:nth-child(3){height:40%}
+    .spark i:nth-child(4){height:75%}.spark i:nth-child(5){height:60%}.spark i:nth-child(6){height:90%}
+    .roles { display: flex; gap: 6px; margin-top: 10px; }
+    .role { font-size: 9px; padding: 4px 8px; border-radius: 6px; background: #1e293b; color: #7dd3fc; border: 1px solid #334155; }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="bg"></div>
+    <div class="grid"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="chip"><span class="chip-dot"></span>Clinic platform · E2E automation</div>
+    <div class="stage">
+      <div class="laptop">
+        <div class="laptop-screen">
+          <div class="laptop-bar"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+          <div class="laptop-ui">
+            <div class="qa-ui">
+              <div class="qa-top">
+                <h2>Test report dashboard — illustrative</h2>
+                <div class="pills">
+                  <span class="pill pill-green">✓ 94% passed</span>
+                  <span class="pill pill-blue">Cypress · web</span>
+                </div>
+              </div>
+              <div class="roles">
+                <span class="role">Super Admin</span><span class="role">Clinic Admin</span><span class="role">Doctor</span>
+              </div>
+              <div class="grid-qa" style="margin-top:14px">
+                <div class="panel">
+                  <h3>Recent spec runs</h3>
+                  <div class="spec"><span class="spec-name">login.cy.js</span><span class="badge-pass">PASS</span></div>
+                  <div class="spec"><span class="spec-name">add-clinic.cy.js</span><span class="badge-pass">PASS</span></div>
+                  <div class="spec"><span class="spec-name">doctor-patients.cy.js</span><span class="badge-pass">PASS</span></div>
+                  <div class="spec"><span class="spec-name">otp-reset.cy.js</span><span class="badge-pass" style="background:#eff6ff;color:#1d4ed8">RUNNING</span></div>
+                </div>
+                <div class="panel">
+                  <h3>Run overview (mock)</h3>
+                  <div class="donut-row">
+                    <div class="donut"><span>47</span></div>
+                    <div class="stats">
+                      <div>Passed <strong>44</strong></div>
+                      <div>Failed <strong>1</strong></div>
+                      <div>Duration <strong>6m 02s</strong></div>
+                    </div>
+                  </div>
+                  <div class="spark"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="laptop-base"></div>
+      </div>
+    </div>
+    <div class="disclaimer">Illustrative QA dashboard · decorative metrics only</div>
+  </div>
+</body>
+</html>

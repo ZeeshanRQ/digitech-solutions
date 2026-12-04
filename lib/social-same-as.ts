@@ -1,5 +1,6 @@
 import { siteConfig } from "./site-config";
 
+/** Bare platform roots — not real business profiles. */
 export const SOCIAL_PLACEHOLDER_URLS = [
   "https://facebook.com/",
   "https://www.facebook.com/",
@@ -20,14 +21,13 @@ export const SOCIAL_PLACEHOLDER_URLS = [
 ] as const;
 
 export function isPlaceholderSocialUrl(url: string): boolean {
-  const normalizedUrl = url.trim().replace(/\/+$/, "").toLowerCase();
-  return !normalizedUrl || SOCIAL_PLACEHOLDER_URLS.some(
-    (placeholder) => placeholder.replace(/\/+$/, "").toLowerCase() === normalizedUrl,
-  );
+  const u = url.trim();
+  if (!u) return true;
+  return SOCIAL_PLACEHOLDER_URLS.some((p) => u === p);
 }
 
 /** Only include social profile URLs that are not bare placeholder roots. */
 export function getSameAsSocialUrls(): string[] {
-  const urls = (Object.values(siteConfig.social) as string[]).filter((url) => url.trim().length > 0);
-  return urls.filter((url) => !isPlaceholderSocialUrl(url));
+  const urls = (Object.values(siteConfig.social) as string[]).filter((u) => u.trim().length > 0);
+  return urls.filter((u) => !isPlaceholderSocialUrl(u));
 }

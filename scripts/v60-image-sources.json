@@ -1,0 +1,166 @@
+{
+  "cases/placeholder-retail.webp": {
+    "sourceId": "pexels-5632401-v60-case-retail",
+    "from": "v60-dedupe-all.mjs"
+  },
+  "cases/placeholder-saas.webp": {
+    "sourceId": "pexels-7375666",
+    "from": "v32-relevant-photos.mjs"
+  },
+  "cases/taaq-exhibition.webp": {
+    "sourceId": "photo-1540575467064-4a9524192710",
+    "from": "download-photos.sh"
+  },
+  "services/ai-chatbots.webp": {
+    "sourceId": "pexels-7688168-v60-card-chatbots",
+    "from": "v60-dedupe-all.mjs"
+  },
+  "services/ai-development-integration.webp": {
+    "sourceId": "pexels-16020785-v60-card-ai",
+    "from": "v60-dedupe-all.mjs"
+  },
+  "services/content-writing.webp": {
+    "sourceId": "pexels-8811478-v60-card-cw",
+    "from": "v60-dedupe-all.mjs"
+  },
+  "services/gohighlevel-crm.webp": {
+    "sourceId": "pexels-7414287-v60-card-ghl",
+    "from": "v60-dedupe-all.mjs"
+  },
+  "services/qa-automation.webp": {
+    "sourceId": "pexels-1181356-v60-card-qa",
+    "from": "v60-dedupe-all.mjs"
+  },
+  "services/seo.webp": {
+    "sourceId": "pexels-6476359-v60-card-seo",
+    "from": "v60-dedupe-all.mjs"
+  },
+  "services/social-media.webp": {
+    "sourceId": "pexels-7504643-v60-card-social",
+    "from": "v60-dedupe-all.mjs"
+  },
+  "news-fallback/seo-1.webp": {
+    "sourceId": "pexels-8294381-v60b-news-seo1",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/seo-2.webp": {
+    "sourceId": "pexels-5902954-v60b-news-seo2",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/seo-3.webp": {
+    "sourceId": "pexels-6197094-v60b-news-seo3",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/seo-4.webp": {
+    "sourceId": "pexels-6472375-v60b-news-seo4",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/seo-5.webp": {
+    "sourceId": "pexels-7567440-v60b-news-seo5",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/social-1.webp": {
+    "sourceId": "pexels-6195293-v60b-news-social1",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/social-2.webp": {
+    "sourceId": "pexels-6330648-v60b-news-social2",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/social-3.webp": {
+    "sourceId": "pexels-6347979-v60b-news-social3",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/social-4.webp": {
+    "sourceId": "pexels-6504485-v60b-news-social4",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/social-5.webp": {
+    "sourceId": "pexels-3197643-v60b-news-social5",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/google-1.webp": {
+    "sourceId": "pexels-8439090-v60b-news-google1",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/google-2.webp": {
+    "sourceId": "pexels-8439094-v60b-news-google2",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/google-3.webp": {
+    "sourceId": "pexels-8439098-v60b-news-google3",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/google-4.webp": {
+    "sourceId": "pexels-8439102-v60b-news-google4",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/google-5.webp": {
+    "sourceId": "pexels-669610-v60b-news-google5",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/ai-1.webp": {
+    "sourceId": "pexels-8439110-v60b-news-ai1",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/ai-2.webp": {
+    "sourceId": "pexels-8439114-v60b-news-ai2",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/ai-3.webp": {
+    "sourceId": "pexels-8439118-v60b-news-ai3",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/ai-4.webp": {
+    "sourceId": "pexels-8439122-v60b-news-ai4",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/ai-5.webp": {
+    "sourceId": "pexels-8439126-v60b-news-ai5",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/web-1.webp": {
+    "sourceId": "pexels-8439130-v60b-news-web1",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/web-2.webp": {
+    "sourceId": "pexels-8439134-v60b-news-web2",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/web-3.webp": {
+    "sourceId": "pexels-1181676-v60b-news-web3",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/web-4.webp": {
+    "sourceId": "pexels-1181310-v60b-news-web4",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/web-5.webp": {
+    "sourceId": "pexels-12899188-v60b-news-web5",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/marketing-1.webp": {
+    "sourceId": "pexels-8439158-v60b-news-marketing1",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/marketing-2.webp": {
+    "sourceId": "pexels-8439162-v60b-news-marketing2",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/marketing-3.webp": {
+    "sourceId": "pexels-8439166-v60b-news-marketing3",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/marketing-4.webp": {
+    "sourceId": "pexels-5902955-v60b-news-marketing4",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "news-fallback/marketing-5.webp": {
+    "sourceId": "pexels-5902956-v60b-news-marketing5",
+    "from": "v60-fix-remaining.mjs"
+  },
+  "testimonials/imran-adnan-fallback.webp": {
+    "sourceId": "generated-initials-v60b",
+    "from": "v60-fix-remaining.mjs"
+  }
+}

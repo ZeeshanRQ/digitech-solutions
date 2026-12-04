@@ -1,11 +1,10 @@
-import { CaseStudyPsrCard } from "@/components/case-study-psr-card";
 import { caseStudies } from "@/lib/case-studies";
+import { CaseStudyPsrCard } from "@/components/case-study-psr-card";
 
-/** Additional case studies on /portfolio (everything except the featured case). */
+/** Additional case studies on /portfolio (everything except the featured TAAQ study). */
 export function PortfolioMoreCases() {
-  const studies = caseStudies.filter((study) => study.slug !== "taaq-solutions");
+  const studies = caseStudies.filter((c) => c.slug !== "taaq-solutions");
   if (studies.length === 0) return null;
-
   return (
     <section className="border-b border-brand-100">
       <div className="section-pad mx-auto max-w-6xl">
@@ -14,8 +13,8 @@ export function PortfolioMoreCases() {
           Marketing and software projects we can run for you
         </h2>
         <ul className="mt-8 grid gap-6 md:grid-cols-2">
-          {studies.map((study) => (
-            <CaseStudyPsrCard key={study.slug} study={study} />
+          {studies.map((s) => (
+            <CaseStudyPsrCard key={s.slug} study={s} />
           ))}
         </ul>
       </div>

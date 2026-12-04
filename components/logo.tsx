@@ -10,7 +10,7 @@ type LogoProps = {
 export function Logo({ className = "", variant = "default" }: LogoProps) {
   const onDark = variant === "onDark";
   return (
-    <Link href="/" className={`flex items-center gap-2.5 group ${className}`} aria-label="Digitech Solutions home">
+    <Link href="/" className={`flex items-center gap-2.5 group ${className}`}>
       <BrandMark size={36} />
       <span className="flex flex-col leading-tight">
         <span

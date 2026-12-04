@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="base.css" />
+  <style>
+    :root {
+      --g1: #a78bfa; --g2: #2563eb; --g3: #1e1b4b;
+      --blob-a: #c4b5fd; --blob-b: #22d3ee; --blob-c: #6366f1;
+      --accent: #a78bfa;
+    }
+    .layout { position: relative; width: 1000px; height: 520px; }
+    .laptop { position: absolute; left: 40px; top: 20px; width: 720px; transform: perspective(1400px) rotateY(-6deg) rotateX(3deg); filter: drop-shadow(0 40px 70px rgba(0,0,0,0.5)); }
+    .phone { position: absolute; right: 60px; top: 80px; z-index: 10; }
+    .dash-mini { min-height: 380px; background: #0f172a; color: #e2e8f0; padding: 16px 18px; font-size: 11px; }
+    .dash-mini h3 { font-size: 13px; color: #f8fafc; margin-bottom: 12px; }
+    .row-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .mini-stat { background: rgba(255,255,255,0.05); border-radius: 10px; padding: 10px; border: 1px solid rgba(255,255,255,0.08); }
+    .mini-stat label { font-size: 9px; color: #94a3b8; }
+    .mini-stat strong { display: block; color: #6ee7b7; font-size: 16px; margin-top: 4px; }
+    .app-ui { padding: 16px; background: linear-gradient(180deg, #ecfeff, #fff); min-height: 100%; height: 100%; color: #0f172a; box-sizing: border-box; display: flex; flex-direction: column; }
+    .app-ui .screen-fill { flex: 1 1 auto; min-height: 180px; background: linear-gradient(180deg, #fff, #fff); }
+    .app-ui h4 { font-size: 14px; font-weight: 700; margin-bottom: 12px; }
+    .otp { display: flex; gap: 6px; margin: 14px 0; }
+    .otp span { width: 36px; height: 44px; border-radius: 10px; background: #fff; border: 2px solid #22d3ee; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #0e7490; box-shadow: 0 4px 12px rgba(34,211,238,0.25); }
+    .btn-app { margin-top: 16px; padding: 12px; border-radius: 12px; background: linear-gradient(135deg, #22d3ee, #2563eb); color: #fff; text-align: center; font-weight: 700; font-size: 12px; }
+    .spec-list div { display: flex; justify-content: space-between; padding: 8px 10px; border-radius: 8px; background: rgba(255,255,255,0.04); margin-bottom: 6px; font-family: monospace; font-size: 10px; }
+    .tag-appium { display: inline-block; margin-top: 10px; padding: 5px 10px; border-radius: 8px; background: rgba(167, 139, 250, 0.2); color: #ddd6fe; font-size: 10px; font-weight: 700; border: 1px solid rgba(167,139,250,0.35); }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="bg"></div>
+    <div class="grid"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="chip"><span class="chip-dot"></span>Patient app · Mobile automation</div>
+    <div class="stage">
+      <div class="layout">
+        <div class="laptop">
+          <div class="laptop-screen">
+            <div class="laptop-bar"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+            <div class="laptop-ui" style="--ui-h:380px">
+              <div class="dash-mini">
+                <h3>Appium run console — illustrative</h3>
+                <div class="row-stats">
+                  <div class="mini-stat"><label>Specs (mock)</label><strong>12</strong></div>
+                  <div class="mini-stat"><label>Passed (mock)</label><strong>11</strong></div>
+                  <div class="mini-stat"><label>OTP helper</label><strong style="color:#93c5fd">IMAP</strong></div>
+                </div>
+                <div class="spec-list">
+                  <div><span>Completeauthflow.js</span><span class="badge-pass">PASS</span></div>
+                  <div><span>Profile.js</span><span class="badge-pass">PASS</span></div>
+                  <div><span>VCtests.js</span><span class="badge-pass">PASS</span></div>
+                </div>
+                <span class="tag-appium">WebdriverIO · UiAutomator2</span>
+              </div>
+            </div>
+          </div>
+          <div class="laptop-base"></div>
+        </div>
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="app-ui">
+              <h4>Verify login code</h4>
+              <p style="font-size:11px;color:#64748b">Patient flow · illustrative screen</p>
+              <div class="otp"><span>4</span><span>8</span><span>2</span><span>•</span></div>
+              <div class="btn-app">Continue</div>
+              <div class="screen-fill" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="disclaimer">Illustrative mobile QA preview · decorative UI only</div>
+  </div>
+</body>
+</html>

@@ -67,6 +67,14 @@ function TikTokIcon({ className }: { className?: string }) {
   );
 }
 
+function PinterestIcon({ className }: { className?: string }) {
+  return (
+    <SocialIcon className={className}>
+      <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z" />
+    </SocialIcon>
+  );
+}
+
 const iconById: Record<UtilitySocialId, ComponentType<{ className?: string }>> = {
   whatsapp: WhatsAppIcon,
   facebook: FacebookIcon,
@@ -75,12 +83,8 @@ const iconById: Record<UtilitySocialId, ComponentType<{ className?: string }>> =
   x: XIcon,
   youtube: YouTubeIcon,
   tiktok: TikTokIcon,
+  pinterest: PinterestIcon,
 };
-
-export function UtilitySocialIcon({ id, className }: { id: UtilitySocialId; className?: string }) {
-  const Icon = iconById[id];
-  return <Icon className={className} />;
-}
 
 /** Slim dark utility strip above the main header — contact left, social right. */
 export function TopUtilityBar() {
@@ -88,44 +92,43 @@ export function TopUtilityBar() {
   const { contact } = siteConfig;
 
   return (
-    <div className="border-b border-brand-800/60 bg-brand-950 text-xs text-brand-100">
+    <div className="overflow-x-hidden border-b border-brand-800/60 bg-brand-950 text-xs text-brand-100">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2 sm:gap-4 sm:px-6">
-        <div className="flex min-w-0 flex-1 items-center gap-3 overflow-x-auto sm:gap-5 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto sm:gap-5 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
           <a
             href={contact.phoneHref}
-            className="inline-flex shrink-0 items-center gap-1.5 text-brand-100 transition-colors hover:text-accent-300"
+            aria-label={`Call ${contact.phone}`}
+            className="inline-flex shrink-0 items-center gap-1.5 py-1.5 max-sm:px-2 text-brand-100 transition-colors hover:text-accent-300"
           >
             <Phone className="h-3.5 w-3.5 shrink-0 text-accent-400" aria-hidden />
-            <span className="whitespace-nowrap font-medium">{contact.phone}</span>
+            <span className="sr-only whitespace-nowrap font-medium sm:not-sr-only">{contact.phone}</span>
           </a>
           <a
             href={`mailto:${contact.email}`}
-            className="inline-flex shrink-0 items-center gap-1.5 text-brand-100 transition-colors hover:text-accent-300"
+            className="inline-flex shrink-0 items-center gap-1.5 py-1.5 max-sm:px-2 text-brand-100 transition-colors hover:text-accent-300"
           >
             <Mail className="h-3.5 w-3.5 shrink-0 text-accent-400" aria-hidden />
             <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">{contact.email}</span>
           </a>
-          <span className="hidden shrink-0 items-center gap-1.5 text-brand-200 md:inline-flex">
+          <span className="hidden shrink-0 items-center gap-1.5 text-brand-200 lg:inline-flex">
             <MapPin className="h-3.5 w-3.5 shrink-0 text-accent-400" aria-hidden />
-            <span className="whitespace-nowrap">{contact.address.full}</span>
+            <span className="whitespace-nowrap">{contact.address.short}</span>
           </span>
         </div>
 
-        <div className="flex shrink-0 items-center gap-0.5 overflow-x-auto sm:gap-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex shrink-0 items-center gap-0 overflow-x-auto sm:gap-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
           {socials.map((item) => {
-            const hideOnMobile = item.priority > 3;
+            const Icon = iconById[item.id];
             return (
               <a
                 key={item.id}
                 href={item.href}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener"
                 aria-label={item.label}
-                className={`inline-flex h-8 w-8 items-center justify-center rounded-md text-brand-200 transition-colors hover:bg-brand-900 hover:text-accent-300 ${
-                  hideOnMobile ? "hidden sm:inline-flex" : ""
-                }`}
+                className="inline-flex h-7 w-7 items-center justify-center rounded-md text-brand-200 transition-colors hover:bg-brand-900 hover:text-accent-300 sm:h-8 sm:w-8"
               >
-                <UtilitySocialIcon id={item.id} className="h-4 w-4" />
+                <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               </a>
             );
           })}

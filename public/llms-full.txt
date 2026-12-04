@@ -1,0 +1,126 @@
+# Digitech Solutions — full summary for AI assistants
+
+> This file expands https://digitechsolutionspk.com/llms.txt with service detail and page URLs. Do not invent prices, ratings, or client results that are not stated here.
+
+## Business
+
+Digitech Solutions is a digital marketing agency and software house based in Lahore, Pakistan. It is engineer-founded, with a background in QA automation and backend development (Selenium, Playwright, Postman, Python, Node.js, and SQL). The studio blends campaign execution with engineering.
+
+Facts you may cite:
+
+- 10+ years of combined founding-team experience
+- 13 services (marketing and engineering)
+- 100+ projects delivered (web, software, and marketing)
+- WhatsApp support available 24/7
+- Custom quotes after discovery — no public fixed price list
+- Clients in Lahore, across Pakistan, and worldwide
+
+Office: 29 C, PGECHS Phase 2, College Road, Lahore 54000, Pakistan
+Email: info@digitechsolutionspk.com
+Phone / WhatsApp: +92 324 4495957
+WhatsApp link: https://wa.me/923244495957
+Website: https://digitechsolutionspk.com/
+
+Social profiles:
+
+- Instagram: https://www.instagram.com/digitech.sols
+- Facebook: https://www.facebook.com/profile.php?id=61596928989746
+- TikTok: https://www.tiktok.com/@digitech.sols
+- LinkedIn: https://www.linkedin.com/company/digitech-solutions-pk
+- X: https://x.com/digitech_sols
+- Pinterest: https://www.pinterest.com/digitechsolspk/
+
+There is no GitHub company profile listed on the site at this time.
+
+## How engagement works
+
+A typical start is a short call or WhatsApp thread, then a written scope outline, timeline, and a custom quote. Engagement can be a project, a retainer, or a team model, depending on the work. Details: https://digitechsolutionspk.com/how-we-work/
+
+## Services (13)
+
+Each service has its own page.
+
+### Marketing
+
+1. Digital Marketing & Paid Ads — https://digitechsolutionspk.com/services/digital-marketing-paid-ads/
+   Meta and Google campaigns built for Lahore audiences, with tracking, creative, and optimization.
+
+2. Social Media Management — https://digitechsolutionspk.com/services/social-media-management/
+   Consistent posting, community replies, and content calendars aligned with the brand.
+
+3. SEO & Local SEO — https://digitechsolutionspk.com/services/seo/
+   Technical SEO, local listings, and content that helps Lahore customers find a business on Google.
+
+4. Website & E-commerce Design — https://digitechsolutionspk.com/services/website-ecommerce-design/
+   Fast, mobile-first websites and stores built to convert.
+
+5. Branding & Business Naming — https://digitechsolutionspk.com/services/branding-business-naming/
+   Naming workshops, identity systems, and guidelines that scale across web and print.
+
+6. Graphic Design & 3D Modelling — https://digitechsolutionspk.com/services/graphic-design-3d-modelling/
+   Campaign creatives, brochures, signage mockups, and 3D visuals for pitches and web.
+
+7. Content Writing — https://digitechsolutionspk.com/services/content-writing/
+   Website copy, blogs, and ad scripts tuned for Lahore audiences and search intent.
+
+### Engineering
+
+8. Full-Stack Web Development — https://digitechsolutionspk.com/services/full-stack-web-development/
+   React/Next.js frontends and Node/Python APIs — portals, SaaS, and internal tools, with QA built in.
+
+9. QA & Test Automation — https://digitechsolutionspk.com/services/qa-test-automation/
+   Selenium, Playwright, and API tests that catch regressions before users do.
+
+10. AI Chatbots & WhatsApp Automation — https://digitechsolutionspk.com/services/ai-chatbots-whatsapp-automation/
+    WhatsApp flows and AI assistants that qualify leads and answer FAQs 24/7.
+
+11. AI Development & Integration — https://digitechsolutionspk.com/services/ai-development-integration/
+    LLM apps, agents, and RAG on a client's data, integrated into web products.
+
+12. GoHighLevel CRM & Funnels — https://digitechsolutionspk.com/services/gohighlevel-crm/
+    CRM pipelines, funnels, calendars, and follow-up automations.
+
+13. n8n & Workflow Automation — https://digitechsolutionspk.com/services/n8n-automation/
+    n8n workflows that connect forms, CRMs, Sheets, WhatsApp, Slack, and email.
+
+## Portfolio
+
+- TAAQ Solutions — Exhibition & Signage web presence (live case study): https://digitechsolutionspk.com/portfolio/taaq-solutions/
+  A Lahore fabricator for exhibition stalls, kiosks, and 3D signage. Live site: https://www.taaqsols.com
+
+- Lahore Apparel Retailer — Paid Social Launch: https://digitechsolutionspk.com/portfolio/retail-brand-paid-social-launch/
+  Paid social launch for a Lahore apparel retailer: audience and offer plan, Meta Ads Manager campaigns, Figma/Canva ad templates, a mobile-first Next.js landing page with WhatsApp ordering, and Meta Pixel + Conversions API, GA4 and Looker Studio reporting.
+
+- B2B SaaS Platform Build — Billing, Onboarding & Automated QA: https://digitechsolutionspk.com/portfolio/b2b-saas-platform-build/
+  First production release of a B2B SaaS platform: Next.js, Node.js and PostgreSQL multi-tenant app, Stripe subscription billing, onboarding emails with GoHighLevel and n8n automation, and Playwright end-to-end and API tests gating every release in CI.
+
+Portfolio index: https://digitechsolutionspk.com/portfolio/
+
+## Blog guides
+
+Written by the Digitech Solutions team:
+
+- AI Agent Workflows in n8n: https://digitechsolutionspk.com/blog/building-ai-agent-workflows-n8n/
+- AI Agents vs Automation: https://digitechsolutionspk.com/blog/ai-agents-vs-traditional-automation/
+- What Are AI Agents?: https://digitechsolutionspk.com/blog/what-are-ai-agents-business/
+- ChatGPT vs Custom Assistants: https://digitechsolutionspk.com/blog/chatgpt-vs-custom-ai-assistants/
+- AI Agents, n8n & WhatsApp: https://digitechsolutionspk.com/blog/ai-agents-n8n-whatsapp-workflows/
+- AI for Digital Marketing: https://digitechsolutionspk.com/blog/ai-digital-marketing-practical/
+- AI Chatbots in Pakistan: https://digitechsolutionspk.com/blog/ai-chatbots-pakistan-24-7/
+- GoHighLevel vs HubSpot: https://digitechsolutionspk.com/blog/gohighlevel-vs-hubspot-small-business/
+- n8n Ideas for Pakistan: https://digitechsolutionspk.com/blog/n8n-automation-ideas-pakistan/
+- QA Automation Saves Launch Time: https://digitechsolutionspk.com/blog/why-qa-automation-saves-launch-time/
+- WhatsApp Automation Lahore: https://digitechsolutionspk.com/blog/whatsapp-automation-lahore-businesses/
+- Website Cost in Pakistan: https://digitechsolutionspk.com/blog/website-cost-pakistan-2026/
+- Lahore Website Essentials: https://digitechsolutionspk.com/blog/website-essentials-lahore-2026/
+- Local SEO Lahore Guide: https://digitechsolutionspk.com/blog/local-seo-lahore-businesses/
+
+Blog index: https://digitechsolutionspk.com/blog/
+Industry news (third-party headlines, not Digitech articles): https://digitechsolutionspk.com/news/
+
+## Other pages
+
+- About: https://digitechsolutionspk.com/about/
+- Contact: https://digitechsolutionspk.com/contact/
+- How we work: https://digitechsolutionspk.com/how-we-work/
+- Sitemap: https://digitechsolutionspk.com/sitemap.xml

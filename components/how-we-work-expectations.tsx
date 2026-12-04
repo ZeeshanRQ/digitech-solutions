@@ -21,8 +21,8 @@ export function HowWeWorkExpectations() {
           {howWeWorkExpectations.map((item, i) => {
             const Icon = icons[i] ?? Eye;
             return (
-              <Reveal key={item.title} delay={i * 0.04}>
-                <li>
+              <Reveal as="li" key={item.title} delay={i * 0.04}>
+                
                   <GlassCard className="flex h-full gap-4 p-6 !bg-white/95">
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-500/15 text-accent-700">
                       <Icon className="h-5 w-5" aria-hidden />
@@ -32,7 +32,7 @@ export function HowWeWorkExpectations() {
                       <p className="mt-1 text-sm leading-relaxed text-brand-600">{item.description}</p>
                     </div>
                   </GlassCard>
-                </li>
+                
               </Reveal>
             );
           })}

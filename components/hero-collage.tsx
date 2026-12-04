@@ -10,10 +10,11 @@ import {
   heroFeaturedTestimonial,
 } from "@/lib/testimonials";
 import { HeroCurves } from "./decor/hero-curves";
+import { MobileCollageStrip } from "./mobile-collage-strip";
 
 /** Locked bento height so collage + cards fit above fold at 1280×800 */
 const BENTO_HEIGHT =
-  "h-[16.5rem] min-h-[16.5rem] lg:h-[17rem] lg:min-h-[17rem] xl:h-[18.5rem] xl:min-h-[18.5rem] 2xl:h-[20rem] 2xl:min-h-[20rem]";
+  "lg:h-[17rem] lg:min-h-[17rem] xl:h-[18.5rem] xl:min-h-[18.5rem] 2xl:h-[20rem] 2xl:min-h-[20rem]";
 
 export function HeroCollage() {
   const reduce = useReducedMotion();
@@ -27,13 +28,13 @@ export function HeroCollage() {
       <div className={`relative mx-auto w-full ${BENTO_HEIGHT} lg:max-w-none`}>
         <HeroCurves className="absolute inset-0 z-0 opacity-75" />
 
-        <ul className="relative z-10 flex h-full gap-3 overflow-x-auto pb-2 snap-x snap-mandatory lg:hidden">
+        <MobileCollageStrip animate={animate}>
           {heroCollageTiles.map((tile) => (
-            <li key={tile.id} className="aspect-[4/5] h-full w-[38%] shrink-0 snap-center sm:w-[32%]">
+            <li key={tile.id} className="aspect-[4/5] h-full shrink-0">
               <CollageTile tile={tile} animate={false} priority={tile.id === "boardroom"} mobile />
             </li>
           ))}
-        </ul>
+        </MobileCollageStrip>
 
         <div className={`relative z-10 hidden lg:block ${BENTO_HEIGHT}`}>
           <ul
@@ -72,14 +73,14 @@ export function HeroCollage() {
 
 function MobileGlassCards() {
   return (
-    <div className="mt-2 flex flex-wrap gap-2 lg:hidden">
+    <div className="relative z-10 mt-3 grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-stretch lg:hidden">
       <HeroTestimonialCard compact />
       <HeroKpiCard />
     </div>
   );
 }
 
-function CollageTile({
+export function CollageTile({
   tile,
   animate,
   floatDelay = 0,
@@ -105,7 +106,7 @@ function CollageTile({
         src={tile.src}
         alt={tile.alt}
         fill
-        sizes={mobile ? "38vw" : "(min-width: 1024px) 200px, 30vw"}
+        sizes={mobile ? "220px" : "(min-width: 1024px) 200px, 30vw"}
         priority={priority}
         loading={priority ? undefined : "lazy"}
         className="object-cover"

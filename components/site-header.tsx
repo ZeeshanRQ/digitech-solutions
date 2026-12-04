@@ -6,6 +6,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { Logo } from "./logo";
 import { CtaButton } from "./cta-button";
+import { WhatsAppIcon } from "./whatsapp-icon";
+import { whatsappUrl } from "@/lib/site-config";
 import { services } from "@/lib/services";
 import { serviceIconBySlug } from "@/lib/service-icons";
 
@@ -61,6 +63,40 @@ function NavItem({
   );
 }
 
+const mobileRowBase =
+  "flex min-h-12 w-full items-center justify-between rounded-xl px-4 text-left text-base font-semibold transition-colors";
+
+function mobileRowClass(active: boolean) {
+  return `${mobileRowBase} ${navFocusClass} ${
+    active
+      ? "bg-accent-500/10 text-accent-600 shadow-[inset_3px_0_0_var(--color-accent-500)]"
+      : "text-brand-800 hover:bg-brand-50"
+  }`;
+}
+
+function MobileNavLink({
+  href,
+  label,
+  active,
+  onClick,
+}: {
+  href: string;
+  label: string;
+  active: boolean;
+  onClick?: () => void;
+}) {
+  return (
+    <Link
+      href={href}
+      onClick={onClick}
+      className={mobileRowClass(active)}
+      aria-current={active ? "page" : undefined}
+    >
+      {label}
+    </Link>
+  );
+}
+
 function ServicesMegaMenu({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="grid gap-6 p-6 sm:grid-cols-2 sm:p-8">
@@ -83,7 +119,7 @@ function ServicesMegaMenu({ onNavigate }: { onNavigate?: () => void }) {
                     <span className="block text-sm font-semibold text-brand-900 group-hover:text-accent-700">
                       {s.title}
                     </span>
-                    <span className="mt-0.5 line-clamp-1 text-xs text-brand-600">{s.shortDescription}</span>
+                    <span className="mt-0.5 block text-xs leading-snug text-brand-600">{s.menuTagline}</span>
                   </span>
                 </Link>
               </li>
@@ -110,7 +146,7 @@ function ServicesMegaMenu({ onNavigate }: { onNavigate?: () => void }) {
                     <span className="block text-sm font-semibold text-brand-900 group-hover:text-accent-700">
                       {s.title}
                     </span>
-                    <span className="mt-0.5 line-clamp-1 text-xs text-brand-600">{s.shortDescription}</span>
+                    <span className="mt-0.5 block text-xs leading-snug text-brand-600">{s.menuTagline}</span>
                   </span>
                 </Link>
               </li>
@@ -122,7 +158,7 @@ function ServicesMegaMenu({ onNavigate }: { onNavigate?: () => void }) {
         <Link
           href="/services"
           onClick={onNavigate}
-          className="inline-flex text-sm font-bold text-accent-600 hover:underline"
+          className="-my-2 inline-flex py-2 text-sm font-bold text-accent-600 hover:underline"
         >
           View all services →
         </Link>
@@ -153,8 +189,10 @@ export function SiteHeader() {
     if (mobileOpen) {
       const prev = document.body.style.overflow;
       document.body.style.overflow = "hidden";
+      document.body.dataset.menuOpen = "true";
       return () => {
         document.body.style.overflow = prev;
+        delete document.body.dataset.menuOpen;
       };
     }
   }, [mobileOpen]);
@@ -271,50 +309,69 @@ export function SiteHeader() {
               <span className="text-sm font-bold text-brand-900">Menu</span>
               <button
                 type="button"
-                className="rounded-lg p-2 text-brand-800 hover:bg-brand-50"
+                className="rounded-lg p-3 text-brand-800 hover:bg-brand-50 -m-1"
+                aria-label="Close menu"
                 onClick={() => setMobileOpen(false)}
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <nav className="flex-1 overflow-y-auto px-3 py-4" aria-label="Mobile">
-              <NavItem href="/" label="Home" active={pathname === "/"} onClick={() => setMobileOpen(false)} />
-
-              <div className="mt-1">
-                <button
-                  type="button"
-                  className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm font-semibold ${navFocusClass} ${
-                    servicesActive ? "text-accent-600" : "text-brand-800"
-                  }`}
-                  aria-expanded={servicesOpen}
-                  onClick={() => setServicesOpen((v) => !v)}
-                >
-                  Services
-                  <ChevronDown className={`h-4 w-4 transition-transform ${servicesOpen ? "rotate-180" : ""}`} />
-                </button>
-                {servicesOpen ? (
-                  <div className="mt-1 max-h-[50vh] overflow-y-auto rounded-xl border border-brand-100 bg-brand-50/50">
-                    <ServicesMegaMenu onNavigate={() => setMobileOpen(false)} />
-                  </div>
-                ) : null}
-              </div>
-
-              {primaryNav
-                .filter((l) => l.href !== "/")
-                .map((link) => (
-                  <div key={link.href} className="mt-1">
-                    <NavItem
-                      href={link.href}
-                      label={link.label}
-                      active={link.match(pathname)}
-                      onClick={() => setMobileOpen(false)}
+            <nav className="flex-1 overflow-y-auto px-3 py-3" aria-label="Mobile">
+              <ul className="flex flex-col gap-1">
+                <li>
+                  <MobileNavLink
+                    href="/"
+                    label="Home"
+                    active={pathname === "/"}
+                    onClick={() => setMobileOpen(false)}
+                  />
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    className={mobileRowClass(servicesActive)}
+                    aria-expanded={servicesOpen}
+                    onClick={() => setServicesOpen((v) => !v)}
+                  >
+                    Services
+                    <ChevronDown
+                      className={`h-5 w-5 shrink-0 transition-transform ${servicesOpen ? "rotate-180" : ""}`}
+                      aria-hidden
                     />
-                  </div>
-                ))}
+                  </button>
+                  {servicesOpen ? (
+                    <div className="mt-1 max-h-[50vh] overflow-y-auto rounded-xl border border-brand-100 bg-brand-50/50">
+                      <ServicesMegaMenu onNavigate={() => setMobileOpen(false)} />
+                    </div>
+                  ) : null}
+                </li>
+                {primaryNav
+                  .filter((l) => l.href !== "/")
+                  .map((link) => (
+                    <li key={link.href}>
+                      <MobileNavLink
+                        href={link.href}
+                        label={link.label}
+                        active={link.match(pathname)}
+                        onClick={() => setMobileOpen(false)}
+                      />
+                    </li>
+                  ))}
+              </ul>
             </nav>
-            <div className="border-t border-brand-100 p-4 space-y-2">
-              <CtaButton className="w-full" />
-              <CtaButton variant="whatsapp" className="w-full" />
+            <div className="space-y-2 border-t border-brand-100 p-4">
+              <CtaButton href="/contact" className="w-full">
+                Get a free quote
+              </CtaButton>
+              <a
+                href={whatsappUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 text-sm font-bold tracking-tight text-[#0b3d2e] transition-colors hover:bg-[#1fb855] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
+              >
+                <WhatsAppIcon className="h-5 w-5" />
+                Chat on WhatsApp
+              </a>
             </div>
           </div>
         </div>

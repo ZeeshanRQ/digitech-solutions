@@ -1,0 +1,75 @@
+{
+  "portfolio/taaq-solutions/cover.webp": {
+    "sourceId": "portfolio-taaq-live-site-v52",
+    "kind": "screenshot",
+    "sourceUrl": "https://www.taaqsols.com/"
+  },
+  "portfolio/ask-my-documents/cover.webp": {
+    "sourceId": "portfolio-ask-my-documents-photo-mockup-v59",
+    "kind": "preview",
+    "renderer": "photo-composite-v59",
+    "stockPhoto": "pexels-1181244-v58-ask",
+    "stockCredit": "Pexels — laptop at café table, warm indoor light",
+    "stockLicense": "Pexels License",
+    "stockUrl": "https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg"
+  },
+  "portfolio/eyecarex-test-automation/cover.webp": {
+    "sourceId": "portfolio-eyecarex-test-automation-photo-mockup-v59",
+    "kind": "preview",
+    "renderer": "photo-composite-v59",
+    "stockPhoto": "photo-1581092160562-v62-eyecarex",
+    "stockCredit": "Unsplash — engineer at test workstation",
+    "stockLicense": "Unsplash License",
+    "stockUrl": "https://images.unsplash.com/photo-1581092160562-40aa08e78837"
+  },
+  "portfolio/eyecare-x-mobile/cover.webp": {
+    "sourceId": "portfolio-eyecare-x-mobile-photo-mockup-v59",
+    "kind": "preview",
+    "renderer": "photo-composite-v59",
+    "stockPhoto": "pexels-699122-v59-mobile",
+    "stockCredit": "Pexels — smartphone on desk, blank bright screen for mockup",
+    "stockLicense": "Pexels License",
+    "stockUrl": "https://images.pexels.com/photos/699122/pexels-photo-699122.jpeg"
+  },
+  "portfolio/smart-printers-website/cover.webp": {
+    "sourceId": "portfolio-smart-printers-readme-home-v52",
+    "kind": "screenshot",
+    "note": "Cropped from project README homepage capture"
+  },
+  "portfolio/retail-brand-paid-social-launch/cover.webp": {
+    "sourceId": "portfolio-retail-paid-social-cover-v70",
+    "kind": "ai-generated",
+    "description": "marketing team + campaign dashboards",
+    "license": "Original AI-generated artwork created for Digitech Solutions"
+  },
+  "portfolio/retail-brand-paid-social-launch/creative.webp": {
+    "sourceId": "portfolio-retail-paid-social-creative-v70",
+    "kind": "ai-generated",
+    "description": "ad creative design desk",
+    "license": "Original AI-generated artwork created for Digitech Solutions"
+  },
+  "portfolio/retail-brand-paid-social-launch/tracking.webp": {
+    "sourceId": "portfolio-retail-paid-social-tracking-v70",
+    "kind": "ai-generated",
+    "description": "analytics reporting + tracking plan",
+    "license": "Original AI-generated artwork created for Digitech Solutions"
+  },
+  "portfolio/b2b-saas-platform-build/cover.webp": {
+    "sourceId": "portfolio-b2b-saas-cover-v70",
+    "kind": "ai-generated",
+    "description": "developers at dual monitors",
+    "license": "Original AI-generated artwork created for Digitech Solutions"
+  },
+  "portfolio/b2b-saas-platform-build/planning.webp": {
+    "sourceId": "portfolio-b2b-saas-planning-v70",
+    "kind": "ai-generated",
+    "description": "architecture whiteboard session",
+    "license": "Original AI-generated artwork created for Digitech Solutions"
+  },
+  "portfolio/b2b-saas-platform-build/pipeline.webp": {
+    "sourceId": "portfolio-b2b-saas-pipeline-v70",
+    "kind": "ai-generated",
+    "description": "CI test pipeline",
+    "license": "Original AI-generated artwork created for Digitech Solutions"
+  }
+}

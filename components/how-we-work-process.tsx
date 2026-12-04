@@ -15,8 +15,8 @@ export function HowWeWorkProcess() {
       </Reveal>
       <ol className="relative mt-12 grid gap-8 lg:grid-cols-5">
         {howWeWorkProcess.map((step, i) => (
-          <Reveal key={step.step} delay={i * 0.04}>
-            <li className="relative flex flex-col lg:items-center lg:text-center">
+          <Reveal as="li" key={step.step} delay={i * 0.04} className="relative flex flex-col lg:items-center lg:text-center">
+            
               {i < howWeWorkProcess.length - 1 ? (
                 <span
                   className="absolute left-5 top-10 hidden h-px w-[calc(100%+1rem)] bg-gradient-to-r from-accent-400/80 to-accent-300/30 lg:left-[calc(50%+1.25rem)] lg:top-6 lg:block lg:h-0.5 lg:w-full"
@@ -28,7 +28,7 @@ export function HowWeWorkProcess() {
               </span>
               <h3 className="font-display mt-4 text-base font-bold text-brand-900 lg:mt-3">{step.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-brand-600">{step.description}</p>
-            </li>
+            
           </Reveal>
         ))}
       </ol>

@@ -9,8 +9,9 @@ export type ServiceDetail = {
   slug: string;
   title: string;
   category: ServiceCategory;
-  shortDescription: string;
+  /** One-line copy for the Services mega-menu (~32 chars; no truncation). */
   menuTagline: string;
+  shortDescription: string;
   overview: string;
   includes: string[];
   process: { step: string; title: string; description: string }[];

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="base.css" />
+  <style>
+    :root {
+      --g1: #22d3ee; --g2: #7c3aed; --g3: #0f172a;
+      --blob-a: #f472b6; --blob-b: #22d3ee; --blob-c: #a78bfa;
+      --accent: #f472b6;
+    }
+    .dash { display: grid; grid-template-columns: 200px 1fr; min-height: 420px; font-size: 12px; color: #0f172a; }
+    .sidebar { background: #111827; color: #94a3b8; padding: 20px 16px; }
+    .sidebar h2 { color: #f8fafc; font-size: 14px; margin-bottom: 16px; }
+    .sidebar li { list-style: none; padding: 8px 10px; border-radius: 8px; margin-bottom: 4px; }
+    .sidebar li.on { background: rgba(244, 114, 182, 0.2); color: #fbcfe8; }
+    .main { padding: 20px 22px; background: linear-gradient(180deg, #f8fafc, #f1f5f9); }
+    .row { display: flex; gap: 14px; margin-bottom: 14px; }
+    .stat { flex: 1; padding: 14px; border-radius: 12px; background: #fff; border: 1px solid #e2e8f0; }
+    .stat strong { display: block; font-size: 22px; color: #0f172a; margin-top: 6px; }
+    .stat span { font-size: 11px; color: #64748b; }
+    .stat .hint { font-size: 10px; color: #16a34a; margin-top: 4px; }
+    .chart-card { flex: 1; padding: 14px; background: #fff; border-radius: 12px; border: 1px solid #e2e8f0; }
+    .bars { display: flex; align-items: flex-end; gap: 8px; height: 96px; margin-top: 10px; }
+    .bar { flex: 1; border-radius: 6px 6px 0 0; }
+    .b1 { height: 45%; background: linear-gradient(180deg, #22d3ee, #2563eb); }
+    .b2 { height: 68%; background: linear-gradient(180deg, #f472b6, #db2777); }
+    .b3 { height: 88%; background: linear-gradient(180deg, #a78bfa, #7c3aed); }
+    .b4 { height: 55%; background: linear-gradient(180deg, #34d399, #059669); }
+    .b5 { height: 72%; background: linear-gradient(180deg, #fbbf24, #f59e0b); }
+    .creatives { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+    .creative { height: 70px; border-radius: 10px; }
+    .c1 { background: linear-gradient(135deg, #fda4af, #fb7185); }
+    .c2 { background: linear-gradient(135deg, #7dd3fc, #38bdf8); }
+    .c3 { background: linear-gradient(135deg, #c4b5fd, #8b5cf6); }
+    .platforms { display: flex; gap: 8px; margin-top: 8px; }
+    .pill { font-size: 10px; padding: 4px 8px; border-radius: 6px; background: #e0f2fe; color: #0369a1; font-weight: 600; }
+    .title { font-size: 15px; font-weight: 700; color: #0f172a; }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="bg"></div>
+    <div class="grid"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="chip"><span class="chip-dot"></span>Retail · Paid social launch</div>
+    <div class="stage">
+      <div class="laptop">
+        <div class="laptop-screen">
+          <div class="laptop-bar"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+          <div class="laptop-ui">
+            <div class="dash">
+              <aside class="sidebar">
+                <h2>Ad Manager</h2>
+                <ul>
+                  <li class="on">Campaigns</li>
+                  <li>Audiences</li>
+                  <li>Creatives</li>
+                  <li>Insights</li>
+                </ul>
+              </aside>
+              <div class="main">
+                <div class="title">Campaign workspace — illustrative UI</div>
+                <div class="row" style="margin-top:12px">
+                  <div class="stat"><span>Spend (mock)</span><strong>₨ 124K</strong><div class="hint">▲ pacing on track</div></div>
+                  <div class="stat"><span>Reach (mock)</span><strong>248K</strong></div>
+                  <div class="stat"><span>CTR (mock)</span><strong>2.4%</strong></div>
+                </div>
+                <div class="row">
+                  <div class="chart-card" style="flex:1.3">
+                    <strong style="font-size:13px">Performance by ad set</strong>
+                    <div class="bars">
+                      <div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div><div class="bar b5"></div>
+                    </div>
+                    <div class="platforms">
+                      <span class="pill">Instagram</span><span class="pill">Facebook</span><span class="pill">Stories</span>
+                    </div>
+                  </div>
+                  <div class="chart-card">
+                    <strong style="font-size:13px">Ad creative cards</strong>
+                    <div class="creatives">
+                      <div class="creative c1"></div><div class="creative c2"></div><div class="creative c3"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="laptop-base"></div>
+      </div>
+    </div>
+    <div class="disclaimer">Illustrative dashboard preview · placeholder case study</div>
+  </div>
+</body>
+</html>

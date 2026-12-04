@@ -29,7 +29,7 @@ export function TestimonialAvatar({ name, photo, size = "sm", className = "" }: 
       >
         <Image
           src={photo}
-          alt=""
+          alt={name}
           width={dim.px}
           height={dim.px}
           sizes={`${dim.px}px`}
