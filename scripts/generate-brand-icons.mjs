@@ -21,25 +21,12 @@ const tile = brandMarkTileSvg("icons");
 
 await rasterize(tile, 32, path.join(PUBLIC, "favicon-32.png"));
 await rasterize(tile, 16, path.join(PUBLIC, "favicon-16.png"));
-const faviconPng = await sharp(Buffer.from(tile)).resize(32, 32).png().toBuffer();
-const icoHeader = Buffer.alloc(22);
-icoHeader.writeUInt16LE(1, 2);
-icoHeader.writeUInt16LE(1, 4);
-icoHeader.writeUInt8(32, 6);
-icoHeader.writeUInt8(32, 7);
-icoHeader.writeUInt16LE(1, 10);
-icoHeader.writeUInt16LE(32, 12);
-icoHeader.writeUInt32LE(faviconPng.length, 14);
-icoHeader.writeUInt32LE(22, 18);
-await writeFile(
-  path.join(APP, "favicon.ico"),
-  Buffer.concat([icoHeader, faviconPng]),
-);
+await rasterize(tile, 32, path.join(APP, "favicon.ico"));
 await writeFile(
   path.join(APP, "icon.png"),
-  await sharp(Buffer.from(tile)).resize(512, 512).png().toBuffer(),
+  await sharp(Buffer.from(tile)).resize(32, 32).png().toBuffer(),
 );
 await rasterize(tile, 180, path.join(PUBLIC, "apple-touch-icon.png"));
 await rasterize(tile, 512, path.join(PUBLIC, "icon-512.png"));
 
-console.log("wrote favicon, apple-touch-icon, 512px app icon");
+console.log("wrote favicon, apple-touch-icon, app/icon.png");
