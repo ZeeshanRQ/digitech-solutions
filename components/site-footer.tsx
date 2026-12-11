@@ -95,6 +95,27 @@ export function SiteFooter() {
             className="mt-5 flex gap-2"
             linkClassName="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-brand-200 transition-colors hover:border-accent-400/40 hover:bg-white/5 hover:text-white"
           />
+          <p className="mt-4 text-xs leading-relaxed text-brand-400">
+            Find us on{" "}
+            <a
+              href={siteConfig.profiles.clutch}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-brand-200 underline-offset-2 hover:text-white hover:underline"
+            >
+              Clutch
+            </a>{" "}
+            and{" "}
+            <a
+              href={siteConfig.profiles.goodfirms}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-brand-200 underline-offset-2 hover:text-white hover:underline"
+            >
+              GoodFirms
+            </a>
+            .
+          </p>
         </div>
         <div>
           <h3 className="mb-4 text-xs font-bold uppercase tracking-widest text-accent-400">Company</h3>
@@ -102,6 +123,7 @@ export function SiteFooter() {
             {[
               { href: "/about", label: "About" },
               { href: "/portfolio", label: "Case studies" },
+              { href: "/uk", label: "For UK businesses" },
               { href: "/how-we-work", label: "How we work" },
               { href: "/blog", label: "Blog" },
               { href: "/news", label: "Industry news" },

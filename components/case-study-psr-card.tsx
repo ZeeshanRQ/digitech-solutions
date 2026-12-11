@@ -34,7 +34,7 @@ export function CaseStudyPsrCard({ study }: CaseStudyPsrCardProps) {
           </Link>
         </h3>
         <p className="mt-1 text-sm text-brand-500">{study.client}</p>
-        <p className="mt-3 text-sm leading-relaxed text-brand-700">{study.summary}</p>
+        <p className="mt-3 text-sm leading-relaxed text-brand-700">{study.cardSummary}</p>
         {tools.length > 0 && (
           <ul className="mt-4 flex flex-wrap gap-2" aria-label="Key tools">
             {tools.map((t) => (

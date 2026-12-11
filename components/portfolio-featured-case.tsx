@@ -10,7 +10,7 @@ export function PortfolioFeaturedCase() {
       <p className="mx-auto max-w-6xl px-4 pt-10 text-xs font-bold uppercase tracking-widest text-accent-600 sm:px-6">
         Featured client case study
       </p>
-      <HomeFeaturedCaseStudy study={study} />
+      <HomeFeaturedCaseStudy study={{ ...study, summary: study.cardSummary }} />
     </div>
   );
 }

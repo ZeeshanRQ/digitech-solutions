@@ -1,4 +1,8 @@
-/** Engineering portfolio entries sourced from verified project READMEs (internal reference — not linked on site). */
+/**
+ * Engineering notes sourced from verified project READMEs.
+ * Not rendered on /portfolio/. Case studies cover the document Q&A API and the clinic test work.
+ * smart-printers-website is intentionally left off the site.
+ */
 
 export type PortfolioCategory = "Web app" | "QA automation" | "API & backend" | "Automation";
 

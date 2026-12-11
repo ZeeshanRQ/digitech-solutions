@@ -32,7 +32,11 @@ export default function HowWeWorkPage() {
           <Link href="/services/hire-developers/" className="font-semibold text-accent-700 hover:underline">
             hire dedicated developers
           </Link>
-          , or start a{" "}
+          . UK companies can read{" "}
+          <Link href="/uk/" className="font-semibold text-accent-700 hover:underline">
+            how we work with UK businesses
+          </Link>
+          , including morning overlap and quotes in GBP. Or start a{" "}
           <Link href="/services/nextjs-development/" className="font-semibold text-accent-700 hover:underline">
             Next.js development
           </Link>{" "}

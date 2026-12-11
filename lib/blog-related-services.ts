@@ -1,5 +1,7 @@
 /** Service pages to link from blog posts for internal SEO. */
 export const relatedServicesByBlogSlug: Record<string, string[]> = {
+  "offshore-web-agency-vs-local": ["hire-developers", "full-stack-web-development"],
+  "what-an-mvp-costs": ["full-stack-web-development", "nextjs-development"],
   "local-seo-lahore-businesses": ["seo", "content-writing", "digital-marketing-paid-ads"],
   "website-essentials-lahore-2026": ["website-ecommerce-design", "nextjs-development", "full-stack-web-development"],
   "website-cost-pakistan-2026": ["website-ecommerce-design", "nextjs-development", "full-stack-web-development"],

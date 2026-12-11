@@ -26,8 +26,10 @@ export function isPlaceholderSocialUrl(url: string): boolean {
   return SOCIAL_PLACEHOLDER_URLS.some((p) => u === p);
 }
 
-/** Only include social profile URLs that are not bare placeholder roots. */
+/** Social profiles plus directory listings, skipping empty or placeholder URLs. */
 export function getSameAsSocialUrls(): string[] {
-  const urls = (Object.values(siteConfig.social) as string[]).filter((u) => u.trim().length > 0);
+  const urls = [...Object.values(siteConfig.social), ...Object.values(siteConfig.profiles)].filter(
+    (u) => u.trim().length > 0,
+  );
   return urls.filter((u) => !isPlaceholderSocialUrl(u));
 }

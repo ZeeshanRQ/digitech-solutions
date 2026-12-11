@@ -67,6 +67,11 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
               Visit live site →
             </a>
           )}
+          {study.sourceUrl && (
+            <a href={study.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-2 block text-accent-400 hover:underline">
+              {study.sourceLabel ?? "View source"} →
+            </a>
+          )}
         </div>
       </section>
       <article className="mx-auto max-w-3xl px-4 py-14 sm:px-6 prose-custom space-y-8">

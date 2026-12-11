@@ -63,6 +63,12 @@ export const siteConfig = {
     pinterest: "https://www.pinterest.com/digitechsolspk/",
   },
 
+  /** Directory profiles. Also added to Organization sameAs. */
+  profiles: {
+    clutch: "https://clutch.co/profile/digitech-solutions-3",
+    goodfirms: "https://www.goodfirms.co/company/digitech-solutions",
+  },
+
   founder: {
     title: "Founded by a software engineer",
     bio: "Background in QA automation and backend development — Selenium, Playwright, Postman, Python, Node.js, and SQL. We blend campaign execution with dependable engineering.",

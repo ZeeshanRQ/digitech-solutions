@@ -40,6 +40,22 @@ export const caseStudyPortfolioCovers: Record<string, PortfolioCoverMeta> = {
     "portfolio-b2b-saas-cover-v70",
     "preview",
   ),
+  "document-qa-api": {
+    src: "/images/portfolio/ask-my-documents/cover.webp",
+    alt: "Desk photo suggesting a document question-and-answer tool on a desktop computer — illustrative, not a client screenshot",
+    creditId: "portfolio-ask-my-documents-photo-v56",
+    width: W,
+    height: H,
+    kind: "preview",
+  },
+  "clinic-platform-test-automation": {
+    src: "/images/portfolio/eyecarex-test-automation/cover.webp",
+    alt: "Desk photo suggesting an automated test report on a laptop — illustrative, not a client screenshot",
+    creditId: "portfolio-eyecarex-web-qa-photo-v56",
+    width: W,
+    height: H,
+    kind: "preview",
+  },
 };
 
 /** Engineering portfolio cards (id matches lib/github-portfolio) */

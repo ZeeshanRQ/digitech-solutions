@@ -2,7 +2,6 @@ import { buildMetadata } from "@/lib/metadata";
 import { PortfolioPageHero } from "@/components/portfolio-page-hero";
 import { PortfolioFeaturedCase } from "@/components/portfolio-featured-case";
 import { PortfolioMoreCases } from "@/components/portfolio-more-cases";
-import { PortfolioGithubGrid } from "@/components/portfolio-github-grid";
 import { JsonLd } from "@/components/json-ld";
 import { breadcrumbJsonLd } from "@/lib/json-ld";
 import { absoluteUrl } from "@/lib/site-url";
@@ -24,7 +23,6 @@ export default function PortfolioPage() {
       <PortfolioPageHero />
       <PortfolioFeaturedCase />
       <PortfolioMoreCases />
-      <PortfolioGithubGrid />
     </>
   );
 }
