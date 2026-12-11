@@ -8,7 +8,9 @@
     "build": "next build",
     "postbuild": "node scripts/check-internal-links.mjs && node scripts/check-meta-seo.mjs",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "blog:self-test": "node scripts/generate-blog-post.mjs --self-test",
+    "blog:dry-run": "node scripts/generate-blog-post.mjs --dry-run"
   },
   "dependencies": {
     "framer-motion": "^14.14.0",

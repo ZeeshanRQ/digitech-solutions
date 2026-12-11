@@ -7,6 +7,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { BreadcrumbsNav } from "@/components/breadcrumbs-nav";
 import { getServiceBySlug } from "@/lib/services";
 import { relatedServicesByBlogSlug } from "@/lib/blog-related-services";
+import { generatedRelatedServices } from "@/lib/blog-generated";
 import { siteConfig } from "@/lib/site-config";
 import { absoluteUrl } from "@/lib/site-url";
 import { CtaButton } from "@/components/cta-button";
@@ -38,7 +39,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
   const cover = blogCovers[slug];
   const imageUrl = cover ? absoluteUrl(cover.src) : undefined;
   const related = getRelatedPosts(post);
-  const relatedServices = (relatedServicesByBlogSlug[slug] ?? [])
+  const relatedServices = (relatedServicesByBlogSlug[slug] ?? generatedRelatedServices[slug] ?? [])
     .map((s) => getServiceBySlug(s))
     .filter((s): s is NonNullable<typeof s> => Boolean(s))
     .slice(0, 2);
