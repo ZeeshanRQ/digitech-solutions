@@ -23,6 +23,7 @@ import {
   offshoreVsLocalFaqs,
 } from "./blog-global-articles";
 import type { ServiceFAQ } from "./types";
+import { generatedPosts } from "./blog-generated";
 
 export type BlogPost = {
   slug: string;
@@ -271,6 +272,7 @@ export const blogPosts: BlogPost[] = [
     readMinutes: estimateReadMinutes(localSeoBody),
     body: localSeoBody,
   },
+  ...generatedPosts,
 ];
 
 export function getPostBySlug(slug: string): BlogPost | undefined {

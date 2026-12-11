@@ -1,0 +1,87 @@
+# Drafts one blog post on the 1st and 15th of each month (05:00 UTC).
+# After the draft and the static build pass, it commits straight to main.
+# Vercel deploys from that push. A failed check does not commit.
+#
+# There is no pull request and no push trigger. A push to main cannot start
+# this workflow again.
+#
+# GitHub Models was retired on 30 July 2026, so this job calls the free Gemini API.
+# Add a free key (no billing) as the repository secret GEMINI_API_KEY.
+# Optional repository variable GEMINI_MODEL overrides the model id.
+
+name: Generate blog post
+
+on:
+  schedule:
+    - cron: "0 5 1,15 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generate-blog-post
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Check the generator
+        run: node scripts/generate-blog-post.mjs --self-test
+
+      - name: Draft one post
+        id: gen
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.6-flash' }}
+        run: node scripts/generate-blog-post.mjs
+
+      - name: Install dependencies
+        if: steps.gen.outputs.action == 'write'
+        run: npm ci
+
+      - name: Build the static site
+        if: steps.gen.outputs.action == 'write'
+        env:
+          NEXT_PUBLIC_SITE_URL: https://digitechsolutionspk.com
+        run: npm run build
+
+      - name: Commit the post to main
+        if: steps.gen.outputs.action == 'write'
+        env:
+          TITLE: ${{ steps.gen.outputs.title }}
+        run: |
+          set -euo pipefail
+          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then
+            echo "Refusing to publish. This run is on ${GITHUB_REF}, not main."
+            echo "The post was not committed."
+            exit 1
+          fi
+          echo "Build passed. Committing the post to main."
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/blog-topic-queue.json lib/blog-generated
+          if git diff --cached --quiet; then
+            echo "Nothing to commit. The post was not published."
+            exit 1
+          fi
+          git commit -m "$(printf 'Publish blog post: %s' "$TITLE")"
+          if ! git push origin HEAD:main; then
+            echo ""
+            echo "The post was not published. GitHub rejected the push to main."
+            echo "If main has branch protection, a direct push from Actions is blocked."
+            echo "An admin needs to allow this workflow to update main, or relax that rule."
+            echo "Also check Settings → Actions → General → Workflow permissions → Read and write permissions."
+            exit 1
+          fi
+          echo "Published to main. Vercel will deploy from this push."
