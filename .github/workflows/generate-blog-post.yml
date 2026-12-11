@@ -1,5 +1,9 @@
-# Drafts one blog post on the 1st and 15th of each month (05:00 UTC),
-# builds the static site, and opens a pull request. Merging the pull request publishes the post.
+# Drafts one blog post on the 1st and 15th of each month (05:00 UTC).
+# After the draft and the static build pass, it commits straight to main.
+# Vercel deploys from that push. A failed check does not commit.
+#
+# There is no pull request and no push trigger. A push to main cannot start
+# this workflow again.
 #
 # GitHub Models was retired on 30 July 2026, so this job calls the free Gemini API.
 # Add a free key (no billing) as the repository secret GEMINI_API_KEY.
@@ -14,14 +18,14 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 concurrency:
   group: generate-blog-post
   cancel-in-progress: false
 
 jobs:
-  draft:
+  publish:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -40,7 +44,6 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.6-flash' }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/generate-blog-post.mjs
 
       - name: Install dependencies
@@ -53,45 +56,32 @@ jobs:
           NEXT_PUBLIC_SITE_URL: https://digitechsolutionspk.com
         run: npm run build
 
-      - name: Open a pull request
+      - name: Commit the post to main
         if: steps.gen.outputs.action == 'write'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TITLE: ${{ steps.gen.outputs.title }}
-          SLUG: ${{ steps.gen.outputs.slug }}
-          TOPIC: ${{ steps.gen.outputs.topic }}
         run: |
           set -euo pipefail
-          explain() {
-            echo ""
-            echo "If GitHub blocked the push or the pull request, an admin needs to change a setting:"
-            echo "1. Open this repository on GitHub."
-            echo "2. Go to Settings, then Actions, then General."
-            echo "3. Under Workflow permissions, select Read and write permissions."
-            echo "4. Tick Allow GitHub Actions to create and approve pull requests."
-            echo "5. Click Save, then run this workflow again from the Actions tab."
-          }
+          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then
+            echo "Refusing to publish. This run is on ${GITHUB_REF}, not main."
+            echo "The post was not committed."
+            exit 1
+          fi
+          echo "Build passed. Committing the post to main."
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/blog-topic-queue.json lib/blog-generated
-          git commit -m "$(printf 'Add blog post: %s' "$TITLE")"
-          branch="blog/auto-${SLUG}-${GITHUB_RUN_ID}"
-          if ! git push -u origin "HEAD:${branch}"; then
-            explain
+          if git diff --cached --quiet; then
+            echo "Nothing to commit. The post was not published."
             exit 1
           fi
-          cat > /tmp/blog-pr-body.txt <<EOF
-          This adds a new blog post: ${TITLE}.
-
-          Please read the draft before you merge it. The wording was written automatically and you can edit it on this pull request.
-
-          Merging publishes the post. Vercel deploys the site from main after the merge.
-
-          The static build already passed in this workflow, so the page compiles and its links and titles are valid.
-
-          Topic id: ${TOPIC}
-          EOF
-          if ! gh pr create --base main --head "${branch}" --title "New blog post: ${TITLE}" --body-file /tmp/blog-pr-body.txt; then
-            explain
+          git commit -m "$(printf 'Publish blog post: %s' "$TITLE")"
+          if ! git push origin HEAD:main; then
+            echo ""
+            echo "The post was not published. GitHub rejected the push to main."
+            echo "If main has branch protection, a direct push from Actions is blocked."
+            echo "An admin needs to allow this workflow to update main, or relax that rule."
+            echo "Also check Settings → Actions → General → Workflow permissions → Read and write permissions."
             exit 1
           fi
+          echo "Published to main. Vercel will deploy from this push."

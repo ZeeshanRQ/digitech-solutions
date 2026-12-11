@@ -2,8 +2,8 @@
 /**
  * Draft one blog post and register it for the static site.
  *
- * GitHub Models (free inference from Actions with GITHUB_TOKEN) was retired on
- * 30 July 2026. This script calls Google's Gemini API free tier instead.
+ * GitHub Models was retired on 30 July 2026. This script calls Google's Gemini
+ * API free tier instead. The workflow commits a passing draft straight to main.
  * Create a key without turning on billing:
  *   https://aistudio.google.com/apikey
  * Save it as the Actions secret GEMINI_API_KEY. No paid key is used.
@@ -14,7 +14,7 @@
  */
 
 import { execFileSync } from "child_process";
-import { appendFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "fs";
+import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "fs";
 import { tmpdir } from "os";
 import path from "path";
 import { fileURLToPath, pathToFileURL } from "url";
@@ -118,7 +118,8 @@ function loadHandwrittenPosts() {
   const posts = [];
   const re = /(?<![A-Za-z])slug: "([^"]+)",\s*title: "([^"]+)"/g;
   for (const match of src.matchAll(re)) {
-    posts.push({ slug: match[1], title: match[2] });
+    const publishedAt = src.slice(match.index, match.index + 1200).match(/publishedAt: "(\d{4}-\d{2}-\d{2})"/)?.[1] || "";
+    posts.push({ slug: match[1], title: match[2], publishedAt });
   }
   return posts;
 }
@@ -170,29 +171,8 @@ function coveredBy(topic, posts) {
   return null;
 }
 
-function prBlocksTopic(pr, topic) {
-  const head = pr.headRefName || "";
-  const prefix = `blog/auto-${topic.id}`;
-  if (head === prefix) return true;
-  if (head.startsWith(`${prefix}-`) && /^\d+$/.test(head.slice(prefix.length + 1))) return true;
-  if ((pr.body || "").includes(`Topic id: ${topic.id}`)) return true;
-  return pr.title === `New blog post: ${topic.title}`;
-}
-
-function openPullRequests() {
-  if (process.env.GITHUB_ACTIONS !== "true") return [];
-  try {
-    const raw = execFileSync(
-      "gh",
-      ["pr", "list", "--state", "open", "--limit", "30", "--json", "title,headRefName,body"],
-      { encoding: "utf8" },
-    );
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    console.warn("Could not list open pull requests. Continuing without that check.");
-    return [];
-  }
+function postOnDate(posts, date) {
+  return posts.find((post) => post.publishedAt === date) || null;
 }
 
 function allowedPaths(services, posts) {
@@ -694,6 +674,9 @@ function publish(result) {
 function writeDraft(post, topics, posts) {
   mkdirSync(GENERATED_DIR, { recursive: true });
   const file = path.join(GENERATED_DIR, `${post.slug}.ts`);
+  if (existsSync(file)) {
+    throw new Error(`A post for ${post.slug} already exists. Refusing to write it again.`);
+  }
   writeFileSync(file, renderModule(post));
   const modules = loadGeneratedPosts()
     .map((item) => ({ ...item, ident: importIdent(item.slug) }))
@@ -718,10 +701,19 @@ async function main(dryRun) {
   const topics = loadQueue();
   const services = loadServices();
   const posts = loadPosts();
-  const prs = openPullRequests();
-  const open = topics.filter((topic) => !coveredBy(topic, posts));
-  const available = open.filter((topic) => !prs.some((pr) => prBlocksTopic(pr, topic)));
+  const publishedAt = today();
+  const alreadyToday = postOnDate(posts, publishedAt);
   const covered = topics.filter((topic) => coveredBy(topic, posts));
+  const available = topics.filter((topic) => !coveredBy(topic, posts));
+
+  if (alreadyToday) {
+    console.log(
+      `A post dated ${publishedAt} is already on the blog: ${alreadyToday.title} (${alreadyToday.slug}).`,
+    );
+    console.log("Nothing new will be drafted today. This stops a second post and a repeat run.");
+    publish({ action: dryRun ? "dry-run" : "skip" });
+    return;
+  }
 
   if (dryRun) {
     console.log(`Checked ${posts.length} existing posts and ${topics.length} queued topics.`);
@@ -729,19 +721,11 @@ async function main(dryRun) {
     if (available[0]) {
       console.log(`Next topic: ${available[0].title} (${available[0].id})`);
       console.log(`Model: ${process.env.GEMINI_MODEL || DEFAULT_MODEL} on the free Gemini API.`);
-    } else if (open.length) {
-      console.log("Next topics already have an open pull request. A real run would do nothing.");
     } else {
-      console.log("The queue is empty. A real run would ask the model for a new topic tied to our services.");
+      console.log("The queue has no fresh topic. A real run would ask the model for one tied to our services.");
     }
     console.log("Dry run: no API call and no files written.");
     publish({ action: "dry-run" });
-    return;
-  }
-
-  if (!available[0] && open.length) {
-    console.log("Nothing to draft. An open pull request already covers the next topic.");
-    publish({ action: "skip" });
     return;
   }
 
@@ -751,10 +735,9 @@ async function main(dryRun) {
     return;
   }
 
-  const publishedAt = today();
   let topic = available[0];
   if (!topic) {
-    console.log("Topic queue is empty. Asking for a new topic tied to our services.");
+    console.log("No unused topic is left in the queue. Asking for a new one tied to our services.");
     topic = await proposeTopic(services, posts);
     console.log(`Proposed topic: ${topic.title} (${topic.id})`);
   } else {
@@ -874,11 +857,9 @@ function runSelfTest() {
   assert(validatePost(short, posts).some((error) => error.includes("1,000")), "Short drafts must fail.");
   const priced = { ...good, excerpt: `${good.excerpt.slice(0, 70)} Save 20% now and more.` };
   assert(bannedHit(priced.excerpt), "Percentages must fail.");
-  assert(prBlocksTopic({ headRefName: "blog/auto-outsourcing-qa-42", title: "", body: "" }, topics[4]), "Open PR blocks its topic");
-  assert(
-    !prBlocksTopic({ headRefName: "blog/auto-mvp-cost-and-timeline-9", title: "", body: "" }, { id: "mvp" }),
-    "A longer topic id must not block a shorter one",
-  );
+  assert(postOnDate(posts, "2026-10-15")?.slug === "local-seo-lahore-businesses", "Could not read post dates.");
+  assert(postOnDate([{ slug: "a", title: "A", publishedAt: "2026-12-11" }], "2026-12-11")?.slug === "a", "Same-day post should block.");
+  assert(postOnDate([{ slug: "a", title: "A", publishedAt: "2026-12-10" }], "2026-12-11") === null, "Another day should not block.");
 
   const rendered = renderModule(good);
   assert(rendered.includes(JSON.stringify(good.body[0])), "Rendered module dropped a paragraph.");
