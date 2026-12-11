@@ -144,13 +144,7 @@ export function buildContactPageJsonLd() {
     "@type": "ContactPage",
     name: `Contact ${siteConfig.name}`,
     url: absoluteUrl("/contact"),
-    mainEntity: {
-      "@type": "LocalBusiness",
-      name: siteConfig.name,
-      telephone: siteConfig.contact.phone,
-      email: siteConfig.contact.email,
-      address: postalAddressSchema(),
-    },
+    mainEntity: { "@id": `${siteConfig.url}/#localbusiness` },
   };
 }
 

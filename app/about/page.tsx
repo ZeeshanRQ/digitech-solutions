@@ -32,7 +32,7 @@ import { FaqSection } from "@/components/faq-section";
 const valueIcons = [Shield, Handshake, MessageCircle, Sparkles, Zap, Eye];
 
 export const metadata = buildMetadata({
-  title: "About Digitech Solutions",
+  title: "About",
   description:
     "Digitech Solutions is a web and AI agency. We combine marketing, websites and practical AI tools for clients around the world.",
   path: "/about",

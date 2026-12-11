@@ -13,7 +13,7 @@ export function AboutTestimonialsStrip() {
     <section className="border-y border-brand-100 bg-brand-50/70">
       <div className="section-pad mx-auto max-w-6xl">
         <Reveal>
-          <SectionHeading title="What clients say" description="Draft quotes — approval on file before wider publication." align="center" />
+          <SectionHeading title="What clients say" align="center" />
         </Reveal>
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {homeTestimonials.map((t, i) => (
