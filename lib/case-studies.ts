@@ -9,10 +9,15 @@ export type CaseStudy = {
   solution: string;
   results: string[];
   services: string[];
+  /** One line on portfolio cards */
+  cardSummary: string;
   /** Short card / meta title */
   shortTitle?: string;
   /** Meta description override (max ~158 chars) */
   metaDescription?: string;
+  /** Public repository, when there is no client website to link */
+  sourceUrl?: string;
+  sourceLabel?: string;
   /** Step-by-step approach shown on the case study page */
   approach?: { title: string; text: string }[];
   /** What we delivered (bullet list) */
@@ -29,20 +34,59 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "taaq-solutions",
     title: "TAAQ Solutions — Exhibition & Signage Web Presence",
+    shortTitle: "TAAQ Solutions website",
     client: "TAAQ Solutions",
     industry: "Exhibition stalls, kiosks & 3D signage (Lahore)",
     url: "https://www.taaqsols.com",
+    metaDescription:
+      "How we built the TAAQ Solutions website: a mobile-first, service-led site for a Lahore stall, kiosk and signage workshop, with WhatsApp enquiries.",
+    cardSummary:
+      "A service-led website for a Lahore exhibition and signage workshop, with WhatsApp as the enquiry path.",
     summary:
-      "A Lahore fabricator for exhibition stalls, kiosks, and 3D signage needed a fast, credible site to showcase capabilities and drive WhatsApp inquiries.",
+      "TAAQ Solutions fabricates exhibition stalls, mall kiosks and 3D signage from a workshop in Lahore. Buyers meet that work at trade shows and on Google, then need a site that explains it and lets them send a brief. We built a service-led website so a visitor can see what the workshop makes and start a WhatsApp conversation from a phone.",
     challenge:
-      "Their previous presence didn’t explain services clearly or load well on mobile — costing leads at trade shows and on Google.",
+      "A fabrication business sells trust before it sells a stall. The buyer wants to know what is made, whether the workshop has done a job in the same family, and how to send a plot size, a wall photo or a drawing. The previous web presence did not do that job. Services were hard to tell apart, the pages were awkward on a phone, and an enquiry that started on a show floor or from a search was easy to drop. There was no clear path from “this is what we make” to a WhatsApp thread.",
     solution:
-      "We designed a service-led site with strong CTAs, project categories, and performance-focused delivery so buyers could browse quickly and contact on WhatsApp.",
-    results: [
-      "Clear service architecture for stalls, kiosks, and 3D work",
-      "Mobile-first layout for on-site sharing",
-      "Foundation for local SEO around Lahore signage keywords",
+      "We treated the site as the start of a sales conversation. The structure leads with the three lines the workshop is known for: exhibition stalls, mall kiosks and 3D signage. Calls to action point at WhatsApp, because that is how this buyer sends sizes and photos. The layout is mobile-first, so a link shared at a show still reads.",
+    approach: [
+      {
+        title: "Sort the offer before designing pages",
+        text: "We started from the questions a buyer actually asks: a stall for an expo, a kiosk for a mall, a sign that has to read from the road. Those three lines lead the site. The point was a map of that work, not a generic brochure with the company name swapped in.",
+      },
+      {
+        title: "Write for someone in a hurry",
+        text: "Each service area has to say what is made and how a job moves from brief to design, fabrication and install. The wording follows the workshop’s own work. We did not add claims about shows, cities or clients beyond what TAAQ was willing to put on its own site. A buyer should be able to scan a service and know whether to send a brief.",
+      },
+      {
+        title: "Make the phone the primary screen",
+        text: "People share this kind of site from a show aisle, a WhatsApp chat or a search result on the way to a meeting. Layout, type and buttons are built for that screen first. A visitor can move through the services and reach an enquiry without pinching a desktop page or hunting for a contact link in a footer.",
+      },
+      {
+        title: "Put WhatsApp on the enquiry path",
+        text: "The useful first message in this trade is often a photo: a plot, a shopfront, a sketch. WhatsApp carries that better than a long form. Enquiry points on the site open a WhatsApp conversation so the brief and the picture travel together. The live site is taaqsols.com.",
+      },
+      {
+        title: "Leave a base for search, without a ranking claim",
+        text: "The page structure and the service language give a search engine a clear picture of stalls, kiosks and signage, which is the local-SEO foundation the brief asked for. We are not publishing positions, traffic or enquiry counts for this project. Search is a reason the structure is clear. It is not a number we are willing to invent.",
+      },
     ],
+    deliverables: [
+      "A service-led marketing website organised around stalls, kiosks and 3D signage",
+      "A mobile-first layout for links shared at shows and from search",
+      "WhatsApp as the enquiry path for briefs, photos and drawings",
+      "Project categories so completed work can be shown",
+      "Copy structured so a buyer can scan a service and decide to enquire",
+      "The live site at taaqsols.com, handed to the client",
+    ],
+    outcome:
+      "TAAQ Solutions has a public site that follows the order a buyer asks questions in: what the workshop makes, and how to send a brief. The pages are meant to be read on a phone and to start a WhatsApp thread. We are not publishing enquiry counts, speed scores or search positions for this work. The result we will stand behind is a clearer sales site, with the presence in the client’s hands. The only quote on this page is the one TAAQ has already approved.",
+    results: [
+      "A clear service architecture for stalls, kiosks and 3D signage",
+      "A mobile-first layout for sharing at a show or from a search result",
+      "A WhatsApp path for briefs, photos and drawings",
+      "A foundation for local SEO around the workshop’s real services, with no ranking claim attached",
+    ],
+    tools: ["WhatsApp"],
     services: ["Website & E-commerce Design", "SEO & Local SEO", "Content Writing"],
   },
   {
@@ -53,6 +97,8 @@ export const caseStudies: CaseStudy[] = [
     industry: "Retail & e-commerce",
     metaDescription:
       "How Digitech Solutions launched paid social for a Lahore apparel retailer: Meta campaigns, tracked landing page, WhatsApp ordering and clear reporting.",
+    cardSummary:
+      "A paid social launch for a Lahore apparel retailer, from ad creative through to WhatsApp ordering.",
     summary:
       "A Lahore apparel retailer with loyal walk-in customers wanted online demand. We planned and launched the whole paid social programme: audiences, creative, Meta campaigns, a fast landing page, WhatsApp ordering and tracking, so every enquiry could be traced back to the ad that earned it.",
     challenge:
@@ -135,6 +181,8 @@ export const caseStudies: CaseStudy[] = [
     industry: "B2B software",
     metaDescription:
       "How Digitech Solutions built a B2B SaaS platform: Next.js and Node, Postgres, Stripe billing, onboarding automation and Playwright tests on every release.",
+    cardSummary:
+      "A first production release for a B2B software startup: billing, onboarding and tests on every change.",
     summary:
       "A B2B software startup had a validated idea and a clickable prototype but no engineering team. We designed and built the first production release: a multi-tenant web app with secure sign-in, subscription billing, onboarding automation and an automated test suite that checks every release before customers see it.",
     challenge:
@@ -209,6 +257,136 @@ export const caseStudies: CaseStudy[] = [
         caption: "Automated tests gate every change before it reaches customers.",
       },
     ],
+  },
+  {
+    slug: "document-qa-api",
+    title: "Document Q&A API — Answers Grounded in the PDF",
+    shortTitle: "Document Q&A API",
+    client: "Public engineering project",
+    industry: "AI — document question answering",
+    sourceUrl: "https://github.com/ZeeshanRQ/ask-my-documents",
+    sourceLabel: "View the public repository",
+    metaDescription:
+      "A public document Q&A API: PDFs are split, searched and answered with the source page cited. A sample file ships with the repo. No invented results.",
+    cardSummary: "A public API that answers questions from PDFs and cites the source page.",
+    summary:
+      "This is a public engineering project, not a named client rollout. Ask My Documents is a retrieval-augmented generation API: it reads PDFs, stores searchable chunks, and answers a question from those chunks, with the file and page cited. The repository includes a sample policy PDF so the API can be tried. We are not describing a customer’s private documents.",
+    challenge:
+      "Reading a long PDF for one fact is slow, and a general chat reply is the wrong tool when the answer has to come from a specific file. If the model is free to use whatever it already knows, the reply can sound confident and still be absent from the document. The gap is a way to ask a question and see the passage it came from.",
+    solution:
+      "We built a small API that keeps the model on a leash. A PDF is read page by page, split into overlapping chunks, embedded, and stored in a local vector database. A question retrieves the closest chunks first. The model is asked to answer from that context only, and the response includes the sources. If nothing relevant is stored, the API says so instead of inventing a passage.",
+    approach: [
+      {
+        title: "Keep the page number with the text",
+        text: "Ingestion uses pypdf. Each non-empty page is kept with its page number and file name. That pair is what a citation needs later. A chunk that cannot point back at a page is not useful for this kind of question.",
+      },
+      {
+        title: "Split pages into overlapping chunks",
+        text: "Page text is split into word-based chunks that overlap. The overlap is there so a sentence that sits on a boundary is not cut in half and then missed by search. The chunks, not the whole file, are what get embedded and stored.",
+      },
+      {
+        title: "Embed and store the chunks locally",
+        text: "A sentence-transformers model (all-MiniLM-L6-v2) embeds each chunk as a normalised vector. The vectors sit in a persistent ChromaDB collection on disk, using cosine distance. Nothing in this project sends the document to a hosted vector service.",
+      },
+      {
+        title: "Retrieve before the model speaks",
+        text: "POST /ask takes a question and an optional top_k. The question is embedded, the closest chunks are returned with their source, page and distance, and only then does the generator build a prompt. The default language model is a local Ollama model, qwen3:4b. top_k defaults to 4 and is limited to the range 1–10. Those are settings in the API, not a claim about accuracy.",
+      },
+      {
+        title: "Refuse an answer when the file has nothing",
+        text: "The response shape is an answer plus a list of sources: file name, page, distance and the chunk text. If no relevant chunks are found, the API returns a 404 rather than a free-form reply. A failure to process the question returns a 500 with a detail field. The point of both is the same: do not fill a gap with text that was not retrieved.",
+      },
+    ],
+    deliverables: [
+      "A FastAPI application with a POST /ask endpoint and interactive docs",
+      "A loader that keeps page text, page number and file name",
+      "Overlapping word chunks, embeddings and a persistent ChromaDB store",
+      "A retriever that returns the closest chunks with source, page and distance",
+      "A generator that answers from the retrieved context and cites those chunks",
+      "An ingestion script, a sample PDF in the repository, and a .env template",
+    ],
+    outcome:
+      "A developer can put a PDF through the ingestion script and ask questions against it on their own machine. Each answer comes back with the chunks it used, including the file and the page. When the store has nothing relevant, the API does not invent a passage. This page describes that public project. We are not claiming a client, a production rollout, or a measured saving in reading time.",
+    results: [
+      "Answers are tied to retrieved chunks, with the source file and page included",
+      "The model is prompted from that context rather than from the open web of its training",
+      "An empty retrieval returns an error instead of an ungrounded paragraph",
+      "The project runs locally: ChromaDB on disk and Ollama for the language model",
+    ],
+    tools: [
+      "Python",
+      "FastAPI",
+      "Pydantic",
+      "pypdf",
+      "sentence-transformers",
+      "ChromaDB",
+      "Ollama",
+    ],
+    services: ["AI Development & Integration", "Full-Stack Web Development"],
+  },
+  {
+    slug: "clinic-platform-test-automation",
+    title: "Test Automation for a Clinic Platform",
+    shortTitle: "Clinic test automation",
+    client: "Public engineering project",
+    industry: "Clinic software — QA automation",
+    metaDescription:
+      "Public test automation for a clinic platform: web roles in Cypress, an Android patient app, and email one-time codes read over IMAP. No invented metrics.",
+    cardSummary: "Public test automation for a clinic platform, covering web roles and the Android patient app.",
+    summary:
+      "This is public test-automation work, not a named client story. The product is a clinic platform with a web portal and an Android patient app. We are not naming the product on this page. The suites cover three web roles, the same web journeys at a phone-sized viewport, and the patient app, including login steps that depend on an emailed one-time code.",
+    challenge:
+      "A clinic product with several roles is slow to re-check by hand before a release. Super admin, clinic admin and doctor each have their own screens. The patient side is an Android app. Login and password reset depend on a code that arrives by email. If a person has to open the inbox, copy the code and then continue, the run is not repeatable and it is easy to skip the paths that fail.",
+    solution:
+      "We automated the journeys that have to keep working, and we took the inbox-watching out of the loop. Cypress covers the web roles. The same specs can run at a mobile browser size. WebdriverIO and Appium drive the Android app. A shared mailbox helper reads the one-time code over IMAP so login and reset can continue without someone pasting a code. Secrets stay in environment variables, not in the repository.",
+    approach: [
+      {
+        title: "Separate the roles before writing specs",
+        text: "The web portal is three products in one browser: Super Admin, Clinic Admin and Doctor. Each role has its own login and its own list of tasks. Specs are grouped that way, with a shared login command that accepts the role and caches the session. Mixing every role into one long script would hide which door had failed.",
+      },
+      {
+        title: "Cover the admin and clinical journeys on the web",
+        text: "Super Admin specs include login checks for invalid and empty credentials, adding a clinic (including a file upload), the clinic list, adding a user and the user-group list. Clinic Admin specs add, list, search and edit doctors, staff and patients, and they cover appointments, appointment types and user management, including required fields, duplicate emails and format checks. Doctor specs cover the patient list, adding a patient and adding an appointment.",
+      },
+      {
+        title: "Run the web suites at a phone width as well",
+        text: "A second Cypress project runs the web specs at a phone-sized viewport. It is the same portal, checked as a phone browser would see it, not a separate product. Desktop and mobile-browser runs are different commands so a layout failure is not confused with a logic failure.",
+      },
+      {
+        title: "Drive the Android patient app",
+        text: "The patient app is automated with WebdriverIO, Appium and the UiAutomator2 driver, on an emulator or a device. The journeys include a rejected login, forgot-password with an emailed reset code, login with a one-time code, home-screen navigation, the patient’s clinics, profile and insurance updates, a password change, the pre-exam questionnaire and the vision and colour-vision checks. A focused Android suite covers those patient journeys as well as the combined repository.",
+      },
+      {
+        title: "Read the one-time code from email",
+        text: "Login and reset both stop until a code arrives. A Gmail IMAP helper reads that code so the spec can continue. Cypress reaches it as a task; the Android suite uses the same idea in a helper. The person running the suite does not have to watch an inbox. Mailbox credentials and portal passwords are read from environment variables. They are not written into the specs.",
+      },
+    ],
+    deliverables: [
+      "Cypress suites for Super Admin, Clinic Admin and Doctor on the web portal",
+      "A mobile-browser Cypress run of those web specs at a phone viewport",
+      "WebdriverIO and Appium coverage of the Android patient app",
+      "Shared IMAP handling so email one-time codes can be read during a run",
+      "Generated test data for form fields, and credentials kept in environment variables",
+      "Headless and interactive commands for the web suites, and a device or emulator run for Android",
+    ],
+    outcome:
+      "The core admin, clinical and patient journeys can be run again without a person clicking through each role and pasting codes from email. The checks include paths that should fail, such as an empty login, a bad password or a duplicate email, as well as the paths that should succeed. The web suites can run headless. We are not publishing a test count, a coverage percentage or a claim about hours saved. The product name is withheld on purpose.",
+    results: [
+      "Web roles and the Android patient app can be re-checked without a manual pass",
+      "Email one-time codes are read by the suite, so login and reset do not wait on a person",
+      "Invalid, empty and duplicate cases are in the suites, not only the successful path",
+      "Secrets stay out of the repository and in environment variables",
+    ],
+    tools: [
+      "Cypress",
+      "Faker.js",
+      "WebdriverIO",
+      "Appium",
+      "UiAutomator2",
+      "IMAP",
+      "Node.js",
+    ],
+    services: ["QA & Test Automation"],
   },
 ];
 

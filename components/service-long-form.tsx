@@ -41,6 +41,15 @@ export function ServiceLongForm({ content, serviceName, serviceSlug }: ServiceLo
           <p key={para.slice(0, 48)}>{para}</p>
         ))}
       </Reveal>
+      {serviceSlug === "hire-developers" ? (
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-brand-700">
+          Hiring from the UK?{" "}
+          <Link href="/uk/" className="font-semibold text-accent-700 hover:underline">
+            How we work with UK businesses
+          </Link>{" "}
+          covers a morning overlap of about 3–4 hours and quotes in GBP.
+        </p>
+      ) : null}
     </section>
 
     <ServiceInlineMediaRow slug={serviceSlug} content={content} blockIndex={0} className="!pt-4" />

@@ -16,6 +16,12 @@ import {
   websiteEssentialsBody,
   whatsappAutomationBody,
 } from "./blog-article-bodies";
+import {
+  mvpCostTimelineBody,
+  mvpCostTimelineFaqs,
+  offshoreVsLocalBody,
+  offshoreVsLocalFaqs,
+} from "./blog-global-articles";
 import type { ServiceFAQ } from "./types";
 
 export type BlogPost = {
@@ -39,6 +45,36 @@ function estimateReadMinutes(body: string[]): number {
 }
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: "offshore-web-agency-vs-local",
+    title: "Offshore Web Agency vs a Local One: An Honest Guide",
+    metaTitle: "Offshore vs Local Agency",
+    metaDescription:
+      "When an offshore web agency is a sound choice, when a local one is, and what to ask either partner about hours, ownership and risk.",
+    excerpt:
+      "A decision guide for founders comparing a local agency with a remote team: where each fits, the risks that are real, and the questions to ask before you sign.",
+    category: "Web development",
+    tags: ["Hiring", "Agencies"],
+    publishedAt: "2026-12-11",
+    readMinutes: estimateReadMinutes(offshoreVsLocalBody),
+    body: offshoreVsLocalBody,
+    faqs: offshoreVsLocalFaqs,
+  },
+  {
+    slug: "what-an-mvp-costs",
+    title: "What an MVP Costs, and What Sets the Timeline",
+    metaTitle: "MVP Cost and Timeline",
+    metaDescription:
+      "What sets the cost and timeline of a software MVP, which cuts still leave a product, and how to compare quotes without a published price.",
+    excerpt:
+      "An MVP is a cut list, not a cheap website. What moves the price and the calendar, and how to read a quote when no honest agency prints a number.",
+    category: "Web development",
+    tags: ["MVP", "Product"],
+    publishedAt: "2026-12-10",
+    readMinutes: estimateReadMinutes(mvpCostTimelineBody),
+    body: mvpCostTimelineBody,
+    faqs: mvpCostTimelineFaqs,
+  },
   {
     slug: "building-ai-agent-workflows-n8n",
     title: "Building AI Agent Workflows in n8n: A Practical Guide",

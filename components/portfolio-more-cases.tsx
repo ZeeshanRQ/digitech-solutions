@@ -10,8 +10,11 @@ export function PortfolioMoreCases() {
       <div className="section-pad mx-auto max-w-6xl">
         <p className="text-xs font-bold uppercase tracking-widest text-accent-600">More case studies</p>
         <h2 className="font-display mt-2 text-2xl font-bold tracking-tight text-brand-900 sm:text-3xl">
-          Marketing and software projects we can run for you
+          Websites, software, AI and QA
         </h2>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-brand-600 sm:text-base">
+          One line here. The case study has the problem, the approach, the stack and the outcome.
+        </p>
         <ul className="mt-8 grid gap-6 md:grid-cols-2">
           {studies.map((s) => (
             <CaseStudyPsrCard key={s.slug} study={s} />

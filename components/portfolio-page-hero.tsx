@@ -20,11 +20,12 @@ export function PortfolioPageHero() {
           <p className="text-xs font-bold uppercase tracking-widest text-accent-600">Our work</p>
           <h1 className="font-display mt-2 text-3xl font-bold tracking-tight text-brand-900 sm:text-4xl">Portfolio</h1>
           <p className="mt-4 max-w-lg text-base leading-relaxed text-brand-700 sm:text-lg">
-            Websites, software and QA automation we have built, for businesses around the world.
+            Marketing websites, paid social, web apps, practical AI and test automation for workshops, retailers,
+            startups and product teams in Pakistan and abroad.
           </p>
           <p className="mt-3 max-w-lg text-sm text-brand-600 sm:text-base">
-            From marketing websites to APIs and automated test suites, every project is scoped clearly, built to last and
-            handed over with full ownership.
+            TAAQ Solutions is a named client. Other client work is described without a company name, and two projects are
+            public engineering work. Outcomes are in words. We do not invent numbers.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <CtaButton variant="primary" className="shadow-glow-accent">
