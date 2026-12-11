@@ -5,38 +5,60 @@
   "redirects": [
     {
       "source": "/pricing",
-      "destination": "/how-we-work",
-      "permanent": true
+      "destination": "https://digitechsolutionspk.com/how-we-work/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pricing/",
+      "destination": "https://digitechsolutionspk.com/how-we-work/",
+      "statusCode": 301
     },
     {
       "source": "/blog/website-essentials-lahore-2025",
-      "destination": "/blog/website-essentials-lahore-2026",
-      "permanent": true
+      "destination": "https://digitechsolutionspk.com/blog/website-essentials-lahore-2026/",
+      "statusCode": 301
     },
     {
       "source": "/blog/website-essentials-lahore-2025/",
-      "destination": "/blog/website-essentials-lahore-2026/",
-      "permanent": true
+      "destination": "https://digitechsolutionspk.com/blog/website-essentials-lahore-2026/",
+      "statusCode": 301
     },
     {
       "source": "/services/custom-web-apps-saas",
-      "destination": "/services/full-stack-web-development",
-      "permanent": true
+      "destination": "https://digitechsolutionspk.com/services/full-stack-web-development/",
+      "statusCode": 301
     },
     {
       "source": "/services/custom-web-apps-saas/",
-      "destination": "/services/full-stack-web-development/",
-      "permanent": true
+      "destination": "https://digitechsolutionspk.com/services/full-stack-web-development/",
+      "statusCode": 301
     },
     {
       "source": "/services/api-backend-development",
-      "destination": "/services/full-stack-web-development",
-      "permanent": true
+      "destination": "https://digitechsolutionspk.com/services/full-stack-web-development/",
+      "statusCode": 301
     },
     {
       "source": "/services/api-backend-development/",
-      "destination": "/services/full-stack-web-development/",
-      "permanent": true
+      "destination": "https://digitechsolutionspk.com/services/full-stack-web-development/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path((?!.*\\.)(?!.*\\/$).+)",
+      "has": [{ "type": "host", "value": "^www\\.digitechsolutionspk\\.com$" }],
+      "destination": "https://digitechsolutionspk.com/:path*/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path(.*)",
+      "has": [{ "type": "host", "value": "^www\\.digitechsolutionspk\\.com$" }],
+      "destination": "https://digitechsolutionspk.com/:path",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path((?!.*\\.)(?!.*\\/$).+)",
+      "destination": "/:path*/",
+      "statusCode": 301
     }
   ]
 }
