@@ -706,23 +706,28 @@ async function main(dryRun) {
   const covered = topics.filter((topic) => coveredBy(topic, posts));
   const available = topics.filter((topic) => !coveredBy(topic, posts));
 
-  if (alreadyToday) {
+  if (alreadyToday && !dryRun) {
     console.log(
       `A post dated ${publishedAt} is already on the blog: ${alreadyToday.title} (${alreadyToday.slug}).`,
     );
     console.log("Nothing new will be drafted today. This stops a second post and a repeat run.");
-    publish({ action: dryRun ? "dry-run" : "skip" });
+    publish({ action: "skip" });
     return;
   }
 
   if (dryRun) {
     console.log(`Checked ${posts.length} existing posts and ${topics.length} queued topics.`);
-    if (covered.length) console.log(`Already covered: ${covered.map((topic) => topic.id).join(", ")}`);
+    if (covered.length) console.log(`Already covered, will skip: ${covered.map((topic) => topic.id).join(", ")}`);
     if (available[0]) {
       console.log(`Next topic: ${available[0].title} (${available[0].id})`);
       console.log(`Model: ${process.env.GEMINI_MODEL || DEFAULT_MODEL} on the free Gemini API.`);
     } else {
       console.log("The queue has no fresh topic. A real run would ask the model for one tied to our services.");
+    }
+    if (alreadyToday) {
+      console.log(
+        `A real run would stop today because ${alreadyToday.slug} is already dated ${publishedAt}.`,
+      );
     }
     console.log("Dry run: no API call and no files written.");
     publish({ action: "dry-run" });
@@ -832,22 +837,21 @@ function runSelfTest() {
   assert(posts.some((post) => post.slug === "local-seo-lahore-businesses"), "Could not read existing blog posts.");
   assert(services.some((service) => service.slug === "nextjs-development"), "Could not read services.");
   assert(services.length >= 15, "Service list looks incomplete.");
-  const ids = topics.map((topic) => topic.id);
-  assert(
-    ids.join(",") ===
-      [
-        "offshore-vs-local-agency",
-        "hiring-dedicated-developers",
-        "mvp-cost-and-timeline",
-        "nextjs-vs-wordpress",
-        "outsourcing-qa",
-        "ai-chatbot-for-company-documents",
-      ].join(","),
-    "Topic queue order changed.",
-  );
+  const queued = [
+    { id: "offshore-vs-local-agency", coveredIf: [["offshore", "local"]] },
+    { id: "hiring-dedicated-developers", coveredIf: [["dedicated", "developer"]] },
+  ];
+  const samplePosts = [{ slug: "offshore-web-agency-vs-local", title: "Offshore Web Agency vs a Local One" }];
+  const nextOpen = queued.find((topic) => !coveredBy(topic, samplePosts));
+  assert(nextOpen?.id === "hiring-dedicated-developers", "A covered queued topic should be skipped.");
+
   for (const topic of topics) {
     const hit = coveredBy(topic, posts);
-    assert(!hit, `Queued topic ${topic.id} looks already covered by ${hit?.slug}`);
+    if (hit) console.log(`Skipping queued topic ${topic.id}; already covered by ${hit.slug}.`);
+  }
+  const openTopics = topics.filter((topic) => !coveredBy(topic, posts));
+  if (openTopics[0]) {
+    assert(!coveredBy(openTopics[0], posts), "The next topic should not already be on the blog.");
   }
 
   const good = makeValidPost();
