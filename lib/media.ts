@@ -2,6 +2,7 @@
  * Licensed stock photography — see CREDITS.md for source URLs and photographers.
  */
 
+import { generatedBlogCovers } from "@/lib/blog-generated/covers";
 import { caseStudyPortfolioCovers } from "@/lib/portfolio-images";
 
 export type SiteImage = {
@@ -249,6 +250,7 @@ export const serviceImages: Record<string, SiteImage> = {
 };
 
 export const blogCovers: Record<string, SiteImage> = {
+  ...generatedBlogCovers,
   "local-seo-lahore-businesses": {
     src: "/images/blog/local-seo-cover.webp",
     alt: "Street-level view of a busy commercial district suitable for local SEO",
