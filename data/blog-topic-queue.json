@@ -1,22 +1,10 @@
 {
   "topics": [
     {
-      "id": "offshore-vs-local-agency",
-      "title": "Offshore agency vs local agency",
-      "coveredIf": [["offshore", "local"]],
-      "brief": "Help a company decide between an agency in its own country and an offshore team. Digitech Solutions is based in Lahore and works with clients worldwide. Cover overlap hours, who owns the code, domain, and ad accounts, how to read a proposal, and when a local agency is the better choice. Do not invent prices, savings, or timelines stated as facts. Mention real services: websites, product builds, SEO, and dedicated developers."
-    },
-    {
       "id": "hiring-dedicated-developers",
       "title": "Hiring dedicated developers",
       "coveredIf": [["dedicated", "developer"]],
       "brief": "Explain hiring a dedicated developer, extending an in-house team, and running a scoped project. Cover how to brief the work, what repository access and overlap hours to agree, and which decisions stay with the client. Skills we actually offer: Next.js, React, Node, Python, QA, and practical AI integration. No day rates, no client names, and no promises about how fast a hire will be."
-    },
-    {
-      "id": "mvp-cost-and-timeline",
-      "title": "What an MVP costs and how long it takes",
-      "coveredIf": [["mvp"]],
-      "brief": "Explain what drives the cost and the calendar for a first version of a product: scope, integrations, content the client must supply, and how quickly they review work. Use plain ranges such as a few weeks or a few months. Do not use dollar figures or industry averages. Tell the reader what to prepare before asking for a written quote. Tie the article to full-stack web development and Next.js."
     },
     {
       "id": "nextjs-vs-wordpress",
