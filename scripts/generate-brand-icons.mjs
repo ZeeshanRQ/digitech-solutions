@@ -53,11 +53,11 @@ function toIco(images) {
 await mkdir(BRAND, { recursive: true });
 
 const color = await colorLogoPng();
-await sharp(color.png).webp({ quality: 90, effort: 4 }).toFile(path.join(BRAND, "logo.webp"));
+await sharp(color.png).webp({ quality: 92, effort: 4 }).toFile(path.join(BRAND, "logo.webp"));
 await sharp(color.png).png({ compressionLevel: 9 }).toFile(path.join(BRAND, "logo.png"));
 
 const onDark = await onDarkLogoPng();
-await sharp(onDark).webp({ quality: 90, effort: 4 }).toFile(path.join(BRAND, "logo-on-dark.webp"));
+await sharp(onDark).webp({ quality: 92, effort: 4 }).toFile(path.join(BRAND, "logo-on-dark.webp"));
 
 const mark = await iconMarkPng();
 const sizes = [16, 32, 48, 180, 512];

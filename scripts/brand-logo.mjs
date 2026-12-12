@@ -43,9 +43,7 @@ async function pngFromRaw(data, width, height) {
   return sharp(data, { raw: { width, height, channels: 4 } }).png().toBuffer();
 }
 
-/** Horizontal wordmark, shadow removed. */
-export async function colorLogoPng() {
-  const { data, width, height } = await rawSource();
+function cropContent(data, width, height) {
   const box = contentBounds(data, width, height);
   const padX = 4;
   const padTop = 4;
@@ -69,15 +67,18 @@ export async function colorLogoPng() {
       out[dst + 3] = a;
     }
   }
-  return { png: await pngFromRaw(out, w, h), width: w, height: h };
+  return { raw: out, width: w, height: h };
 }
 
-/**
- * Same lockup, recolored so the navy wordmark reads on the dark footer and the share image.
- * Blues in the gear and swoosh stay; navy and gray type become white.
- */
-export async function onDarkLogoPng() {
-  const { png } = await colorLogoPng();
+/** Full wordmark, including the tagline, with the drop shadow cropped off. */
+export async function colorLogoPng() {
+  const { data, width, height } = await rawSource();
+  const cropped = cropContent(data, width, height);
+  return { png: await pngFromRaw(cropped.raw, cropped.width, cropped.height), width: cropped.width, height: cropped.height };
+}
+
+/** Navy wordmark and gray type become white so the logo reads on a dark background. */
+async function recolorForDark(png) {
   const { data, info } = await sharp(png).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const out = Buffer.from(data);
   for (let i = 0; i < out.length; i += 4) {
@@ -101,6 +102,15 @@ export async function onDarkLogoPng() {
     }
   }
   return pngFromRaw(out, info.width, info.height);
+}
+
+/**
+ * Same lockup, recolored so the navy wordmark reads on the dark footer and the share image.
+ * Blues in the gear and swoosh stay; navy and gray type become white.
+ */
+export async function onDarkLogoPng() {
+  const { png } = await colorLogoPng();
+  return recolorForDark(png);
 }
 
 /** Gear-and-circuit badge, the part of the mark that still reads at 16–32px. */
