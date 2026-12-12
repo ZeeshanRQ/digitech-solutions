@@ -141,7 +141,7 @@ export function ContactPageContent() {
           <iframe
             title={`Map — ${siteConfig.contact.address.short}`}
             src={siteConfig.contact.mapEmbedUrl}
-            className="h-72 w-full rounded-2xl border border-brand-100 shadow-sm"
+            className="h-96 w-full rounded-2xl border border-brand-100 shadow-sm"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             allowFullScreen

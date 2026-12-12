@@ -32,14 +32,11 @@ export const siteConfig = {
       /** Legacy one-line alias — same as short for templates */
       full: "29 C, PGECHS Phase 2, College Road, Lahore, Pakistan",
     },
-    mapSearchQuery:
-      "29 C, Punjab Government Employees Cooperative Housing Society, Phase 2, College Road, Lahore 54000, Pakistan",
-    get mapSearchUrl() {
-      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(this.mapSearchQuery)}`;
-    },
-    get mapEmbedUrl() {
-      return `https://www.google.com/maps?q=${encodeURIComponent(this.mapSearchQuery)}&hl=en&z=17&output=embed`;
-    },
+    /** Official Google place embed for the Digitech Solutions listing. */
+    mapEmbedUrl:
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3403.176285468167!2d74.3053007!3d31.464336499999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39190198f6a6ecbd%3A0x942ca4b507cbd8a8!2sDigitech%20Solutions!5e0!3m2!1sen!2s!4v1797080813835!5m2!1sen!2s",
+    /** Share link for that same listing. */
+    mapSearchUrl: "https://maps.app.goo.gl/CQXmnUicDzXuhZiAA",
     whatsapp: {
       number: "923244495957",
       display: "+92 324 4495957",
