@@ -43,9 +43,27 @@ async function pngFromRaw(data, width, height) {
   return sharp(data, { raw: { width, height, channels: 4 } }).png().toBuffer();
 }
 
-/** Horizontal wordmark, shadow removed. */
-export async function colorLogoPng() {
-  const { data, width, height } = await rawSource();
+/**
+ * The tagline sits in a gap under SOLUTIONS and left of the icon.
+ * Clearing only that gray type leaves Digitech, SOLUTIONS and the icon untouched.
+ */
+function clearTagline(data, width, height) {
+  const out = Buffer.from(data);
+  for (let y = 310; y <= 365; y++) {
+    if (y < 0 || y >= height) continue;
+    const maxX = Math.min(width - 1, 552);
+    for (let x = 0; x <= maxX; x++) {
+      const i = (y * width + x) * 4;
+      if (out[i + 3] < 12) continue;
+      const max = Math.max(out[i], out[i + 1], out[i + 2]);
+      const min = Math.min(out[i], out[i + 1], out[i + 2]);
+      if (max - min < 42) out[i + 3] = 0;
+    }
+  }
+  return out;
+}
+
+function cropContent(data, width, height) {
   const box = contentBounds(data, width, height);
   const padX = 4;
   const padTop = 4;
@@ -69,15 +87,25 @@ export async function colorLogoPng() {
       out[dst + 3] = a;
     }
   }
-  return { png: await pngFromRaw(out, w, h), width: w, height: h };
+  return { raw: out, width: w, height: h };
 }
 
-/**
- * Same lockup, recolored so the navy wordmark reads on the dark footer and the share image.
- * Blues in the gear and swoosh stay; navy and gray type become white.
- */
-export async function onDarkLogoPng() {
-  const { png } = await colorLogoPng();
+/** Horizontal wordmark, shadow removed. Keeps the tagline for share images and schema. */
+export async function colorLogoPng() {
+  const { data, width, height } = await rawSource();
+  const cropped = cropContent(data, width, height);
+  return { png: await pngFromRaw(cropped.raw, cropped.width, cropped.height), width: cropped.width, height: cropped.height };
+}
+
+/** Header/footer lockup: same artwork with the small tagline removed, not scaled up. */
+export async function headerLogoPng() {
+  const { data, width, height } = await rawSource();
+  const cropped = cropContent(clearTagline(data, width, height), width, height);
+  return { png: await pngFromRaw(cropped.raw, cropped.width, cropped.height), width: cropped.width, height: cropped.height };
+}
+
+/** Navy wordmark and gray type become white so the logo reads on a dark background. */
+async function recolorForDark(png) {
   const { data, info } = await sharp(png).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const out = Buffer.from(data);
   for (let i = 0; i < out.length; i += 4) {
@@ -101,6 +129,20 @@ export async function onDarkLogoPng() {
     }
   }
   return pngFromRaw(out, info.width, info.height);
+}
+
+/**
+ * Same lockup, recolored so the navy wordmark reads on the dark footer and the share image.
+ * Blues in the gear and swoosh stay; navy and gray type become white.
+ */
+export async function onDarkLogoPng() {
+  const { png } = await colorLogoPng();
+  return recolorForDark(png);
+}
+
+export async function headerOnDarkLogoPng() {
+  const { png } = await headerLogoPng();
+  return recolorForDark(png);
 }
 
 /** Gear-and-circuit badge, the part of the mark that still reads at 16–32px. */

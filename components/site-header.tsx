@@ -46,7 +46,7 @@ function NavItem({
     <Link
       href={href}
       onClick={onClick}
-      className={`group relative rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${navFocusClass} ${
+      className={`group relative whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${navFocusClass} ${
         active ? "text-accent-600" : "text-brand-700 hover:text-brand-900"
       }`}
     >
@@ -239,7 +239,7 @@ export function SiteHeader() {
             >
               <button
                 type="button"
-                className={`group relative flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${navFocusClass} ${
+                className={`group relative flex items-center gap-1 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${navFocusClass} ${
                   servicesActive ? "text-accent-600" : "text-brand-700 hover:text-brand-900"
                 }`}
                 aria-expanded={megaOpen}

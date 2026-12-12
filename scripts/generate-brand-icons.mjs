@@ -4,7 +4,7 @@ import { mkdir, writeFile } from "fs/promises";
 import sharp from "sharp";
 import path from "path";
 import { fileURLToPath } from "url";
-import { colorLogoPng, iconMarkPng, onDarkLogoPng } from "./brand-logo.mjs";
+import { colorLogoPng, headerLogoPng, headerOnDarkLogoPng, iconMarkPng, onDarkLogoPng } from "./brand-logo.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const APP = path.join(ROOT, "app");
@@ -59,6 +59,10 @@ await sharp(color.png).png({ compressionLevel: 9 }).toFile(path.join(BRAND, "log
 const onDark = await onDarkLogoPng();
 await sharp(onDark).webp({ quality: 90, effort: 4 }).toFile(path.join(BRAND, "logo-on-dark.webp"));
 
+const header = await headerLogoPng();
+await sharp(header.png).webp({ quality: 92, effort: 4 }).toFile(path.join(BRAND, "logo-header.webp"));
+await sharp(await headerOnDarkLogoPng()).webp({ quality: 92, effort: 4 }).toFile(path.join(BRAND, "logo-header-on-dark.webp"));
+
 const mark = await iconMarkPng();
 const sizes = [16, 32, 48, 180, 512];
 const pngs = {};
@@ -78,4 +82,6 @@ await writeFile(
   ]),
 );
 
-console.log(`wrote logo ${color.width}x${color.height}, favicons, apple-touch-icon, app icons`);
+console.log(
+  `wrote logo ${color.width}x${color.height}, header ${header.width}x${header.height}, favicons, apple-touch-icon, app icons`,
+);
