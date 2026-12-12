@@ -19,7 +19,7 @@ export function organizationJsonLd() {
     url: siteConfig.url,
     logo: {
       "@type": "ImageObject",
-      url: absoluteUrl("/icon-512.png"),
+      url: absoluteUrl("/images/brand/logo.png"),
     },
     description: siteConfig.seo.defaultDescription,
     email: siteConfig.contact.email,
@@ -126,7 +126,7 @@ export function articleJsonLd(post: BlogPost, imageUrl?: string) {
       url: siteConfig.url,
       logo: {
         "@type": "ImageObject",
-        url: absoluteUrl("/icon-512.png"),
+        url: absoluteUrl("/images/brand/logo.png"),
       },
     },
     mainEntityOfPage: {
