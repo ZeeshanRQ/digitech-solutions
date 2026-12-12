@@ -1,5 +1,5 @@
+import Image from "next/image";
 import Link from "next/link";
-import { BrandMark } from "./brand-mark";
 
 type LogoProps = {
   className?: string;
@@ -7,27 +7,23 @@ type LogoProps = {
   variant?: "default" | "onDark";
 };
 
+/** Cropped wordmark from assets/brand/logo-transparent.png (see scripts/generate-brand-icons.mjs). */
+const LOGO = { width: 877, height: 434 };
+
 export function Logo({ className = "", variant = "default" }: LogoProps) {
   const onDark = variant === "onDark";
   return (
-    <Link href="/" className={`flex items-center gap-2.5 group ${className}`}>
-      <BrandMark size={36} />
-      <span className="flex flex-col leading-tight">
-        <span
-          className={`font-semibold text-sm sm:text-base tracking-tight transition-colors ${
-            onDark ? "text-white group-hover:text-brand-100" : "text-brand-900 group-hover:text-brand-700"
-          }`}
-        >
-          Digitech
-        </span>
-        <span
-          className={`text-[10px] sm:text-xs font-medium uppercase tracking-widest ${
-            onDark ? "text-brand-300" : "text-brand-600"
-          }`}
-        >
-          Solutions
-        </span>
-      </span>
+    <Link href="/" className={`inline-flex shrink-0 items-center ${className}`}>
+      <Image
+        src={onDark ? "/images/brand/logo-on-dark.webp" : "/images/brand/logo.webp"}
+        alt="Digitech Solutions"
+        width={LOGO.width}
+        height={LOGO.height}
+        preload={!onDark}
+        sizes="180px"
+        className="h-14 w-auto sm:h-16"
+        style={{ width: "auto" }}
+      />
     </Link>
   );
 }
