@@ -43,26 +43,6 @@ async function pngFromRaw(data, width, height) {
   return sharp(data, { raw: { width, height, channels: 4 } }).png().toBuffer();
 }
 
-/**
- * The tagline sits in a gap under SOLUTIONS and left of the icon.
- * Clearing only that gray type leaves Digitech, SOLUTIONS and the icon untouched.
- */
-function clearTagline(data, width, height) {
-  const out = Buffer.from(data);
-  for (let y = 310; y <= 365; y++) {
-    if (y < 0 || y >= height) continue;
-    const maxX = Math.min(width - 1, 552);
-    for (let x = 0; x <= maxX; x++) {
-      const i = (y * width + x) * 4;
-      if (out[i + 3] < 12) continue;
-      const max = Math.max(out[i], out[i + 1], out[i + 2]);
-      const min = Math.min(out[i], out[i + 1], out[i + 2]);
-      if (max - min < 42) out[i + 3] = 0;
-    }
-  }
-  return out;
-}
-
 function cropContent(data, width, height) {
   const box = contentBounds(data, width, height);
   const padX = 4;
@@ -90,17 +70,10 @@ function cropContent(data, width, height) {
   return { raw: out, width: w, height: h };
 }
 
-/** Horizontal wordmark, shadow removed. Keeps the tagline for share images and schema. */
+/** Full wordmark, including the tagline, with the drop shadow cropped off. */
 export async function colorLogoPng() {
   const { data, width, height } = await rawSource();
   const cropped = cropContent(data, width, height);
-  return { png: await pngFromRaw(cropped.raw, cropped.width, cropped.height), width: cropped.width, height: cropped.height };
-}
-
-/** Header/footer lockup: same artwork with the small tagline removed, not scaled up. */
-export async function headerLogoPng() {
-  const { data, width, height } = await rawSource();
-  const cropped = cropContent(clearTagline(data, width, height), width, height);
   return { png: await pngFromRaw(cropped.raw, cropped.width, cropped.height), width: cropped.width, height: cropped.height };
 }
 
@@ -137,11 +110,6 @@ async function recolorForDark(png) {
  */
 export async function onDarkLogoPng() {
   const { png } = await colorLogoPng();
-  return recolorForDark(png);
-}
-
-export async function headerOnDarkLogoPng() {
-  const { png } = await headerLogoPng();
   return recolorForDark(png);
 }
 

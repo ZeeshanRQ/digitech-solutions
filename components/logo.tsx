@@ -7,21 +7,21 @@ type LogoProps = {
   variant?: "default" | "onDark";
 };
 
-/** Header/footer lockup without the tagline. Native crop is 873×434, above 2× display size. */
-const LOGO = { width: 873, height: 434 };
+/** Full lockup from assets/brand/logo-transparent.png (1051×639), shadow cropped off. */
+const LOGO = { width: 877, height: 434 };
 
 export function Logo({ className = "", variant = "default" }: LogoProps) {
   const onDark = variant === "onDark";
   return (
     <Link href="/" className={`inline-flex shrink-0 items-center ${className}`}>
       <Image
-        src={onDark ? "/images/brand/logo-header-on-dark.webp" : "/images/brand/logo-header.webp"}
+        src={onDark ? "/images/brand/logo-on-dark.webp" : "/images/brand/logo.webp"}
         alt="Digitech Solutions"
         width={LOGO.width}
         height={LOGO.height}
         preload={!onDark}
-        sizes="(max-width: 639px) 140px, 190px"
-        className="h-16 w-auto sm:h-[86px]"
+        sizes="(max-width: 1023px) 160px, 210px"
+        className="h-[72px] w-auto lg:h-[100px]"
         style={{ width: "auto" }}
       />
     </Link>

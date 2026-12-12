@@ -279,7 +279,7 @@ export function SiteHeader() {
               ))}
           </nav>
 
-          <div className="ml-4 hidden lg:flex">
+          <div className="hidden lg:flex">
             <CtaButton className="whitespace-nowrap shadow-glow-accent" />
           </div>
 
