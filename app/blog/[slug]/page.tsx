@@ -82,7 +82,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
             ))}
           </div>
           <time dateTime={post.publishedAt} className="mt-3 block text-sm text-brand-500">
-            {formatBlogDate(post.publishedAt)} · {post.readMinutes} min read
+            {formatBlogDate(post.publishedAt)}
           </time>
           <h1 className="font-display mt-3 text-3xl font-bold tracking-tight text-brand-900 sm:text-4xl">{post.title}</h1>
           <p className="mt-3 text-lg text-brand-600">{post.excerpt}</p>
