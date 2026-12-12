@@ -46,7 +46,7 @@ function NavItem({
     <Link
       href={href}
       onClick={onClick}
-      className={`group relative whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${navFocusClass} ${
+      className={`group relative whitespace-nowrap rounded-lg px-2 py-2 text-base font-semibold transition-colors ${navFocusClass} ${
         active ? "text-accent-600" : "text-brand-700 hover:text-brand-900"
       }`}
     >
@@ -213,19 +213,16 @@ export function SiteHeader() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 transition-[box-shadow,background] duration-300">
+    <header
+      className={`sticky top-0 z-50 border-b border-brand-100 bg-white shadow-sm shadow-brand-900/10 transition-shadow duration-300 [&_img]:w-auto [&_img]:transition-[height] [&_img]:duration-300 [&_img]:ease-out ${
+        scrolled ? "shadow-md [&_img]:h-[54px] lg:[&_img]:h-[74px]" : ""
+      }`}
+    >
       <div
-        className={`border-b transition-all duration-300 ${
-          scrolled
-            ? "border-brand-100/80 bg-white/95 shadow-md shadow-brand-900/5 backdrop-blur-xl"
-            : "border-transparent bg-white/40 shadow-none backdrop-blur-md"
+        className={`mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 transition-[padding] duration-300 ${
+          scrolled ? "py-1" : "py-3"
         }`}
       >
-        <div
-          className={`mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 transition-[padding] duration-300 ${
-            scrolled ? "py-2" : "py-3"
-          }`}
-        >
           <Logo />
 
           <nav className="ml-auto hidden items-center gap-0.5 lg:flex" aria-label="Main">
@@ -239,7 +236,7 @@ export function SiteHeader() {
             >
               <button
                 type="button"
-                className={`group relative flex items-center gap-1 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${navFocusClass} ${
+                className={`group relative flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-base font-semibold transition-colors ${navFocusClass} ${
                   servicesActive ? "text-accent-600" : "text-brand-700 hover:text-brand-900"
                 }`}
                 aria-expanded={megaOpen}
@@ -280,7 +277,7 @@ export function SiteHeader() {
           </nav>
 
           <div className="hidden lg:flex">
-            <CtaButton className="whitespace-nowrap shadow-glow-accent" />
+            <CtaButton className="whitespace-nowrap !px-8 !py-3.5 shadow-glow-accent" />
           </div>
 
           <button
@@ -293,7 +290,6 @@ export function SiteHeader() {
             <span className="sr-only">{mobileOpen ? "Close menu" : "Open menu"}</span>
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
-        </div>
       </div>
 
       {mobileOpen ? (
