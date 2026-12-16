@@ -3,7 +3,9 @@
  * Draft one blog post and register it for the static site.
  *
  * GitHub Models was retired on 30 July 2026. This script calls Google's Gemini
- * API free tier instead. The workflow commits a passing draft straight to main.
+ * API free tier instead. It also asks Gemini for a cover photo. If that image
+ * is missing, the script stops and the workflow does not publish the post.
+ * The workflow commits a passing draft straight to main.
  * Create a key without turning on billing:
  *   https://aistudio.google.com/apikey
  * Save it as the Actions secret GEMINI_API_KEY. No paid key is used.
@@ -14,7 +16,7 @@
  */
 
 import { execFileSync } from "child_process";
-import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "fs";
+import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "fs";
 import { tmpdir } from "os";
 import path from "path";
 import { fileURLToPath, pathToFileURL } from "url";
@@ -23,12 +25,17 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const QUEUE_PATH = path.join(ROOT, "data/blog-topic-queue.json");
 const GENERATED_DIR = path.join(ROOT, "lib/blog-generated");
 const INDEX_PATH = path.join(GENERATED_DIR, "index.ts");
+const COVERS_PATH = path.join(GENERATED_DIR, "covers.ts");
+const COVER_DIR = path.join(ROOT, "public/images/blog");
 const RESULT_PATH = "/tmp/blog-post-result.json";
+const COVER_WIDTH = 1200;
+const COVER_HEIGHT = 630;
 
 const SITE_SUFFIX = " | Digitech Solutions";
 const MAX_META_TITLE = 60 - SITE_SUFFIX.length;
 const CATEGORIES = ["AI", "SEO", "Automation", "QA", "CRM", "Web development", "Web design"];
 const DEFAULT_MODEL = "gemini-3.6-flash";
+const DEFAULT_IMAGE_MODEL = "gemini-3.1-flash-image";
 
 const DEFAULT_CATEGORY = {
   "offshore-vs-local-agency": "Web development",
@@ -604,6 +611,139 @@ async function gemini(prompt) {
   throw lastError;
 }
 
+function coverPrompt(post) {
+  return [
+    "Create one realistic photograph for a blog cover.",
+    "Natural light, real places and objects. Not an illustration, not a 3D render, and not a collage.",
+    "Do not include any text, letters, numbers, logos, watermarks, or brand names.",
+    "Do not copy a known advertisement or another company's photo.",
+    `Scene inspired by this topic, without writing the headline: ${post.title}. ${post.excerpt}`,
+  ].join(" ");
+}
+
+function coverAlt(post) {
+  const scene = String(post.excerpt || post.title).replace(/\s+/g, " ").trim();
+  const alt = `Photograph: ${scene}`;
+  return alt.length > 140 ? `${alt.slice(0, 137)}...` : alt;
+}
+
+function renderCovers(map) {
+  return `/** Cover images written by scripts/generate-blog-post.mjs. The script rewrites this file. */
+export const generatedBlogCovers: Record<
+  string,
+  { src: string; alt: string; creditId: string; width: number; height: number }
+> = ${JSON.stringify(map, null, 2)};
+`;
+}
+
+function parseCoverMap(text) {
+  const match = text.match(/=\s*(\{[\s\S]*\});\s*$/);
+  if (!match) throw new Error("Cover registry is not readable. The post was not published.");
+  return JSON.parse(match[1]);
+}
+
+function loadCoverMap() {
+  if (!existsSync(COVERS_PATH)) return {};
+  return parseCoverMap(read(COVERS_PATH));
+}
+
+function imageBytes(data) {
+  const parts = data.candidates?.[0]?.content?.parts ?? [];
+  for (const part of parts) {
+    if (part.thought) continue;
+    const inline = part.inlineData || part.inline_data;
+    if (inline?.data) return Buffer.from(inline.data, "base64");
+  }
+  return null;
+}
+
+async function geminiImage(prompt) {
+  const model = process.env.GEMINI_IMAGE_MODEL || DEFAULT_IMAGE_MODEL;
+  const key = process.env.GEMINI_API_KEY;
+  let lastError;
+  for (const version of ["v1beta", "v1"]) {
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/${version}/models/${model}:generateContent`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": key,
+        },
+        body: JSON.stringify({
+          contents: [{ role: "user", parts: [{ text: prompt }] }],
+          generationConfig: {
+            responseModalities: ["IMAGE"],
+            imageConfig: { aspectRatio: "16:9" },
+          },
+        }),
+      },
+    );
+    const detail = await response.text();
+    if (response.status === 404) {
+      lastError = new GeminiError(
+        `Gemini image model ${model} was not found on ${version}. Set the Actions variable GEMINI_IMAGE_MODEL to a free image model such as gemini-3.1-flash-image.`,
+        { retryVersion: true },
+      );
+      continue;
+    }
+    if (response.status === 429) {
+      throw new GeminiError("The free Gemini image quota is used up. The post was not published, and the next scheduled run will try again.");
+    }
+    if (!response.ok) {
+      throw new GeminiError(
+        `Cover image request failed (${response.status}). The post was not published. ${detail.slice(0, 240)}`,
+      );
+    }
+    let data;
+    try {
+      data = JSON.parse(detail);
+    } catch {
+      throw new GeminiError("Cover image response was not JSON. The post was not published.");
+    }
+    const bytes = imageBytes(data);
+    if (!bytes) {
+      const reason = data.candidates?.[0]?.finishReason || data.promptFeedback?.blockReason || "empty";
+      throw new GeminiError(`Gemini returned no cover image (${reason}). The post was not published.`);
+    }
+    return bytes;
+  }
+  throw lastError;
+}
+
+async function generateCover(post) {
+  const dest = path.join(COVER_DIR, `${post.slug}-cover.webp`);
+  mkdirSync(COVER_DIR, { recursive: true });
+  let bytes;
+  try {
+    bytes = await geminiImage(coverPrompt(post));
+  } catch (error) {
+    if (existsSync(dest)) rmSync(dest);
+    throw error;
+  }
+  let sharp;
+  try {
+    sharp = (await import("sharp")).default;
+  } catch {
+    throw new Error("sharp is not installed, so the cover could not be saved. Run npm ci before drafting. The post was not published.");
+  }
+  await sharp(bytes).rotate().resize(COVER_WIDTH, COVER_HEIGHT, { fit: "cover", position: "centre" }).webp({ quality: 82 }).toFile(dest);
+  if (!existsSync(dest) || statSync(dest).size < 8000) {
+    if (existsSync(dest)) rmSync(dest);
+    throw new Error("The cover image was empty. The post was not published.");
+  }
+  const map = loadCoverMap();
+  map[post.slug] = {
+    src: `/images/blog/${post.slug}-cover.webp`,
+    alt: coverAlt(post),
+    creditId: `blog-generated-${post.slug}`,
+    width: COVER_WIDTH,
+    height: COVER_HEIGHT,
+  };
+  writeFileSync(COVERS_PATH, renderCovers(map));
+  console.log(`Wrote ${path.relative(ROOT, dest)} (${COVER_WIDTH}x${COVER_HEIGHT}).`);
+}
+
 function parseModelJson(text) {
   const trimmed = text.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
   const start = trimmed.indexOf("{");
@@ -721,6 +861,7 @@ async function main(dryRun) {
     if (available[0]) {
       console.log(`Next topic: ${available[0].title} (${available[0].id})`);
       console.log(`Model: ${process.env.GEMINI_MODEL || DEFAULT_MODEL} on the free Gemini API.`);
+      console.log(`A real run also generates a ${COVER_WIDTH}x${COVER_HEIGHT} cover. If that image fails, nothing is published.`);
     } else {
       console.log("The queue has no fresh topic. A real run would ask the model for one tied to our services.");
     }
@@ -751,6 +892,7 @@ async function main(dryRun) {
 
   const allowed = allowedPaths(services, posts);
   const post = await draftPost(topic, services, posts, allowed, publishedAt);
+  await generateCover(post);
   writeDraft(post, topics, posts);
   console.log(`Wrote lib/blog-generated/${post.slug}.ts (${proseWordCount(post.body)} words).`);
   publish({ action: "write", title: post.title, slug: post.slug, topic: topic.id });
@@ -885,6 +1027,18 @@ function runSelfTest() {
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+
+  const coverSample = renderCovers({
+    "example-post": {
+      src: "/images/blog/example-post-cover.webp",
+      alt: "Photograph of a desk",
+      creditId: "blog-generated-example-post",
+      width: COVER_WIDTH,
+      height: COVER_HEIGHT,
+    },
+  });
+  assert(parseCoverMap(coverSample)["example-post"].width === COVER_WIDTH, "Cover registry should round-trip.");
+  assert(coverPrompt(good).includes("Do not include any text"), "Cover prompt must forbid text in the picture.");
 
   const index = read(INDEX_PATH);
   assert(index.trim() === emptyIndex().trim(), "Empty generated index does not match what the script rewrites.");

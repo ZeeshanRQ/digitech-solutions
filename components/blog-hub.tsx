@@ -201,7 +201,7 @@ function PostMeta({ post }: { post: BlogPost }) {
         <span className="rounded-full border border-brand-200 px-2 py-0.5 font-medium text-brand-600">AI Agents</span>
       ) : null}
       <time dateTime={post.publishedAt} className="text-brand-500">
-        {formatBlogDate(post.publishedAt)} · {post.readMinutes} min
+        {formatBlogDate(post.publishedAt)}
       </time>
     </div>
   );

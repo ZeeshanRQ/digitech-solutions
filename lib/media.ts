@@ -2,6 +2,7 @@
  * Licensed stock photography — see CREDITS.md for source URLs and photographers.
  */
 
+import { generatedBlogCovers } from "@/lib/blog-generated/covers";
 import { caseStudyPortfolioCovers } from "@/lib/portfolio-images";
 
 export type SiteImage = {
@@ -249,6 +250,21 @@ export const serviceImages: Record<string, SiteImage> = {
 };
 
 export const blogCovers: Record<string, SiteImage> = {
+  ...generatedBlogCovers,
+  "offshore-web-agency-vs-local": {
+    src: "/images/blog/offshore-web-agency-vs-local-cover.webp",
+    alt: "Man on a video call with a remote team, a world map on the wall and page sketches in a notebook",
+    creditId: "blog-offshore-vs-local-cover",
+    width: 1200,
+    height: 630,
+  },
+  "what-an-mvp-costs": {
+    src: "/images/blog/what-an-mvp-costs-cover.webp",
+    alt: "Hands arranging coloured sticky notes on a planning sheet beside a calculator and a cost spreadsheet",
+    creditId: "blog-mvp-cost-cover",
+    width: 1200,
+    height: 630,
+  },
   "local-seo-lahore-businesses": {
     src: "/images/blog/local-seo-cover.webp",
     alt: "Street-level view of a busy commercial district suitable for local SEO",
