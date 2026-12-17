@@ -12,6 +12,7 @@ type PageHeroLightProps = {
   image: SiteImageType;
   primaryCta?: { label: string; href?: string; variant?: "primary" | "whatsapp" };
   secondaryCta?: { label: string; href: string };
+  tertiaryCta?: { label: string; href: string };
 };
 
 export function PageHeroLight({
@@ -22,6 +23,7 @@ export function PageHeroLight({
   image,
   primaryCta = { label: "Get a free quote" },
   secondaryCta = { label: "Let's talk", href: "/contact" },
+  tertiaryCta,
 }: PageHeroLightProps) {
   return (
     <section className="relative overflow-hidden border-b border-brand-100 bg-gradient-to-b from-[#edf6f9] via-white to-brand-50">
@@ -46,6 +48,11 @@ export function PageHeroLight({
             <CtaButton variant={primaryCta.variant ?? "primary"} href={primaryCta.href} className="shadow-glow-accent">
               {primaryCta.label}
             </CtaButton>
+            {tertiaryCta ? (
+              <CtaButton variant="secondary" href={tertiaryCta.href}>
+                {tertiaryCta.label}
+              </CtaButton>
+            ) : null}
             <CtaButton variant="secondary" href={secondaryCta.href}>
               {secondaryCta.label}
             </CtaButton>

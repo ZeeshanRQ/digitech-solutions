@@ -27,6 +27,11 @@ const primaryNav = [
     match: (path: string) => path.startsWith("/how-we-work") || path.startsWith("/pricing"),
   },
   { href: "/about", label: "About", match: (path: string) => path.startsWith("/about") },
+  {
+    href: "/partnerships",
+    label: "Partnerships",
+    match: (path: string) => path.startsWith("/partnerships"),
+  },
   { href: "/blog", label: "Blog", match: (path: string) => path.startsWith("/blog") },
   { href: "/contact", label: "Contact", match: (path: string) => path.startsWith("/contact") },
 ];

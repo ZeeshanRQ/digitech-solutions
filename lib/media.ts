@@ -99,6 +99,31 @@ export const sectionPhotos = {
   },
 } satisfies Record<string, SiteImage>;
 
+/** Partnerships page — dedicated AI-generated partnership visuals */
+export const partnershipPhotos = {
+  hero: {
+    src: "/images/partnerships/hero.webp",
+    alt: "Engineers collaborating on code while agency partners join on a video call",
+    creditId: "partnerships-hero-ai",
+    width: 1200,
+    height: 900,
+  },
+  models: {
+    src: "/images/partnerships/models.webp",
+    alt: "Agency and engineering teams sharing a brief, code, and QA checklist at one table",
+    creditId: "partnerships-models-ai",
+    width: 1600,
+    height: 900,
+  },
+  trust: {
+    src: "/images/partnerships/trust.webp",
+    alt: "Partners shaking hands over an NDA and a pilot project checklist on a laptop",
+    creditId: "partnerships-trust-ai",
+    width: 1600,
+    height: 900,
+  },
+} satisfies Record<string, SiteImage>;
+
 export const aboutPhotos = {
   hero: {
     src: "/images/about/team-meeting.webp",

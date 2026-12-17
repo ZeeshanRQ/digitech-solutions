@@ -124,6 +124,7 @@ export function SiteFooter() {
               { href: "/about", label: "About" },
               { href: "/portfolio", label: "Case studies" },
               { href: "/uk", label: "For UK businesses" },
+              { href: "/partnerships", label: "Partnerships" },
               { href: "/how-we-work", label: "How we work" },
               { href: "/blog", label: "Blog" },
               { href: "/news", label: "Industry news" },

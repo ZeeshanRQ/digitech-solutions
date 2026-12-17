@@ -30,10 +30,13 @@ export default function ServicesIndexPage() {
       <section className="section-pad mx-auto max-w-6xl space-y-14">
         <div>
           <Reveal>
-            <SectionHeading title="Digital marketing" description="Campaigns, content, and visibility — scoped to your market." />
+            <SectionHeading
+              title="Software & engineering"
+              description="Build, test, and integrate — the layer behind reliable sites and products."
+            />
           </Reveal>
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {marketingServices.map((s, i) => (
+            {engineeringServices.map((s, i) => (
               <Reveal as="li" key={s.slug} delay={i * 0.03} className="h-full">
                 
                   <ServicesIndexCard service={s} />
@@ -45,13 +48,10 @@ export default function ServicesIndexPage() {
 
         <div>
           <Reveal>
-            <SectionHeading
-              title="Software & engineering"
-              description="Build, test, and integrate — the layer behind reliable sites and products."
-            />
+            <SectionHeading title="Digital marketing" description="Campaigns, content, and visibility — scoped to your market." />
           </Reveal>
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {engineeringServices.map((s, i) => (
+            {marketingServices.map((s, i) => (
               <Reveal as="li" key={s.slug} delay={i * 0.03} className="h-full">
                 
                   <ServicesIndexCard service={s} />

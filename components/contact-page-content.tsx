@@ -37,6 +37,7 @@ export function ContactPageContent() {
         checklist={["Custom quotes after discovery", "Clients around the world", "No fixed price list"]}
         image={sectionPhotos.contactHero}
         primaryCta={{ label: "WhatsApp us", href: whatsappUrl(), variant: "whatsapp" }}
+        tertiaryCta={{ label: "Book a 15-min call", href: siteConfig.contact.calendlyUrl }}
         secondaryCta={{ label: "Send a message", href: "#contact-form" }}
       />
 

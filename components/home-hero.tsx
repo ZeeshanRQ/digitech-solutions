@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { CtaButton } from "@/components/cta-button";
 import { HeroCollage } from "@/components/hero-collage";
+import { siteConfig } from "@/lib/site-config";
 
 export function HomeHero() {
   const reduce = useReducedMotion();
@@ -45,26 +46,28 @@ export function HomeHero() {
         <motion.div {...textMotion}>
           <p className="inline-flex items-center gap-2 rounded-full border border-accent-500/25 bg-white/70 px-3 py-1 text-xs font-bold uppercase tracking-widest text-accent-700 shadow-sm backdrop-blur-sm">
             <span className="h-1.5 w-1.5 rounded-full bg-accent-500" />
-            Web & AI agency
+            Web, AI & QA engineering
           </p>
           <h1 className="font-display mt-4 text-3xl font-bold tracking-tight text-balance sm:text-4xl lg:text-[2.15rem] lg:leading-[1.14] xl:text-[2.5rem] 2xl:text-[2.65rem] 2xl:leading-[1.12]">
-            Grow faster with <span className="text-gradient-dark">marketing that ships</span> — and engineering that
-            holds up
+            Software that <span className="text-gradient-dark">ships</span> — and holds up
           </h1>
           <p className="mt-3 text-base leading-relaxed text-brand-700 lg:text-[0.95rem] lg:leading-snug xl:text-lg">
-            Digitech Solutions combines marketing, SEO, and design with custom websites, apps, and WhatsApp automation
-            — built by engineers, so everything works reliably.
+            Digitech Solutions builds custom web apps, AI automation and tested software for businesses worldwide —
+            with marketing and SEO to help it grow.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <CtaButton variant="primary" className="shadow-glow-accent">
               Get a free quote
+            </CtaButton>
+            <CtaButton variant="secondary" href={siteConfig.contact.calendlyUrl}>
+              Book a 15-min call
             </CtaButton>
             <CtaButton variant="secondary" href="/contact">
               Let&apos;s talk
             </CtaButton>
           </div>
           <ul className="mt-3 hidden flex-wrap gap-x-4 gap-y-1 text-sm text-brand-600 xl:mt-4 xl:flex">
-            {["SEO & paid ads", "Fast websites", "Custom web apps", "WhatsApp automation"].map((item) => (
+            {["Custom web apps", "AI & WhatsApp automation", "QA & test automation", "SEO & marketing"].map((item) => (
               <li key={item} className="flex items-center gap-2">
                 <span className="text-accent-600">✓</span> {item}
               </li>

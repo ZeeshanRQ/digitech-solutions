@@ -29,218 +29,6 @@ const defaultProcess = [
 
 export const services: ServiceDetail[] = [
   {
-    slug: "digital-marketing-paid-ads",
-    title: "Digital Marketing & Paid Ads",
-    category: "marketing",
-    menuTagline: "Meta and Google ads that bring leads",
-    shortDescription:
-      "Meta and Google campaigns built around your audience — tracking, creative, and optimization included.",
-    overview:
-      "We plan and run paid campaigns that match your offer and budget. From audience research to conversion tracking, your ad spend is accounted for with readable reports — not vanity metrics.",
-    includes: [
-      "Channel strategy (Meta, Google, or both)",
-      "Campaign setup with conversion tracking",
-      "Ad copy and creative direction",
-      "Audience testing and budget pacing",
-      "Weekly performance snapshots",
-      "Landing page recommendations",
-    ],
-    process: defaultProcess,
-    faqs: [
-      {
-        question: "What budget do I need to start?",
-        answer:
-          "Ad spend is separate from our management fee. We’ll recommend a realistic spend range in your proposal after discovery.",
-      },
-      {
-        question: "Do you manage creative production?",
-        answer:
-          "We direct creative and can produce basic static ads in-house. Video or studio shoots can be scoped separately.",
-      },
-    ],
-    metaDescription:
-      "Meta and Google ads management from Digitech Solutions: trackable paid campaigns, clear reporting, and creative built around your offer.",
-  },
-  {
-    slug: "social-media-management",
-    title: "Social Media Management",
-    category: "marketing",
-    menuTagline: "Consistent posts, real engagement",
-    shortDescription:
-      "Consistent posting, community replies, and content calendars aligned with your brand.",
-    overview:
-      "Your social channels should support sales — not just look active. We handle planning, publishing, and light community management with brand-consistent visuals and copy.",
-    includes: [
-      "Content calendar (monthly)",
-      "Post design and captions",
-      "Platform-specific formats",
-      "Comment/DM response guidelines",
-      "Monthly performance summary",
-      "Optional paid boost coordination",
-    ],
-    process: defaultProcess,
-    faqs: [
-      {
-        question: "Which platforms do you support?",
-        answer: "Instagram, Facebook, LinkedIn, and TikTok are the platforms we use most often.",
-      },
-      {
-        question: "Do you shoot photo/video on-site?",
-        answer:
-          "We can coordinate shoots or work from your assets. On-site production is quoted separately.",
-      },
-    ],
-    metaDescription:
-      "Social media management from Digitech Solutions — content, design, and reporting for your channels.",
-  },
-  {
-    slug: "seo",
-    title: "SEO & Local SEO",
-    category: "marketing",
-    menuTagline: "Rank higher on Google and Maps",
-    shortDescription:
-      "Technical SEO, local listings, and content that helps customers find you on Google.",
-    overview:
-      "Ranking well locally means sharp local signals and fast, trustworthy pages. We audit your site, fix technical issues, optimize Google Business Profile, and build content around real search intent.",
-    includes: [
-      "Technical SEO audit & fixes",
-      "On-page optimization",
-      "Google Business Profile optimization",
-      "Local citation recommendations",
-      "Content briefs for target keywords",
-      "Monthly rank & traffic reporting",
-    ],
-    process: defaultProcess,
-    faqs: [
-      {
-        question: "How long until SEO results?",
-        answer:
-          "Local SEO often shows movement in 8–12 weeks; competitive terms take longer. We set expectations upfront.",
-      },
-      {
-        question: "Do you guarantee page-one rankings?",
-        answer:
-          "No ethical agency guarantees positions. We guarantee documented work and transparent reporting.",
-      },
-    ],
-    metaDescription:
-      "SEO and local SEO from Digitech Solutions — technical fixes, Google Business Profile work, and useful content.",
-  },
-  {
-    slug: "website-ecommerce-design",
-    title: "Website & E-commerce Design",
-    category: "marketing",
-    menuTagline: "Fast sites built to convert",
-    shortDescription:
-      "Fast, mobile-first websites and stores — built to convert, not just to sit on a generic template.",
-    overview:
-      "We design and develop marketing sites and e-commerce experiences that load quickly and guide visitors to WhatsApp, forms, or checkout. Clean UX, strong Core Web Vitals, and SEO-ready structure.",
-    includes: [
-      "UX wireframes & visual design",
-      "Responsive Next.js or static build",
-      "Contact/WhatsApp CTAs",
-      "Basic on-page SEO setup",
-      "Analytics & Search Console hookup",
-      "Training handoff documentation",
-    ],
-    process: defaultProcess,
-    faqs: [
-      {
-        question: "WordPress or custom?",
-        answer:
-          "We prefer modern static or Next.js stacks for speed and security. WordPress is available if you require it.",
-      },
-      {
-        question: "Who provides domain and hosting?",
-        answer:
-          "You retain ownership. We recommend providers and can deploy for you.",
-      },
-    ],
-    metaDescription:
-      "Website and e-commerce development from Digitech Solutions — fast, modern sites built to be clear and usable.",
-  },
-  {
-    slug: "branding-business-naming",
-    title: "Branding & Business Naming",
-    category: "marketing",
-    menuTagline: "Names and visuals that fit you",
-    shortDescription:
-      "Naming workshops, identity systems, and guidelines that scale across web and print.",
-    overview:
-      "A coherent brand helps every ad and page convert better. We facilitate naming, define voice and visuals, and deliver assets your team can reuse.",
-    includes: [
-      "Naming shortlist & rationale",
-      "Logo concepts (vector)",
-      "Color, type, and spacing system",
-      "Basic brand guidelines PDF",
-      "Social profile templates",
-      "Domain availability check (advisory)",
-    ],
-    process: defaultProcess,
-    faqs: [
-      {
-        question: "How many naming rounds?",
-        answer: "Typically two structured rounds with trademark disclaimer — legal registration is your responsibility.",
-      },
-    ],
-    metaDescription:
-      "Branding and business naming from Digitech Solutions — logo, identity, and guidelines you can use everywhere.",
-  },
-  {
-    slug: "graphic-design-3d-modelling",
-    title: "Graphic Design & 3D Modelling",
-    category: "marketing",
-    menuTagline: "Print, social, and 3D visuals",
-    shortDescription:
-      "Campaign creatives, brochures, signage mockups, and 3D visuals for pitches and web.",
-    overview:
-      "From social ads to exhibition visuals, we produce design assets that match your brand system — including lightweight 3D mockups for stalls, packaging, or product hero shots.",
-    includes: [
-      "Print & digital layout design",
-      "Social ad sizes",
-      "3D mockups / simple modelling",
-      "Source files on delivery",
-      "Revision rounds per scope",
-      "Export for web and print",
-    ],
-    process: defaultProcess,
-    faqs: [
-      {
-        question: "What 3D tools do you use?",
-        answer: "Blender and similar tools for mockups; complex CAD may need a specialist partner.",
-      },
-    ],
-    metaDescription:
-      "Graphic design and 3D modelling for marketing and signage, from Digitech Solutions.",
-  },
-  {
-    slug: "content-writing",
-    title: "Content Writing",
-    category: "marketing",
-    menuTagline: "Web copy and blogs that read well",
-    shortDescription:
-      "Website copy, blogs, and ad scripts tuned for your audience and search intent.",
-    overview:
-      "Clear writing turns traffic into leads. We produce landing pages, service pages, blogs, and ad copy with SEO structure — without keyword stuffing.",
-    includes: [
-      "Briefs aligned to SEO targets",
-      "Website & landing page copy",
-      "Blog articles",
-      "Ad and social captions",
-      "Proofreading & tone guide",
-      "CMS-ready formatting",
-    ],
-    process: defaultProcess,
-    faqs: [
-      {
-        question: "English, Urdu, or both?",
-        answer: "Primarily English for web SEO; Urdu copy can be scoped for social or print.",
-      },
-    ],
-    metaDescription:
-      "SEO content writing from Digitech Solutions — web copy and blogs that stay on-brand.",
-  },
-  {
     slug: "full-stack-web-development",
     title: "Full-Stack Web Development",
     category: "engineering",
@@ -478,6 +266,218 @@ export const services: ServiceDetail[] = [
     ],
     metaDescription:
       "n8n workflow automation from Digitech Solutions — CRM, Sheets, WhatsApp and reporting integrations.",
+  },
+  {
+    slug: "digital-marketing-paid-ads",
+    title: "Digital Marketing & Paid Ads",
+    category: "marketing",
+    menuTagline: "Meta and Google ads that bring leads",
+    shortDescription:
+      "Meta and Google campaigns built around your audience — tracking, creative, and optimization included.",
+    overview:
+      "We plan and run paid campaigns that match your offer and budget. From audience research to conversion tracking, your ad spend is accounted for with readable reports — not vanity metrics.",
+    includes: [
+      "Channel strategy (Meta, Google, or both)",
+      "Campaign setup with conversion tracking",
+      "Ad copy and creative direction",
+      "Audience testing and budget pacing",
+      "Weekly performance snapshots",
+      "Landing page recommendations",
+    ],
+    process: defaultProcess,
+    faqs: [
+      {
+        question: "What budget do I need to start?",
+        answer:
+          "Ad spend is separate from our management fee. We’ll recommend a realistic spend range in your proposal after discovery.",
+      },
+      {
+        question: "Do you manage creative production?",
+        answer:
+          "We direct creative and can produce basic static ads in-house. Video or studio shoots can be scoped separately.",
+      },
+    ],
+    metaDescription:
+      "Meta and Google ads management from Digitech Solutions: trackable paid campaigns, clear reporting, and creative built around your offer.",
+  },
+  {
+    slug: "social-media-management",
+    title: "Social Media Management",
+    category: "marketing",
+    menuTagline: "Consistent posts, real engagement",
+    shortDescription:
+      "Consistent posting, community replies, and content calendars aligned with your brand.",
+    overview:
+      "Your social channels should support sales — not just look active. We handle planning, publishing, and light community management with brand-consistent visuals and copy.",
+    includes: [
+      "Content calendar (monthly)",
+      "Post design and captions",
+      "Platform-specific formats",
+      "Comment/DM response guidelines",
+      "Monthly performance summary",
+      "Optional paid boost coordination",
+    ],
+    process: defaultProcess,
+    faqs: [
+      {
+        question: "Which platforms do you support?",
+        answer: "Instagram, Facebook, LinkedIn, and TikTok are the platforms we use most often.",
+      },
+      {
+        question: "Do you shoot photo/video on-site?",
+        answer:
+          "We can coordinate shoots or work from your assets. On-site production is quoted separately.",
+      },
+    ],
+    metaDescription:
+      "Social media management from Digitech Solutions — content, design, and reporting for your channels.",
+  },
+  {
+    slug: "seo",
+    title: "SEO & Local SEO",
+    category: "marketing",
+    menuTagline: "Rank higher on Google and Maps",
+    shortDescription:
+      "Technical SEO, local listings, and content that helps customers find you on Google.",
+    overview:
+      "Ranking well locally means sharp local signals and fast, trustworthy pages. We audit your site, fix technical issues, optimize Google Business Profile, and build content around real search intent.",
+    includes: [
+      "Technical SEO audit & fixes",
+      "On-page optimization",
+      "Google Business Profile optimization",
+      "Local citation recommendations",
+      "Content briefs for target keywords",
+      "Monthly rank & traffic reporting",
+    ],
+    process: defaultProcess,
+    faqs: [
+      {
+        question: "How long until SEO results?",
+        answer:
+          "Local SEO often shows movement in 8–12 weeks; competitive terms take longer. We set expectations upfront.",
+      },
+      {
+        question: "Do you guarantee page-one rankings?",
+        answer:
+          "No ethical agency guarantees positions. We guarantee documented work and transparent reporting.",
+      },
+    ],
+    metaDescription:
+      "SEO and local SEO from Digitech Solutions — technical fixes, Google Business Profile work, and useful content.",
+  },
+  {
+    slug: "website-ecommerce-design",
+    title: "Website & E-commerce Design",
+    category: "marketing",
+    menuTagline: "Fast sites built to convert",
+    shortDescription:
+      "Fast, mobile-first websites and stores — built to convert, not just to sit on a generic template.",
+    overview:
+      "We design and develop marketing sites and e-commerce experiences that load quickly and guide visitors to WhatsApp, forms, or checkout. Clean UX, strong Core Web Vitals, and SEO-ready structure.",
+    includes: [
+      "UX wireframes & visual design",
+      "Responsive Next.js or static build",
+      "Contact/WhatsApp CTAs",
+      "Basic on-page SEO setup",
+      "Analytics & Search Console hookup",
+      "Training handoff documentation",
+    ],
+    process: defaultProcess,
+    faqs: [
+      {
+        question: "WordPress or custom?",
+        answer:
+          "We prefer modern static or Next.js stacks for speed and security. WordPress is available if you require it.",
+      },
+      {
+        question: "Who provides domain and hosting?",
+        answer:
+          "You retain ownership. We recommend providers and can deploy for you.",
+      },
+    ],
+    metaDescription:
+      "Website and e-commerce development from Digitech Solutions — fast, modern sites built to be clear and usable.",
+  },
+  {
+    slug: "branding-business-naming",
+    title: "Branding & Business Naming",
+    category: "marketing",
+    menuTagline: "Names and visuals that fit you",
+    shortDescription:
+      "Naming workshops, identity systems, and guidelines that scale across web and print.",
+    overview:
+      "A coherent brand helps every ad and page convert better. We facilitate naming, define voice and visuals, and deliver assets your team can reuse.",
+    includes: [
+      "Naming shortlist & rationale",
+      "Logo concepts (vector)",
+      "Color, type, and spacing system",
+      "Basic brand guidelines PDF",
+      "Social profile templates",
+      "Domain availability check (advisory)",
+    ],
+    process: defaultProcess,
+    faqs: [
+      {
+        question: "How many naming rounds?",
+        answer: "Typically two structured rounds with trademark disclaimer — legal registration is your responsibility.",
+      },
+    ],
+    metaDescription:
+      "Branding and business naming from Digitech Solutions — logo, identity, and guidelines you can use everywhere.",
+  },
+  {
+    slug: "graphic-design-3d-modelling",
+    title: "Graphic Design & 3D Modelling",
+    category: "marketing",
+    menuTagline: "Print, social, and 3D visuals",
+    shortDescription:
+      "Campaign creatives, brochures, signage mockups, and 3D visuals for pitches and web.",
+    overview:
+      "From social ads to exhibition visuals, we produce design assets that match your brand system — including lightweight 3D mockups for stalls, packaging, or product hero shots.",
+    includes: [
+      "Print & digital layout design",
+      "Social ad sizes",
+      "3D mockups / simple modelling",
+      "Source files on delivery",
+      "Revision rounds per scope",
+      "Export for web and print",
+    ],
+    process: defaultProcess,
+    faqs: [
+      {
+        question: "What 3D tools do you use?",
+        answer: "Blender and similar tools for mockups; complex CAD may need a specialist partner.",
+      },
+    ],
+    metaDescription:
+      "Graphic design and 3D modelling for marketing and signage, from Digitech Solutions.",
+  },
+  {
+    slug: "content-writing",
+    title: "Content Writing",
+    category: "marketing",
+    menuTagline: "Web copy and blogs that read well",
+    shortDescription:
+      "Website copy, blogs, and ad scripts tuned for your audience and search intent.",
+    overview:
+      "Clear writing turns traffic into leads. We produce landing pages, service pages, blogs, and ad copy with SEO structure — without keyword stuffing.",
+    includes: [
+      "Briefs aligned to SEO targets",
+      "Website & landing page copy",
+      "Blog articles",
+      "Ad and social captions",
+      "Proofreading & tone guide",
+      "CMS-ready formatting",
+    ],
+    process: defaultProcess,
+    faqs: [
+      {
+        question: "English, Urdu, or both?",
+        answer: "Primarily English for web SEO; Urdu copy can be scoped for social or print.",
+      },
+    ],
+    metaDescription:
+      "SEO content writing from Digitech Solutions — web copy and blogs that stay on-brand.",
   },
 ];
 

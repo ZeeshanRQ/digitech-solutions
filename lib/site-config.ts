@@ -43,6 +43,8 @@ export const siteConfig = {
       defaultMessage:
         "Hi Digitech Solutions — I'd like a free quote for your services.",
     },
+    /** 15-min discovery call booking (opens in a new tab). */
+    calendlyUrl: "https://calendly.com/YOUR-LINK",
   },
 
   /** Web3Forms public access key (safe to expose). Empty falls back to mailto. */
@@ -92,4 +94,21 @@ export function whatsappUrl(message?: string): string {
     message ?? siteConfig.contact.whatsapp.defaultMessage,
   );
   return `https://wa.me/${siteConfig.contact.whatsapp.number}?text=${text}`;
+}
+
+/** True when `calendlyUrl` is a real link (not empty or the YOUR-LINK placeholder). */
+export function hasCalendlyUrl(): boolean {
+  const url = siteConfig.contact.calendlyUrl.trim();
+  return url.length > 0 && !url.includes("YOUR-LINK");
+}
+
+/**
+ * Prefer Calendly when configured; otherwise WhatsApp (same channel as "Get a free quote").
+ */
+export function bookingCallUrl(whatsappMessage?: string): string {
+  if (hasCalendlyUrl()) return siteConfig.contact.calendlyUrl;
+  return whatsappUrl(
+    whatsappMessage ??
+      "Hi Digitech Solutions — I'd like to book a partnership call.",
+  );
 }

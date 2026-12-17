@@ -26,13 +26,13 @@ export const homeStats: HomeStat[] = [
   },
   {
     kind: "text",
-    text: "24/7",
-    label: "WhatsApp support",
-    note: "Quick replies, real people",
+    text: "Fast replies",
+    label: "Support",
+    note: "in your time zone",
   },
   {
     kind: "numeric",
-    value: 13,
+    value: 15,
     label: "Services offered",
     note: "Marketing + engineering",
   },

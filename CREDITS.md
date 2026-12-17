@@ -56,6 +56,9 @@ Created November 2025 for Digitech Solutions. **Not photographs of real people o
 | `public/images/hero/collaboration-secondary.webp` | *(unused v4)* — retained in repo only | `hero-collaboration-secondary` |
 | `public/images/about/team-meeting.webp` | About hero | `about-team-meeting` |
 | `public/images/about/workspace.webp` | About — workspace section | `about-workspace` |
+| `public/images/partnerships/hero.webp` | Partnerships page hero | `partnerships-hero-ai` |
+| `public/images/partnerships/models.webp` | Partnerships — models band | `partnerships-models-ai` |
+| `public/images/partnerships/trust.webp` | Partnerships — how we work band | `partnerships-trust-ai` |
 
 ## Unsplash License
 
