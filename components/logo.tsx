@@ -7,7 +7,7 @@ type LogoProps = {
   variant?: "default" | "onDark";
 };
 
-/** Cropped wordmark from assets/brand/logo-transparent.png (see scripts/generate-brand-icons.mjs). */
+/** Full lockup from assets/brand/logo-transparent.png (1051×639), shadow cropped off. */
 const LOGO = { width: 877, height: 434 };
 
 export function Logo({ className = "", variant = "default" }: LogoProps) {
@@ -20,8 +20,8 @@ export function Logo({ className = "", variant = "default" }: LogoProps) {
         width={LOGO.width}
         height={LOGO.height}
         preload={!onDark}
-        sizes="180px"
-        className="h-14 w-auto sm:h-16"
+        sizes="(max-width: 1023px) 160px, 210px"
+        className="h-[72px] w-auto lg:h-[100px]"
         style={{ width: "auto" }}
       />
     </Link>
