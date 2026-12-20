@@ -3,6 +3,7 @@ import { whatsappUrl } from "@/lib/site-config";
 
 type CtaButtonProps = {
   variant?: "primary" | "secondary" | "whatsapp";
+  size?: "default" | "compact";
   href?: string;
   className?: string;
   children?: React.ReactNode;
@@ -10,12 +11,15 @@ type CtaButtonProps = {
 
 export function CtaButton({
   variant = "primary",
+  size = "default",
   href,
   className = "",
   children = "Get a free quote",
 }: CtaButtonProps) {
-  const base =
-    "inline-flex items-center justify-center rounded-xl px-6 py-3 text-sm font-bold tracking-tight transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] hover:scale-[1.02]";
+  const compact = size === "compact";
+  const base = compact
+    ? "inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold tracking-tight transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+    : "inline-flex items-center justify-center rounded-xl px-6 py-3 text-sm font-bold tracking-tight transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] hover:scale-[1.02]";
 
   const variants = {
     primary: `${base} bg-gradient-to-r from-accent-400 to-accent-500 text-brand-950 hover:from-accent-300 hover:to-accent-400 focus-visible:outline-accent-500`,

@@ -51,7 +51,7 @@ function NavItem({
     <Link
       href={href}
       onClick={onClick}
-      className={`group relative rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${navFocusClass} ${
+      className={`group relative rounded-lg px-2.5 py-2 text-sm font-semibold transition-colors ${navFocusClass} ${
         active ? "text-accent-600" : "text-brand-700 hover:text-brand-900"
       }`}
     >
@@ -233,7 +233,7 @@ export function SiteHeader() {
         >
           <Logo />
 
-          <nav className="ml-auto hidden items-center gap-0.5 lg:flex" aria-label="Main">
+          <nav className="ml-auto hidden items-center gap-0 xl:flex" aria-label="Main">
             <NavItem href="/" label="Home" active={pathname === "/"} />
 
             <div
@@ -244,7 +244,7 @@ export function SiteHeader() {
             >
               <button
                 type="button"
-                className={`group relative flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${navFocusClass} ${
+                className={`group relative flex items-center gap-1 rounded-lg px-2.5 py-2 text-sm font-semibold transition-colors ${navFocusClass} ${
                   servicesActive ? "text-accent-600" : "text-brand-700 hover:text-brand-900"
                 }`}
                 aria-expanded={megaOpen}
@@ -284,13 +284,13 @@ export function SiteHeader() {
               ))}
           </nav>
 
-          <div className="ml-4 hidden lg:flex">
-            <CtaButton className="whitespace-nowrap shadow-glow-accent" />
+          <div className="ml-3 hidden xl:flex">
+            <CtaButton size="compact" className="whitespace-nowrap shadow-sm shadow-accent-500/20" />
           </div>
 
           <button
             type="button"
-            className="rounded-xl border border-brand-100 p-2.5 text-brand-800 transition hover:bg-brand-50 lg:hidden"
+            className="rounded-xl border border-brand-100 p-2.5 text-brand-800 transition hover:bg-brand-50 xl:hidden"
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-panel"
             onClick={() => setMobileOpen((v) => !v)}
@@ -302,7 +302,7 @@ export function SiteHeader() {
       </div>
 
       {mobileOpen ? (
-        <div className="fixed inset-0 z-[60] lg:hidden" role="dialog" aria-modal="true" id="mobile-nav-panel">
+        <div className="fixed inset-0 z-[60] xl:hidden" role="dialog" aria-modal="true" id="mobile-nav-panel">
           <button
             type="button"
             className="absolute inset-0 bg-brand-950/40 backdrop-blur-sm"

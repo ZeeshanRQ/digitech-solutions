@@ -46,7 +46,7 @@ const techIcons = [Braces, Server, Workflow, Bot, TestTubes];
 const howIcons = [Shield, Handshake, Clock, FileCheck, MessageSquare];
 
 export const metadata = buildMetadata({
-  title: "Technology Partnerships & Offshore Development",
+  title: "Partnerships & Offshore Development",
   description:
     "Partner with Digitech Solutions for white-label development, dedicated engineers, and QA support. Help your agency deliver more projects without hiring.",
   path: "/partnerships",
