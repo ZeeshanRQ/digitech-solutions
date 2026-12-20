@@ -44,7 +44,7 @@ export const siteConfig = {
         "Hi Digitech Solutions — I'd like a free quote for your services.",
     },
     /** 15-min discovery call booking (opens in a new tab). */
-    calendlyUrl: "https://calendly.com/YOUR-LINK",
+    calendlyUrl: "https://calendly.com/digitechsolutionspk",
   },
 
   /** Web3Forms public access key (safe to expose). Empty falls back to mailto. */
@@ -109,6 +109,6 @@ export function bookingCallUrl(whatsappMessage?: string): string {
   if (hasCalendlyUrl()) return siteConfig.contact.calendlyUrl;
   return whatsappUrl(
     whatsappMessage ??
-      "Hi Digitech Solutions — I'd like to book a partnership call.",
+      "Hi Digitech Solutions — I'd like to book a 15-min call.",
   );
 }

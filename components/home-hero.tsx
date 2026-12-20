@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { CtaButton } from "@/components/cta-button";
 import { HeroCollage } from "@/components/hero-collage";
-import { siteConfig } from "@/lib/site-config";
+import { bookingCallUrl } from "@/lib/site-config";
 
 export function HomeHero() {
   const reduce = useReducedMotion();
@@ -59,7 +59,10 @@ export function HomeHero() {
             <CtaButton variant="primary" className="shadow-glow-accent">
               Get a free quote
             </CtaButton>
-            <CtaButton variant="secondary" href={siteConfig.contact.calendlyUrl}>
+            <CtaButton
+              variant="secondary"
+              href={bookingCallUrl("Hi Digitech Solutions — I'd like to book a 15-min call.")}
+            >
               Book a 15-min call
             </CtaButton>
             <CtaButton variant="secondary" href="/contact">

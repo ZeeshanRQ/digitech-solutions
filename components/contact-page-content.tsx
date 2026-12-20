@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { Mail, MapPin, MessageCircle, Phone, Clock } from "lucide-react";
-import { siteConfig, whatsappUrl } from "@/lib/site-config";
+import { bookingCallUrl, siteConfig, whatsappUrl } from "@/lib/site-config";
 import { contactFaqs, contactNextSteps } from "@/lib/contact-content";
 import { PageHeroLight } from "@/components/page-hero-light";
 import { sectionPhotos } from "@/lib/media";
@@ -37,7 +37,10 @@ export function ContactPageContent() {
         checklist={["Custom quotes after discovery", "Clients around the world", "No fixed price list"]}
         image={sectionPhotos.contactHero}
         primaryCta={{ label: "WhatsApp us", href: whatsappUrl(), variant: "whatsapp" }}
-        tertiaryCta={{ label: "Book a 15-min call", href: siteConfig.contact.calendlyUrl }}
+        tertiaryCta={{
+          label: "Book a 15-min call",
+          href: bookingCallUrl("Hi Digitech Solutions — I'd like to book a 15-min call."),
+        }}
         secondaryCta={{ label: "Send a message", href: "#contact-form" }}
       />
 
