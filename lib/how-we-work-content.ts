@@ -58,9 +58,9 @@ export const howWeWorkExpectations = [
 
 export const howWeWorkFaqs: ServiceFAQ[] = [
   {
-    question: "Do you publish fixed prices on the website?",
+    question: "Do you publish starting prices on the website?",
     answer:
-      "No. Every brief is different, so we quote after discovery. You receive a custom proposal with deliverables and timeline — share your goal on WhatsApp or the contact form and we will reply with clear next steps.",
+      "Yes. Hourly work starts from $25/hr and projects start from $1,000. A paid discovery or pilot is available when the brief needs a first step. The final quote is written after a call.",
   },
   {
     question: "How do we start working together?",

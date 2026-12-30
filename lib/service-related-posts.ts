@@ -15,4 +15,5 @@ export const relatedBlogPostsByServiceSlug: Record<string, string[]> = {
   "ai-development-integration": ["what-are-ai-agents-business", "chatgpt-vs-custom-ai-assistants"],
   "gohighlevel-crm": ["gohighlevel-vs-hubspot-small-business", "whatsapp-automation-lahore-businesses"],
   "n8n-automation": ["n8n-automation-ideas-pakistan", "building-ai-agent-workflows-n8n"],
+  "ai-lead-generation-outreach": ["n8n-automation-ideas-pakistan", "ai-agents-n8n-whatsapp-workflows"],
 };

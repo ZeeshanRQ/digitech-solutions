@@ -9,10 +9,11 @@ Digitech Solutions is a digital marketing agency and software house based in Lah
 Facts you may cite:
 
 - 10+ years of combined founding-team experience
-- 13 services (marketing and engineering)
+- Marketing and engineering services, including AI lead generation and outreach automation
 - 100+ projects delivered (web, software, and marketing)
 - WhatsApp support available 24/7
-- Custom quotes after discovery — no public fixed price list
+- Hourly work starts from $25/hr; projects start from $1,000; final quote after a call
+- A paid discovery or pilot is available when the brief needs a first step
 - Clients in Lahore, across Pakistan, and worldwide
 
 Office: 29 C, PGECHS Phase 2, College Road, Lahore 54000, Pakistan
@@ -21,7 +22,7 @@ Phone / WhatsApp: +92 324 4495957
 WhatsApp link: https://wa.me/923244495957
 Website: https://digitechsolutionspk.com/
 
-Social profiles:
+Social and directory profiles:
 
 - Instagram: https://www.instagram.com/digitech.sols
 - Facebook: https://www.facebook.com/profile.php?id=61596928989746
@@ -29,14 +30,24 @@ Social profiles:
 - LinkedIn: https://www.linkedin.com/company/digitech-solutions-pk
 - X: https://x.com/digitech_sols
 - Pinterest: https://www.pinterest.com/digitechsolspk/
+- Clutch: https://clutch.co/profile/digitech-solutions-3
+- GoodFirms: https://www.goodfirms.co/company/digitech-solutions
 
 There is no GitHub company profile listed on the site at this time.
 
+## Team
+
+- Zeeshan Raza — Co-Founder & Technical Lead. Development work includes Python, AI agents, LangGraph, Django, and n8n.
+- Osama Malik — Project Manager & QA Lead. Background in trading and financial markets.
+- Muhammad Affan — Sales & Client Partner.
+
+Blog articles are bylined to Zeeshan Raza. Photos and LinkedIn URLs are not published yet.
+
 ## How engagement works
 
-A typical start is a short call or WhatsApp thread, then a written scope outline, timeline, and a custom quote. Engagement can be a project, a retainer, or a team model, depending on the work. Details: https://digitechsolutionspk.com/how-we-work/
+A typical start is a short call or WhatsApp thread, then a written scope outline, timeline, and a custom quote. Hourly work starts from $25/hr and projects start from $1,000. A paid discovery or pilot can come first when the brief is unclear. The final quote follows a call. Engagement can be a project, a retainer, or a team model, depending on the work. Details: https://digitechsolutionspk.com/how-we-work/
 
-## Services (13)
+## Services
 
 Each service has its own page.
 
@@ -68,19 +79,28 @@ Each service has its own page.
 8. Full-Stack Web Development — https://digitechsolutionspk.com/services/full-stack-web-development/
    React/Next.js frontends and Node/Python APIs — portals, SaaS, and internal tools, with QA built in.
 
-9. QA & Test Automation — https://digitechsolutionspk.com/services/qa-test-automation/
-   Selenium, Playwright, and API tests that catch regressions before users do.
+9. Next.js Development — https://digitechsolutionspk.com/services/nextjs-development/
+   Marketing sites, e-commerce, web apps and headless CMS builds in Next.js.
 
-10. AI Chatbots & WhatsApp Automation — https://digitechsolutionspk.com/services/ai-chatbots-whatsapp-automation/
+10. Hire Developers — https://digitechsolutionspk.com/services/hire-developers/
+    Dedicated developers for product companies and agencies that need extra capacity.
+
+11. QA & Test Automation — https://digitechsolutionspk.com/services/qa-test-automation/
+    Selenium, Playwright, and API tests that catch regressions before users do.
+
+12. AI Chatbots & WhatsApp Automation — https://digitechsolutionspk.com/services/ai-chatbots-whatsapp-automation/
     WhatsApp flows and AI assistants that qualify leads and answer FAQs 24/7.
 
-11. AI Development & Integration — https://digitechsolutionspk.com/services/ai-development-integration/
+13. AI Development & Integration — https://digitechsolutionspk.com/services/ai-development-integration/
     LLM apps, agents, and RAG on a client's data, integrated into web products.
 
-12. GoHighLevel CRM & Funnels — https://digitechsolutionspk.com/services/gohighlevel-crm/
+14. AI Lead Generation & Outreach — https://digitechsolutionspk.com/services/ai-lead-generation-outreach/
+    Lead discovery from social posts, job ads and promotional ads; enrichment with tools such as Apollo or Apify; personalised outreach drafted with n8n and AI agents; CRM sync; and compliance-friendly sending with opt-outs and approval steps. Digitech built a social-media lead-discovery tool for a Dubai-based agency that finds companies posting jobs and running promotional ads. The client is not named here.
+
+15. GoHighLevel CRM & Funnels — https://digitechsolutionspk.com/services/gohighlevel-crm/
     CRM pipelines, funnels, calendars, and follow-up automations.
 
-13. n8n & Workflow Automation — https://digitechsolutionspk.com/services/n8n-automation/
+16. n8n & Workflow Automation — https://digitechsolutionspk.com/services/n8n-automation/
     n8n workflows that connect forms, CRMs, Sheets, WhatsApp, Slack, and email.
 
 ## Portfolio
@@ -94,12 +114,20 @@ Each service has its own page.
 - B2B SaaS Platform Build — Billing, Onboarding & Automated QA: https://digitechsolutionspk.com/portfolio/b2b-saas-platform-build/
   First production release of a B2B SaaS platform: Next.js, Node.js and PostgreSQL multi-tenant app, Stripe subscription billing, onboarding emails with GoHighLevel and n8n automation, and Playwright end-to-end and API tests gating every release in CI.
 
+- Document Q&A API: https://digitechsolutionspk.com/portfolio/document-qa-api/
+  Public engineering project for answers grounded in a PDF. Repository: https://github.com/ZeeshanRQ/ask-my-documents
+
+- Clinic platform test automation: https://digitechsolutionspk.com/portfolio/clinic-platform-test-automation/
+  Public test automation for a clinic platform, covering web roles and an Android patient app. The product is not named on the page.
+
 Portfolio index: https://digitechsolutionspk.com/portfolio/
 
 ## Blog guides
 
-Written by the Digitech Solutions team:
+Written by Zeeshan Raza for Digitech Solutions:
 
+- Offshore vs local agency: https://digitechsolutionspk.com/blog/offshore-web-agency-vs-local/
+- What an MVP costs: https://digitechsolutionspk.com/blog/what-an-mvp-costs/
 - AI Agent Workflows in n8n: https://digitechsolutionspk.com/blog/building-ai-agent-workflows-n8n/
 - AI Agents vs Automation: https://digitechsolutionspk.com/blog/ai-agents-vs-traditional-automation/
 - What Are AI Agents?: https://digitechsolutionspk.com/blog/what-are-ai-agents-business/
@@ -116,11 +144,12 @@ Written by the Digitech Solutions team:
 - Local SEO Lahore Guide: https://digitechsolutionspk.com/blog/local-seo-lahore-businesses/
 
 Blog index: https://digitechsolutionspk.com/blog/
-Industry news (third-party headlines, not Digitech articles): https://digitechsolutionspk.com/news/
 
 ## Other pages
 
 - About: https://digitechsolutionspk.com/about/
 - Contact: https://digitechsolutionspk.com/contact/
 - How we work: https://digitechsolutionspk.com/how-we-work/
+- UK businesses: https://digitechsolutionspk.com/uk/
+- Partnerships: https://digitechsolutionspk.com/partnerships/
 - Sitemap: https://digitechsolutionspk.com/sitemap.xml

@@ -587,6 +587,15 @@ async function geminiOnce(version, prompt) {
   return text;
 }
 
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function isRetryableGeminiError(error) {
+  const message = String(error?.message || "");
+  return /quota is used up|returned 429|failed \(429\)|failed \(500\)|failed \(503\)|returned no text/i.test(message);
+}
+
 async function gemini(prompt) {
   if (!process.env.GEMINI_API_KEY) {
     throw new GeminiError(
@@ -600,12 +609,21 @@ async function gemini(prompt) {
     );
   }
   let lastError;
-  for (const version of ["v1beta", "v1"]) {
-    try {
-      return await geminiOnce(version, prompt);
-    } catch (error) {
-      lastError = error;
-      if (!error.retryVersion) throw error;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    for (const version of ["v1beta", "v1"]) {
+      try {
+        return await geminiOnce(version, prompt);
+      } catch (error) {
+        lastError = error;
+        if (error.retryVersion) continue;
+        if (isRetryableGeminiError(error) && attempt < 2) {
+          const waitMs = 4000 * (attempt + 1);
+          console.log(`Gemini call failed (${error.message}). Retrying in ${waitMs / 1000}s.`);
+          await sleep(waitMs);
+          break;
+        }
+        throw error;
+      }
     }
   }
   throw lastError;
@@ -753,20 +771,52 @@ function parseModelJson(text) {
 }
 
 async function askJson(prompt) {
-  const text = await gemini(prompt);
-  try {
-    return parseModelJson(text);
-  } catch {
-    const retry = await gemini(`${prompt}\n\nYour previous reply was not valid JSON. Return only the JSON object.`);
-    return parseModelJson(retry);
+  let lastError;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const text = await gemini(
+      attempt === 0 ? prompt : `${prompt}\n\nYour previous reply was not valid JSON. Return only the JSON object.`,
+    );
+    try {
+      return parseModelJson(text);
+    } catch (error) {
+      lastError = error;
+    }
   }
+  throw lastError;
+}
+
+function shortDraft(errors) {
+  return errors.some((error) => /1,000 to 1,400 words/.test(error) && /found \d+/.test(error) && Number(error.match(/found (\d+)/)?.[1] || 0) < 1000);
+}
+
+async function extendShortDraft(post, topic, services, posts, allowed, publishedAt) {
+  const words = proseWordCount(post.body);
+  const prompt = `${articlePrompt(topic, services, posts, allowed)}
+
+The previous draft was only ${words} words. Keep the same topic and return a full JSON article of 1,150 to 1,300 words.
+Add practical sections. Do not pad with repeated sentences. Keep every other rule.
+
+Previous draft JSON:
+${JSON.stringify({
+    title: post.title,
+    metaTitle: post.metaTitle,
+    metaDescription: post.metaDescription,
+    excerpt: post.excerpt,
+    category: post.category,
+    tags: post.tags,
+    relatedServices: post.relatedServices,
+    body: post.body,
+    faqs: post.faqs,
+  })}`;
+  const raw = await askJson(prompt);
+  return normalizePost(raw, topic, services, allowed, publishedAt);
 }
 
 async function proposeTopic(services, posts) {
   const base = proposalPrompt(services, posts);
   let extra = "";
   let lastErrors = ["The topic was not usable."];
-  for (let attempt = 0; attempt < 2; attempt++) {
+  for (let attempt = 0; attempt < 4; attempt++) {
     const raw = await askJson(extra ? `${base}\n\nFix these problems and propose a different topic:\n- ${extra}` : base);
     const topic = normalizeIdea(raw);
     const errors = validateIdea(topic, posts);
@@ -778,23 +828,34 @@ async function proposeTopic(services, posts) {
 }
 
 async function draftPost(topic, services, posts, allowed, publishedAt) {
+  const covered = coveredBy(topic, posts);
+  if (covered) {
+    throw new Error(`That topic is already covered by "${covered.title}".`);
+  }
   const base = articlePrompt(topic, services, posts, allowed);
   let extra = "";
   let lastErrors = ["The draft failed checks."];
-  for (let attempt = 0; attempt < 2; attempt++) {
-    const prompt = extra ? `${base}\n\nFix these problems and return the full JSON again:\n- ${extra}` : base;
-    let raw;
+  let lastPost = null;
+  for (let attempt = 0; attempt < 5; attempt++) {
+    let post;
     try {
-      raw = await askJson(prompt);
+      if (lastPost && shortDraft(lastErrors)) {
+        console.log(`Draft was short (${proseWordCount(lastPost.body)} words). Asking the model to extend it.`);
+        post = await extendShortDraft(lastPost, topic, services, posts, allowed, publishedAt);
+      } else {
+        const prompt = extra ? `${base}\n\nFix these problems and return the full JSON again:\n- ${extra}` : base;
+        const raw = await askJson(prompt);
+        post = normalizePost(raw, topic, services, allowed, publishedAt);
+      }
     } catch (error) {
       if (error instanceof GeminiError) throw error;
       lastErrors = [error.message];
       extra = error.message;
       continue;
     }
-    const post = normalizePost(raw, topic, services, allowed, publishedAt);
     const errors = validatePost(post, posts);
     if (!errors.length) return post;
+    lastPost = post;
     lastErrors = errors;
     extra = errors.join("\n- ");
   }
@@ -881,21 +942,37 @@ async function main(dryRun) {
     return;
   }
 
-  let topic = available[0];
-  if (!topic) {
-    console.log("No unused topic is left in the queue. Asking for a new one tied to our services.");
-    topic = await proposeTopic(services, posts);
-    console.log(`Proposed topic: ${topic.title} (${topic.id})`);
-  } else {
-    console.log(`Drafting: ${topic.title} (${topic.id})`);
+  const allowed = allowedPaths(services, posts);
+  const candidates = [...available];
+  let lastError = null;
+  let proposedAttempts = 0;
+
+  while (candidates.length || proposedAttempts < 2) {
+    let topic = candidates.shift();
+    if (!topic) {
+      proposedAttempts += 1;
+      console.log("No unused topic is left in the queue. Asking for a new one tied to our services.");
+      topic = await proposeTopic(services, posts);
+      console.log(`Proposed topic: ${topic.title} (${topic.id})`);
+    } else {
+      console.log(`Drafting: ${topic.title} (${topic.id})`);
+    }
+
+    try {
+      const post = await draftPost(topic, services, posts, allowed, publishedAt);
+      await generateCover(post);
+      writeDraft(post, topics, posts);
+      console.log(`Wrote lib/blog-generated/${post.slug}.ts (${proseWordCount(post.body)} words).`);
+      publish({ action: "write", title: post.title, slug: post.slug, topic: topic.id });
+      return;
+    } catch (error) {
+      lastError = error;
+      if (error instanceof GeminiError) throw error;
+      console.log(`Topic ${topic.id} did not produce a publishable draft: ${error.message}`);
+    }
   }
 
-  const allowed = allowedPaths(services, posts);
-  const post = await draftPost(topic, services, posts, allowed, publishedAt);
-  await generateCover(post);
-  writeDraft(post, topics, posts);
-  console.log(`Wrote lib/blog-generated/${post.slug}.ts (${proseWordCount(post.body)} words).`);
-  publish({ action: "write", title: post.title, slug: post.slug, topic: topic.id });
+  throw lastError || new Error("No publishable draft was produced.");
 }
 
 function assert(condition, message) {
@@ -978,7 +1055,8 @@ function runSelfTest() {
   const topics = loadQueue();
   assert(posts.some((post) => post.slug === "local-seo-lahore-businesses"), "Could not read existing blog posts.");
   assert(services.some((service) => service.slug === "nextjs-development"), "Could not read services.");
-  assert(services.length >= 15, "Service list looks incomplete.");
+  assert(services.length >= 16, "Service list looks incomplete.");
+  assert(services.some((service) => service.slug === "ai-lead-generation-outreach"), "Lead generation service should be readable.");
   const queued = [
     { id: "offshore-vs-local-agency", coveredIf: [["offshore", "local"]] },
     { id: "hiring-dedicated-developers", coveredIf: [["dedicated", "developer"]] },
@@ -1000,7 +1078,10 @@ function runSelfTest() {
   const allowed = allowedPaths(services, posts);
   assert(validatePost(good, posts).length === 0, `Fixture should pass: ${validatePost(good, posts).join("; ")}`);
   const short = { ...good, body: ["Too short.", "LINK:/contact|Contact", "LINK:/blog|Blog"] };
-  assert(validatePost(short, posts).some((error) => error.includes("1,000")), "Short drafts must fail.");
+  const shortErrors = validatePost(short, posts);
+  assert(shortErrors.some((error) => error.includes("1,000")), "Short drafts must fail.");
+  assert(shortDraft(shortErrors), "A short draft should be eligible for an extend retry.");
+  assert(!shortDraft(["Title must be 12 to 90 characters."]), "A title error is not a short-draft retry.");
   const priced = { ...good, excerpt: `${good.excerpt.slice(0, 70)} Save 20% now and more.` };
   assert(bannedHit(priced.excerpt), "Percentages must fail.");
   assert(postOnDate(posts, "2026-10-15")?.slug === "local-seo-lahore-businesses", "Could not read post dates.");

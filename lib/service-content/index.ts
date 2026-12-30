@@ -14,6 +14,7 @@ import { serviceContent as aiChatbotsWhatsappAutomation } from "./ai-chatbots-wh
 import { serviceContent as aiDevelopmentIntegration } from "./ai-development-integration";
 import { serviceContent as gohighlevelCrm } from "./gohighlevel-crm";
 import { serviceContent as n8nAutomation } from "./n8n-automation";
+import { serviceContent as aiLeadGenerationOutreach } from "./ai-lead-generation-outreach";
 
 export const serviceContentBySlug: Record<string, ServiceExtendedContent> = {
   "digital-marketing-paid-ads": digitalMarketingPaidAds,
@@ -31,6 +32,7 @@ export const serviceContentBySlug: Record<string, ServiceExtendedContent> = {
   "ai-development-integration": aiDevelopmentIntegration,
   "gohighlevel-crm": gohighlevelCrm,
   "n8n-automation": n8nAutomation,
+  "ai-lead-generation-outreach": aiLeadGenerationOutreach,
 };
 
 export function getServiceContent(slug: string): ServiceExtendedContent | undefined {

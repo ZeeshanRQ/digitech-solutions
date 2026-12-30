@@ -268,6 +268,34 @@ export const services: ServiceDetail[] = [
       "n8n workflow automation from Digitech Solutions — CRM, Sheets, WhatsApp and reporting integrations.",
   },
   {
+    slug: "ai-lead-generation-outreach",
+    title: "AI Lead Generation & Outreach",
+    category: "engineering",
+    menuTagline: "Find leads and draft reviewed outreach",
+    shortDescription:
+      "Discover companies from jobs, ads and social posts, enrich records, draft personal outreach, and sync replies to your CRM.",
+    overview:
+      "We build a reviewed outbound pipeline: public lead signals, enrichment, AI-assisted drafts, opt-outs, and CRM sync. A person approves messages before they go out.",
+    includes: [
+      "Lead discovery from agreed public sources",
+      "Enrichment with tools such as Apollo or Apify",
+      "n8n workflows and AI agent drafts",
+      "Human approval before sending",
+      "Opt-out handling and suppression lists",
+      "CRM sync, including GoHighLevel when used",
+      "Handover notes and account ownership",
+    ],
+    process: defaultProcess,
+    faqs: [
+      {
+        question: "Do messages go out without review?",
+        answer: "No. Drafts wait for approval, and every sequence includes an opt-out path.",
+      },
+    ],
+    metaDescription:
+      "AI lead generation and outreach automation from Digitech Solutions — discovery, enrichment, reviewed sending, and CRM sync.",
+  },
+  {
     slug: "digital-marketing-paid-ads",
     title: "Digital Marketing & Paid Ads",
     category: "marketing",

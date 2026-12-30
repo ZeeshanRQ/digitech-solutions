@@ -32,7 +32,7 @@ export const contactFaqs: ServiceFAQ[] = [
   {
     question: "Do you provide fixed prices?",
     answer:
-      "No. We send a custom quote after discovery. Budget range on the form is optional and helps us suggest a realistic scope.",
+      "We publish starting rates: hourly work from $25/hr and projects from $1,000. The final quote is written after a call. Budget range on the form is optional.",
   },
   {
     question: "Can I visit the office?",

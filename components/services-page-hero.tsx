@@ -39,7 +39,7 @@ export function ServicesPageHero() {
           </div>
           <HeroCheckList
             items={[
-              "Custom quotes, no fixed packages",
+              "From $25/hr, quoted after a call",
               "24/7 WhatsApp support",
               "Reporting you can read",
             ]}
@@ -56,7 +56,7 @@ export function ServicesPageHero() {
               />
             </div>
             <span className="absolute -bottom-3 left-4 z-10 rounded-full border border-white/80 bg-white/95 px-3 py-1.5 text-xs font-semibold text-brand-800 shadow-lg backdrop-blur-sm sm:left-6">
-              13 services · Marketing + engineering
+              Marketing + engineering services
             </span>
           </div>
         </Reveal>

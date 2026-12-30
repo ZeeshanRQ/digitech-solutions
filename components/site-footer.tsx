@@ -95,6 +95,26 @@ export function SiteFooter() {
             className="mt-5 flex gap-2"
             linkClassName="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-brand-200 transition-colors hover:border-accent-400/40 hover:bg-white/5 hover:text-white"
           />
+          <p className="mt-4 text-sm leading-relaxed text-brand-200">
+            Directory profiles:{" "}
+            <a
+              href={siteConfig.profiles.clutch}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-white underline-offset-2 hover:underline"
+            >
+              Clutch
+            </a>
+            {" · "}
+            <a
+              href={siteConfig.profiles.goodfirms}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-white underline-offset-2 hover:underline"
+            >
+              GoodFirms
+            </a>
+          </p>
         </div>
         <div>
           <h3 className="mb-4 text-xs font-bold uppercase tracking-widest text-accent-400">Company</h3>

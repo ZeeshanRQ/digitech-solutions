@@ -12,9 +12,9 @@ import { absoluteUrl } from "@/lib/site-url";
 import { breadcrumbJsonLd, faqJsonLd } from "@/lib/json-ld";
 
 export const metadata = buildMetadata({
-  title: "Services",
+  title: "Web, AI and Marketing Services",
   description:
-    "Web, marketing and AI services — SEO, paid ads, web design, custom apps and WhatsApp automation for clients around the world.",
+    "Browse Digitech Solutions services: websites, Next.js, AI agents, lead outreach, n8n automation, SEO, paid ads and WhatsApp tools for global clients.",
   path: "/services",
 });
 

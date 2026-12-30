@@ -19,7 +19,7 @@ export function HomeHowWeWorkTeaser() {
           Flexible ways to work with us
         </h2>
         <p className="mt-2 max-w-2xl text-sm text-brand-600">
-          Fixed projects, retainers, or embedded capacity — we quote after discovery, with no public price list.
+          Fixed projects, retainers, or embedded capacity. Hourly work starts from $25/hr and projects start from $1,000. The final quote follows a call.
         </p>
       </Reveal>
       <ul className="mt-6 flex flex-col gap-3 sm:gap-4">

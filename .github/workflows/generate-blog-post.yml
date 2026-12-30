@@ -1,4 +1,5 @@
 # Drafts one blog post on the 1st and 15th of each month (05:00 UTC).
+# That is twice a month, which is already under 1–2 posts per week.
 # After the draft and the static build pass, it commits straight to main.
 # Vercel deploys from that push. A failed check does not commit.
 #
@@ -29,7 +30,7 @@ jobs:
   publish:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
 

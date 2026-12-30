@@ -1,2 +1,2 @@
 export const pricingFaqAnswer =
-  "Every engagement is scoped to your product, channels, and timeline. Share your goals on WhatsApp or the contact form and we will reply with a custom quote — no fixed packages on the website.";
+  "Hourly work starts from $25/hr and projects start from $1,000. A paid discovery or pilot is available when the brief needs a first step. The final quote is written after a call. See typical engagement on the How we work page.";

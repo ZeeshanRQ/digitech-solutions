@@ -4,6 +4,7 @@ import { absoluteUrl } from "./site-url";
 import { getSameAsSocialUrls } from "./social-same-as";
 import type { BlogPost } from "./blog-posts";
 import type { ServiceFAQ } from "./types";
+import { defaultBlogAuthor, teamMembers } from "./team";
 
 const ORG_ID = () => `${siteConfig.url}/#organization`;
 const WEBSITE_ID = () => `${siteConfig.url}/#website`;
@@ -116,9 +117,16 @@ export function articleJsonLd(post: BlogPost, imageUrl?: string) {
     dateModified: post.publishedAt,
     timeRequired: `PT${post.readMinutes}M`,
     author: {
-      "@type": "Organization",
-      name: siteConfig.legalName,
-      url: siteConfig.url,
+      "@type": "Person",
+      name: defaultBlogAuthor.name,
+      jobTitle: defaultBlogAuthor.role,
+      url: absoluteUrl("/about"),
+      worksFor: {
+        "@type": "Organization",
+        "@id": ORG_ID(),
+        name: siteConfig.legalName,
+        url: siteConfig.url,
+      },
     },
     publisher: {
       "@type": "Organization",
@@ -150,6 +158,25 @@ export function buildContactPageJsonLd() {
 
 /** @deprecated use buildContactPageJsonLd */
 export const contactPageJsonLd = buildContactPageJsonLd;
+
+export function teamJsonLd() {
+  return teamMembers.map((member) => ({
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: member.name,
+    jobTitle: member.role,
+    description: member.bio,
+    url: absoluteUrl("/about"),
+    worksFor: {
+      "@type": "Organization",
+      "@id": ORG_ID(),
+      name: siteConfig.legalName,
+      url: siteConfig.url,
+    },
+    ...(member.linkedinUrl ? { sameAs: [member.linkedinUrl] } : {}),
+    ...(member.photoSrc ? { image: absoluteUrl(member.photoSrc) } : {}),
+  }));
+}
 
 export function faqJsonLd(faqs: ServiceFAQ[]) {
   return {

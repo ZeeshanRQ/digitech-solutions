@@ -17,6 +17,7 @@ export const metadata = buildMetadata({
   description:
     "Headlines on SEO, Google updates, social media, web development and AI, with snippets and links to the original publishers.",
   path: "/news",
+  robots: { index: false, follow: true },
 });
 
 export default function IndustryNewsPage() {

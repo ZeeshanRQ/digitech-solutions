@@ -19,6 +19,6 @@ export const homeFaqs: ServiceFAQ[] = [
   {
     question: "How do you price projects?",
     answer:
-      "Every quote is custom after discovery — we do not publish fixed prices. Your proposal reflects scope, deliverables, and the engagement model (project, retainer, or team) you choose.",
+      "Hourly work starts from $25/hr and projects start from $1,000. The final quote follows a call and reflects scope, deliverables, and the engagement model you choose.",
   },
 ];

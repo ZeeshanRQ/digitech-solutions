@@ -49,7 +49,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "offshore-web-agency-vs-local",
     title: "Offshore Web Agency vs a Local One: An Honest Guide",
-    metaTitle: "Offshore vs Local Agency",
+    metaTitle: "Offshore vs Local Web Agency",
     metaDescription:
       "When an offshore web agency is a sound choice, when a local one is, and what to ask either partner about hours, ownership and risk.",
     excerpt:
@@ -64,7 +64,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "what-an-mvp-costs",
     title: "What an MVP Costs, and What Sets the Timeline",
-    metaTitle: "MVP Cost and Timeline",
+    metaTitle: "What an MVP Costs to Build",
     metaDescription:
       "What sets the cost and timeline of a software MVP, which cuts still leave a product, and how to compare quotes without a published price.",
     excerpt:
@@ -109,7 +109,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "what-are-ai-agents-business",
     title: "What Are AI Agents? A Plain-English Guide for Businesses",
-    metaTitle: "What Are AI Agents?",
+    metaTitle: "AI Agents Explained for Firms",
     metaDescription:
       "What AI agents are, how they differ from chatbots and scripts, which business tasks suit them first, and how to use them with sensible safeguards.",
     excerpt:
@@ -197,7 +197,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "n8n-automation-ideas-pakistan",
     title: "n8n Automation Ideas for Growing Businesses",
-    metaTitle: "n8n Automation Ideas",
+    metaTitle: "n8n Workflow Ideas for Teams",
     metaDescription:
       "Practical n8n workflow ideas for growing businesses: lead routing, reminders, reporting, onboarding, and support triage—plus hosting and security tips.",
     excerpt:
@@ -223,9 +223,9 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "whatsapp-automation-lahore-businesses",
     title: "WhatsApp Automation: Start With Routing, Not Spam",
-    metaTitle: "WhatsApp Automation",
+    metaTitle: "WhatsApp Routing Before Bots",
     metaDescription:
-      "How businesses can use WhatsApp routing, FAQs, and light automation without hurting trust—plus when to involve APIs and engineering.",
+      "How businesses can use WhatsApp routing, FAQs and light automation without hurting trust, and when APIs and engineering should get involved.",
     excerpt:
       "Unify your WhatsApp line, set business hours, and automate FAQs before broadcasts—patterns we see work for small businesses.",
     category: "Automation",
@@ -236,7 +236,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "website-cost-pakistan-2026",
     title: "What Drives the Cost of a Website?",
-    metaTitle: "Website Cost Guide",
+    metaTitle: "What Drives Website Project Cost",
     metaDescription:
       "What drives the cost of a website: scope, content and integrations, and how to brief a custom quote without invented prices or filler features.",
     excerpt:
@@ -249,9 +249,9 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "website-essentials-lahore-2026",
     title: "Website Essentials for Growing Companies",
-    metaTitle: "Website Essentials",
+    metaTitle: "Website Essentials Buyers Check",
     metaDescription:
-      "What buyers expect from a vendor website: fast mobile pages, WhatsApp CTAs, clear services, and proof—without fake metrics.",
+      "What buyers expect from a vendor website: fast mobile pages, WhatsApp CTAs, clear services and proof, without fake metrics or filler claims.",
     excerpt:
       "What buyers expect from a vendor site: speed, WhatsApp, trust signals, and clarity on services.",
     category: "Web design",
@@ -262,9 +262,9 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "local-seo-lahore-businesses",
     title: "Local SEO: What Actually Moves the Needle",
-    metaTitle: "Local SEO Guide",
+    metaTitle: "Local SEO Steps That Matter",
     metaDescription:
-      "Practical local SEO for service businesses: Google Business Profile, neighbourhood pages, citations, reviews, and WhatsApp tracking.",
+      "Practical local SEO for service businesses: Google Business Profile, neighbourhood pages, citations, reviews and WhatsApp enquiry tracking.",
     excerpt:
       "Google Business Profile, neighbourhood keywords, and fast pages — a practical local SEO checklist for service businesses.",
     category: "SEO",

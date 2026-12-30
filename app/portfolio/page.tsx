@@ -7,9 +7,9 @@ import { breadcrumbJsonLd } from "@/lib/json-ld";
 import { absoluteUrl } from "@/lib/site-url";
 
 export const metadata = buildMetadata({
-  title: "Portfolio",
+  title: "Web and AI Project Case Studies",
   description:
-    "Portfolio from Digitech Solutions: websites, paid social launches, software builds and engineering projects, with plain-language case notes.",
+    "Case studies from Digitech Solutions: websites, paid social launches, SaaS builds and test automation, each written in plain language for buyers.",
   path: "/portfolio",
 });
 

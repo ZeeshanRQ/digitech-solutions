@@ -5,6 +5,7 @@ import { breadcrumbJsonLd, faqJsonLd } from "@/lib/json-ld";
 import { JsonLd } from "@/components/json-ld";
 import { HowWeWorkHero } from "@/components/how-we-work-hero";
 import { HowWeWorkEngagement } from "@/components/how-we-work-engagement";
+import { HowWeWorkPricing } from "@/components/how-we-work-pricing";
 import { HowWeWorkProcess } from "@/components/how-we-work-process";
 import { HowWeWorkExpectations } from "@/components/how-we-work-expectations";
 import { FaqSection } from "@/components/faq-section";
@@ -13,7 +14,7 @@ import { howWeWorkFaqs } from "@/lib/how-we-work-content";
 export const metadata = buildMetadata({
   title: "How we work with you",
   description:
-    "Engagement models, process and expectations — custom quotes for web, marketing and AI work around the world. No fixed price list.",
+    "How Digitech Solutions scopes web, marketing and AI work: hourly rates from $25/hr, projects from $1,000, and a final quote after a call.",
   path: "/how-we-work",
 });
 
@@ -25,6 +26,7 @@ export default function HowWeWorkPage() {
             { name: "How we work", url: absoluteUrl("/how-we-work") },
           ])]} />
       <HowWeWorkHero />
+      <HowWeWorkPricing />
       <HowWeWorkEngagement />
       <section className="border-b border-brand-100 bg-white">
         <div className="mx-auto max-w-6xl px-4 py-8 text-center text-sm leading-relaxed text-brand-700 sm:px-6 sm:text-base">

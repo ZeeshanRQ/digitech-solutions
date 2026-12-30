@@ -258,6 +258,13 @@ export const serviceImages: Record<string, SiteImage> = {
     width: 800,
     height: 533,
   },
+  "ai-lead-generation-outreach": {
+    src: "/images/services/ai-lead-generation-outreach.webp",
+    alt: "Laptop and notes on a desk used for researching companies and planning outreach",
+    creditId: "service-ai-lead-generation-outreach",
+    width: 800,
+    height: 533,
+  },
   "nextjs-development": {
     src: "/images/services/nextjs-development.webp",
     alt: "Laptop on a cafe table showing a typographic marketing website in the browser",
@@ -419,6 +426,13 @@ Object.assign(serviceHubImages, {
     src: "/images/services/hub/hire-developers.webp",
     alt: "Two software developers coding at adjacent desks in a bright office",
     creditId: "service-hire-developers-hub",
+    width: 1200,
+    height: 750,
+  },
+  "ai-lead-generation-outreach": {
+    src: "/images/services/hub/ai-lead-generation-outreach.webp",
+    alt: "Desk setup with a laptop used to review company research before outreach",
+    creditId: "service-ai-lead-generation-outreach-hub",
     width: 1200,
     height: 750,
   },

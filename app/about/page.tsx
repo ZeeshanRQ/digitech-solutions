@@ -18,7 +18,8 @@ import {
 } from "@/lib/about-content";
 import { services } from "@/lib/services";
 import { sectionPhotos } from "@/lib/media";
-import { faqJsonLd, breadcrumbJsonLd } from "@/lib/json-ld";
+import { faqJsonLd, breadcrumbJsonLd, teamJsonLd } from "@/lib/json-ld";
+import { teamMembers } from "@/lib/team";
 import { siteConfig } from "@/lib/site-config";
 import { JsonLd } from "@/components/json-ld";
 import { PageHeroLight } from "@/components/page-hero-light";
@@ -32,9 +33,9 @@ import { FaqSection } from "@/components/faq-section";
 const valueIcons = [Shield, Handshake, MessageCircle, Sparkles, Zap, Eye];
 
 export const metadata = buildMetadata({
-  title: "About",
+  title: "About Our Lahore Web & AI Team",
   description:
-    "Digitech Solutions is a web and AI agency. We combine marketing, websites and practical AI tools for clients around the world.",
+    "Meet Digitech Solutions in Lahore: an engineer-led web and AI agency for websites, automation and marketing, working with clients around the world.",
   path: "/about",
 });
 
@@ -48,6 +49,7 @@ export default function AboutPage() {
             { name: "Home", url: siteConfig.url },
             { name: "About", url: `${siteConfig.url}/about` },
           ]),
+          ...teamJsonLd(),
         ]}
       />
       <PageHeroLight
@@ -57,7 +59,7 @@ export default function AboutPage() {
           "A team that speaks growth marketing and production engineering — scoped honestly, delivered with documentation.",
           "We work with startups, SMBs, and established brands around the world when they want one partner for campaigns and code.",
         ]}
-        checklist={["Engineer-founded", "13 marketing + engineering services", "Custom quotes, no fixed list"]}
+        checklist={["Engineer-founded", "Marketing + engineering services", "Quotes from $25/hr after a call"]}
         image={sectionPhotos.aboutHero}
       />
 
@@ -70,6 +72,37 @@ export default function AboutPage() {
             <p key={p.slice(0, 48)}>{p}</p>
           ))}
         </Reveal>
+      </section>
+
+      <section className="border-y border-brand-100 bg-white">
+        <div className="section-pad mx-auto max-w-6xl">
+          <Reveal>
+            <SectionHeading
+              title="The team"
+              description="The people who scope, build, and stay in touch on client work."
+              align="center"
+            />
+          </Reveal>
+          <ul className="mt-10 grid gap-5 md:grid-cols-3">
+            {teamMembers.map((member, i) => (
+              <Reveal as="li" key={member.name} delay={i * 0.04}>
+                <GlassCard className="h-full p-6 !bg-white/95">
+                  {/* TODO: replace initials with member.photoSrc when a real headshot is available. */}
+                  <div
+                    className="flex h-14 w-14 items-center justify-center rounded-full bg-accent-500/10 text-sm font-bold text-accent-700"
+                    aria-hidden
+                  >
+                    {member.initials}
+                  </div>
+                  <h3 className="font-display mt-4 text-lg font-bold text-brand-900">{member.name}</h3>
+                  <p className="mt-1 text-sm font-semibold text-accent-700">{member.role}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-brand-600">{member.bio}</p>
+                  {/* TODO: render a LinkedIn link when member.linkedinUrl is set. */}
+                </GlassCard>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section className="border-y border-brand-100 bg-gradient-to-b from-brand-50 to-white">
@@ -133,7 +166,7 @@ export default function AboutPage() {
 
       <section className="section-pad mx-auto max-w-6xl">
         <Reveal>
-          <SectionHeading title="What we deliver" description="13 services across marketing and engineering." />
+          <SectionHeading title="What we deliver" description="Marketing and engineering services from one team." />
         </Reveal>
         <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s) => (
