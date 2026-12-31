@@ -16,7 +16,6 @@ import { SiteImage } from "@/components/ui/site-image";
 import { BlogArticleBody } from "@/components/blog-article-body";
 import { FaqSection } from "@/components/faq-section";
 import { getRelatedPosts } from "@/lib/blog-utils";
-import { defaultBlogAuthor } from "@/lib/team";
 
 export function generateStaticParams() {
   return blogPosts.map((p) => ({ slug: p.slug }));
@@ -83,10 +82,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
             ))}
           </div>
           <p className="mt-3 text-sm text-brand-500">
-            By{" "}
-            <Link href="/about/" className="font-semibold text-brand-700 hover:text-accent-700">
-              {defaultBlogAuthor.name}
-            </Link>
+            By Digitech Solutions Team
             {" · "}
             <time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time>
           </p>
@@ -101,10 +97,9 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
         <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
           <div className="rounded-2xl border border-brand-100 bg-white p-6 shadow-sm">
             <p className="text-xs font-bold uppercase tracking-widest text-accent-600">Author</p>
-            <p className="font-display mt-2 text-lg font-bold text-brand-900">{defaultBlogAuthor.name}</p>
-            <p className="mt-1 text-sm font-semibold text-accent-700">{defaultBlogAuthor.role}</p>
+            <p className="font-display mt-2 text-lg font-bold text-brand-900">Digitech Solutions Team</p>
             <p className="mt-2 text-sm text-brand-600">
-              {defaultBlogAuthor.bio} Articles are reviewed before we publish.
+              Marketing, web and AI insights from our team — reviewed before we publish.
             </p>
           </div>
         </div>

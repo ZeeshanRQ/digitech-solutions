@@ -30,18 +30,8 @@ Social and directory profiles:
 - LinkedIn: https://www.linkedin.com/company/digitech-solutions-pk
 - X: https://x.com/digitech_sols
 - Pinterest: https://www.pinterest.com/digitechsolspk/
-- Clutch: https://clutch.co/profile/digitech-solutions-3
-- GoodFirms: https://www.goodfirms.co/company/digitech-solutions
 
 There is no GitHub company profile listed on the site at this time.
-
-## Team
-
-- Zeeshan Raza — Co-Founder & Technical Lead. Development work includes Python, AI agents, LangGraph, Django, and n8n.
-- Osama Malik — Project Manager & QA Lead. Background in trading and financial markets.
-- Muhammad Affan — Sales & Client Partner.
-
-Blog articles are bylined to Zeeshan Raza. Photos and LinkedIn URLs are not published yet.
 
 ## How engagement works
 
@@ -124,7 +114,7 @@ Portfolio index: https://digitechsolutionspk.com/portfolio/
 
 ## Blog guides
 
-Written by Zeeshan Raza for Digitech Solutions:
+Written by the Digitech Solutions Team:
 
 - Offshore vs local agency: https://digitechsolutionspk.com/blog/offshore-web-agency-vs-local/
 - What an MVP costs: https://digitechsolutionspk.com/blog/what-an-mvp-costs/

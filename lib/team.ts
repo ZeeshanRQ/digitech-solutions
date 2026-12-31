@@ -1,46 +1,21 @@
-export type TeamMember = {
+/** Owner: replace TODO placeholders with real names, roles, and photos when ready. */
+
+export type TeamMemberPlaceholder = {
   id: string;
+  /** TODO: owner to fill */
   name: string;
+  /** TODO: owner to fill */
   role: string;
   initials: string;
-  bio: string;
-  /** TODO: add a photo when a real headshot is available. Initials avatar is used until then. */
-  photoSrc?: string;
-  /** TODO: add a LinkedIn URL when the profile is ready to publish. */
-  linkedinUrl?: string;
 };
 
-export const teamMembers: TeamMember[] = [
-  {
-    id: "zeeshan-raza",
-    name: "Zeeshan Raza",
-    role: "Co-Founder & Technical Lead",
-    initials: "ZR",
-    bio: "Leads development work across Python, AI agents, LangGraph, Django, and n8n.",
-    // TODO: add photoSrc when a headshot is available.
-    // TODO: add linkedinUrl when a public LinkedIn profile is available.
-  },
-  {
-    id: "osama-malik",
-    name: "Osama Malik",
-    role: "Project Manager & QA Lead",
-    initials: "OM",
-    bio: "Runs project delivery and QA, with a background in trading and financial markets.",
-    // TODO: add photoSrc when a headshot is available.
-    // TODO: add linkedinUrl when a public LinkedIn profile is available.
-  },
-  {
-    id: "muhammad-affan",
-    name: "Muhammad Affan",
-    role: "Sales & Client Partner",
-    initials: "MA",
-    bio: "Works with clients on sales conversations, scoping, and the commercial side of each engagement.",
-    // TODO: add photoSrc when a headshot is available.
-    // TODO: add linkedinUrl when a public LinkedIn profile is available.
-  },
+export const teamPlaceholders: TeamMemberPlaceholder[] = [
+  // TODO: Replace with founder / lead name and accurate title
+  { id: "1", name: "TODO: Founder name", role: "TODO: Founder & lead engineer", initials: "FD" },
+  // TODO: Replace with marketing lead
+  { id: "2", name: "TODO: Marketing lead", role: "TODO: Digital marketing", initials: "MK" },
+  // TODO: Replace with design / delivery role
+  { id: "3", name: "TODO: Design lead", role: "TODO: Web & brand design", initials: "DL" },
+  // TODO: Optional fourth hire — remove card if not used
+  { id: "4", name: "TODO: Engineering", role: "TODO: QA & automation", initials: "QA" },
 ];
-
-/** Kept so older homepage imports keep compiling. Prefer teamMembers. */
-export const teamPlaceholders = teamMembers;
-
-export const defaultBlogAuthor = teamMembers[0];

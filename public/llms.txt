@@ -17,14 +17,6 @@ Digitech Solutions helps businesses grow online with websites, custom software, 
 - LinkedIn: https://www.linkedin.com/company/digitech-solutions-pk
 - X: https://x.com/digitech_sols
 - Pinterest: https://www.pinterest.com/digitechsolspk/
-- Clutch: https://clutch.co/profile/digitech-solutions-3
-- GoodFirms: https://www.goodfirms.co/company/digitech-solutions
-
-## Team
-
-- Zeeshan Raza — Co-Founder & Technical Lead (Python, AI agents, LangGraph, Django, n8n)
-- Osama Malik — Project Manager & QA Lead (background in trading and financial markets)
-- Muhammad Affan — Sales & Client Partner
 
 ## Services
 

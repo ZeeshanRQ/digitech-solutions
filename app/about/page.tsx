@@ -18,8 +18,7 @@ import {
 } from "@/lib/about-content";
 import { services } from "@/lib/services";
 import { sectionPhotos } from "@/lib/media";
-import { faqJsonLd, breadcrumbJsonLd, teamJsonLd } from "@/lib/json-ld";
-import { teamMembers } from "@/lib/team";
+import { faqJsonLd, breadcrumbJsonLd } from "@/lib/json-ld";
 import { siteConfig } from "@/lib/site-config";
 import { JsonLd } from "@/components/json-ld";
 import { PageHeroLight } from "@/components/page-hero-light";
@@ -49,7 +48,6 @@ export default function AboutPage() {
             { name: "Home", url: siteConfig.url },
             { name: "About", url: `${siteConfig.url}/about` },
           ]),
-          ...teamJsonLd(),
         ]}
       />
       <PageHeroLight
@@ -72,37 +70,6 @@ export default function AboutPage() {
             <p key={p.slice(0, 48)}>{p}</p>
           ))}
         </Reveal>
-      </section>
-
-      <section className="border-y border-brand-100 bg-white">
-        <div className="section-pad mx-auto max-w-6xl">
-          <Reveal>
-            <SectionHeading
-              title="The team"
-              description="The people who scope, build, and stay in touch on client work."
-              align="center"
-            />
-          </Reveal>
-          <ul className="mt-10 grid gap-5 md:grid-cols-3">
-            {teamMembers.map((member, i) => (
-              <Reveal as="li" key={member.name} delay={i * 0.04}>
-                <GlassCard className="h-full p-6 !bg-white/95">
-                  {/* TODO: replace initials with member.photoSrc when a real headshot is available. */}
-                  <div
-                    className="flex h-14 w-14 items-center justify-center rounded-full bg-accent-500/10 text-sm font-bold text-accent-700"
-                    aria-hidden
-                  >
-                    {member.initials}
-                  </div>
-                  <h3 className="font-display mt-4 text-lg font-bold text-brand-900">{member.name}</h3>
-                  <p className="mt-1 text-sm font-semibold text-accent-700">{member.role}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-brand-600">{member.bio}</p>
-                  {/* TODO: render a LinkedIn link when member.linkedinUrl is set. */}
-                </GlassCard>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
       </section>
 
       <section className="border-y border-brand-100 bg-gradient-to-b from-brand-50 to-white">
