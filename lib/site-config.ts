@@ -74,7 +74,7 @@ export const siteConfig = {
   },
 
   seo: {
-    defaultTitle: "Digitech Solutions | Web & AI Agency",
+    defaultTitle: "Digitech Solutions | Custom Web Apps, AI Automation & SEO",
     defaultDescription:
       "Digitech Solutions is a web and AI agency. We design and build websites, digital products, and practical AI tools for businesses around the world.",
     keywords: [
