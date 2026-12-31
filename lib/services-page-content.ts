@@ -14,7 +14,7 @@ export const servicesPageFaqs: ServiceFAQ[] = [
   {
     question: "How do quotes work?",
     answer:
-      "After a short discovery call or WhatsApp thread we send a written scope, timeline, and custom quote — no public price list.",
+      "After a short discovery call or WhatsApp thread we send a written scope, timeline, and quote. Hourly work starts from $25/hr and projects start from $1,000.",
   },
   {
     question: "Which tech stacks do you use?",

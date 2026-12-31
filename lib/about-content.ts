@@ -42,7 +42,7 @@ export const whyChooseDigitech = [
   },
   {
     title: "Custom quotes",
-    description: "No public price list — scope and timeline are written before work begins.",
+    description: "Hourly work from $25/hr and projects from $1,000. The final quote is written after a call.",
   },
   {
     title: "Documentation and handover",
@@ -73,7 +73,7 @@ export const aboutFaqs: ServiceFAQ[] = [
   {
     question: "How do you price projects?",
     answer:
-      "Every engagement is quoted after discovery. There is no fixed price list on the website. Message us with your goal and we reply with a written scope and custom quote.",
+      "Hourly work starts from $25/hr and projects start from $1,000. A paid discovery or pilot is available when the brief needs a first step. The final quote is written after a call.",
   },
   {
     question: "Who owns the work you deliver?",

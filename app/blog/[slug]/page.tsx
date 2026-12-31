@@ -81,9 +81,11 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
               </span>
             ))}
           </div>
-          <time dateTime={post.publishedAt} className="mt-3 block text-sm text-brand-500">
-            {formatBlogDate(post.publishedAt)}
-          </time>
+          <p className="mt-3 text-sm text-brand-500">
+            By Digitech Solutions Team
+            {" · "}
+            <time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time>
+          </p>
           <h1 className="font-display mt-3 text-3xl font-bold tracking-tight text-brand-900 sm:text-4xl">{post.title}</h1>
           <p className="mt-3 text-lg text-brand-600">{post.excerpt}</p>
         </div>
@@ -95,7 +97,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
         <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
           <div className="rounded-2xl border border-brand-100 bg-white p-6 shadow-sm">
             <p className="text-xs font-bold uppercase tracking-widest text-accent-600">Author</p>
-            <p className="font-display mt-2 text-lg font-bold text-brand-900">Digitech Solutions team</p>
+            <p className="font-display mt-2 text-lg font-bold text-brand-900">Digitech Solutions Team</p>
             <p className="mt-2 text-sm text-brand-600">
               Marketing, web and AI insights from our team — reviewed before we publish.
             </p>

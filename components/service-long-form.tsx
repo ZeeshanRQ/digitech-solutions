@@ -41,6 +41,13 @@ export function ServiceLongForm({ content, serviceName, serviceSlug }: ServiceLo
           <p key={para.slice(0, 48)}>{para}</p>
         ))}
       </Reveal>
+      <p className="mt-4 max-w-3xl text-base leading-relaxed text-brand-700">
+        Hourly work starts from $25/hr and projects start from $1,000. The final quote follows a call.{" "}
+        <Link href="/how-we-work/#typical-engagement" className="font-semibold text-accent-700 hover:underline">
+          See typical engagement
+        </Link>
+        .
+      </p>
       {serviceSlug === "hire-developers" ? (
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-brand-700">
           Hiring from the UK?{" "}

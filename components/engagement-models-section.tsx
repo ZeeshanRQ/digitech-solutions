@@ -18,8 +18,8 @@ export function EngagementModelsSection({ compact = false }: EngagementModelsSec
         <Reveal>
           <SectionHeading
             eyebrow="How we work with you"
-            title="Engagement models — no fixed list prices"
-            description="Every brief is different. Pick the shape of work that fits; we quote after discovery."
+            title="Engagement models"
+            description="Every brief is different. Pick the shape of work that fits. Starting rates are on How we work; the final quote follows a call."
             align={compact ? "left" : "center"}
           />
         </Reveal>

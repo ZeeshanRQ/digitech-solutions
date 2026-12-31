@@ -19,7 +19,7 @@ export function HowWeWorkEngagement() {
           <SectionHeading
             eyebrow="Engagement models"
             title="Choose how you want to work with us"
-            description="No fixed list prices — each model is quoted after discovery."
+            description="Each model is quoted after discovery. Starting rates are on this page."
             align="center"
           />
         </Reveal>

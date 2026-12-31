@@ -6,9 +6,9 @@ import { contactFaqs } from "@/lib/contact-content";
 import { absoluteUrl } from "@/lib/site-url";
 
 export const metadata = buildMetadata({
-  title: "Contact",
+  title: "Contact Digitech for a Quote",
   description:
-    "Contact Digitech Solutions — WhatsApp or phone +92 324 4495957, email, and a project form for web, marketing and AI quotes.",
+    "WhatsApp, call or email Digitech Solutions in Lahore for a web, AI or marketing quote. We reply with next steps after a short discovery chat.",
   path: "/contact",
 });
 

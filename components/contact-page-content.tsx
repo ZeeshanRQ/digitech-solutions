@@ -34,7 +34,7 @@ export function ContactPageContent() {
           "Tell us what you are building or fixing — marketing, website, software, CRM, or automation.",
           "We usually reply on WhatsApp the same day during our working hours. Email and the form work too.",
         ]}
-        checklist={["Custom quotes after discovery", "Clients around the world", "No fixed price list"]}
+        checklist={["From $25/hr after a call", "Clients around the world", "Projects from $1,000"]}
         image={sectionPhotos.contactHero}
         primaryCta={{ label: "WhatsApp us", href: whatsappUrl(), variant: "whatsapp" }}
         tertiaryCta={{

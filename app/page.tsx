@@ -52,7 +52,7 @@ export default function HomePage() {
           id="home-faq"
           title="Questions businesses ask us"
           subject="working with Digitech"
-          intro="Straight answers on how we quote, deliver, and support marketing and software work — without a fixed public price list."
+          intro="Straight answers on how we quote, deliver, and support marketing and software work. Starting rates are on the How we work page."
           items={homeFaqs}
           showContactCard={false}
         />

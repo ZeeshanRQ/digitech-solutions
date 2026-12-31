@@ -32,9 +32,9 @@ import { FaqSection } from "@/components/faq-section";
 const valueIcons = [Shield, Handshake, MessageCircle, Sparkles, Zap, Eye];
 
 export const metadata = buildMetadata({
-  title: "About",
+  title: "About Our Lahore Web & AI Team",
   description:
-    "Digitech Solutions is a web and AI agency. We combine marketing, websites and practical AI tools for clients around the world.",
+    "Meet Digitech Solutions in Lahore: an engineer-led web and AI agency for websites, automation and marketing, working with clients around the world.",
   path: "/about",
 });
 
@@ -57,7 +57,7 @@ export default function AboutPage() {
           "A team that speaks growth marketing and production engineering — scoped honestly, delivered with documentation.",
           "We work with startups, SMBs, and established brands around the world when they want one partner for campaigns and code.",
         ]}
-        checklist={["Engineer-founded", "13 marketing + engineering services", "Custom quotes, no fixed list"]}
+        checklist={["Engineer-founded", "Marketing + engineering services", "Quotes from $25/hr after a call"]}
         image={sectionPhotos.aboutHero}
       />
 
@@ -133,7 +133,7 @@ export default function AboutPage() {
 
       <section className="section-pad mx-auto max-w-6xl">
         <Reveal>
-          <SectionHeading title="What we deliver" description="13 services across marketing and engineering." />
+          <SectionHeading title="What we deliver" description="Marketing and engineering services from one team." />
         </Reveal>
         <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s) => (

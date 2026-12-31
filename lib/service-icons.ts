@@ -35,6 +35,7 @@ export const serviceIconBySlug: Record<string, LucideIcon> = {
   "ai-development-integration": Brain,
   "gohighlevel-crm": Target,
   "n8n-automation": Zap,
+  "ai-lead-generation-outreach": Target,
 };
 
 export const decorativeIcons = {

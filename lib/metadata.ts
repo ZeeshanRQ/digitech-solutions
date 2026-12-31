@@ -8,9 +8,10 @@ type PageMeta = {
   title: string;
   description: string;
   path?: string;
+  robots?: Metadata["robots"];
 };
 
-export function buildMetadata({ title, description, path = "" }: PageMeta): Metadata {
+export function buildMetadata({ title, description, path = "", robots }: PageMeta): Metadata {
   const fullTitle =
     title === siteConfig.name ? siteConfig.seo.defaultTitle : `${title} | ${siteConfig.name}`;
   const url = absoluteUrl(path);
@@ -44,5 +45,6 @@ export function buildMetadata({ title, description, path = "" }: PageMeta): Meta
       description,
       images: [ogImageUrl],
     },
+    ...(robots ? { robots } : {}),
   };
 }

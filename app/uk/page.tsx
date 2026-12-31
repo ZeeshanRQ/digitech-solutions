@@ -136,7 +136,7 @@ export default function UkPage() {
         </h2>
         <div className="mt-4 max-w-3xl space-y-4 text-base leading-relaxed text-brand-700">
           <p>
-            There is no public price list, in pounds or in any other currency. After a discovery call you receive a
+            Hourly work starts from $25/hr and projects start from $1,000. After a discovery call you receive a
             written quote. If you want that quote in GBP, say so and we will price it in pounds. The quote names what
             is included, what is out of scope, and how the work is phased.
           </p>

@@ -22,8 +22,8 @@ export function HowWeWorkHero() {
             How we work with you
           </h1>
           <p className="mt-4 max-w-lg text-base leading-relaxed text-brand-700 sm:text-lg">
-            Digitech Solutions scopes marketing and engineering work after a real conversation — not from a generic price list.
-            Wherever you are in the world, you get a clear proposal before anything starts.
+            Digitech Solutions scopes marketing and engineering work after a real conversation.
+            Hourly work starts from $25/hr and projects start from $1,000. The final quote follows a call.
           </p>
           <p className="mt-3 max-w-lg text-sm text-brand-600 sm:text-base">
             We combine discovery, written scope, and steady WhatsApp updates so you always know what is in progress, what we need from you, and what ships next.
@@ -37,7 +37,7 @@ export function HowWeWorkHero() {
             </CtaButton>
           </div>
           <HeroCheckList
-            items={["Custom quotes, no fixed packages", "Clear scope before we start", "24/7 WhatsApp updates"]}
+            items={["From $25/hr or $1,000 projects", "Clear scope before we start", "24/7 WhatsApp updates"]}
           />
         </Reveal>
         <Reveal delay={0.08}>
