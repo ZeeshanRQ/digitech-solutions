@@ -16,6 +16,15 @@ async function walkHtml(dir) {
   return files;
 }
 
+function decodeHtmlEntities(value) {
+  return value
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, "&");
+}
+
 const files = await walkHtml(OUT);
 const errors = [];
 const titles = new Map();
@@ -25,8 +34,10 @@ for (const file of files) {
   if (rel === "404.html" || rel.startsWith("_not-found")) continue;
   const html = await readFile(file, "utf8");
   if (/name="robots" content="[^"]*noindex/i.test(html)) continue;
-  const title = html.match(/<title>([^<]*)<\/title>/)?.[1]?.trim();
-  const desc = html.match(/name="description" content="([^"]*)"/)?.[1]?.trim();
+  const rawTitle = html.match(/<title>([^<]*)<\/title>/)?.[1]?.trim();
+  const title = rawTitle ? decodeHtmlEntities(rawTitle) : rawTitle;
+  const rawDesc = html.match(/name="description" content="([^"]*)"/)?.[1]?.trim();
+  const desc = rawDesc ? decodeHtmlEntities(rawDesc) : rawDesc;
   if (!title) {
     errors.push(`${rel}: missing <title>`);
     continue;
