@@ -46,7 +46,7 @@ export default function UkPage() {
       </div>
       <PageHeroLight
         eyebrow="United Kingdom"
-        title="A web and AI team for UK businesses"
+        title="Web and AI agency for UK businesses"
         paragraphs={[
           "Digitech Solutions builds websites, web apps, AI automation and marketing for UK startups, smaller companies, and agencies that need extra capacity. We are based in Lahore. The work is delivered remotely.",
           "This page answers the questions we hear from the UK: morning overlap, a quote in pounds, how a project runs, and what a contract on this site does and does not promise.",

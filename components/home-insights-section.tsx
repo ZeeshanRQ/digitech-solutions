@@ -28,7 +28,7 @@ export function HomeInsightsSection() {
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent-600">Insights</p>
               <h2 className="font-display mt-3 text-3xl font-bold tracking-tight text-brand-900 sm:text-4xl">
-                Marketing, web &amp; automation notes
+                Guides on marketing, web apps and automation
               </h2>
             </div>
             <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Insights content">

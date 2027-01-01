@@ -8,7 +8,7 @@ import { sectionPhotos } from "@/lib/media";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { JsonLd } from "@/components/json-ld";
-import { breadcrumbJsonLd } from "@/lib/json-ld";
+import { breadcrumbJsonLd, itemListJsonLd } from "@/lib/json-ld";
 import { absoluteUrl } from "@/lib/site-url";
 import { uniqueNewsFallbackImagesForItems } from "@/lib/news-fallback-images";
 
@@ -17,7 +17,6 @@ export const metadata = buildMetadata({
   description:
     "Headlines on SEO, Google updates, social media, web development and AI, with snippets and links to the original publishers.",
   path: "/news",
-  robots: { index: false, follow: true },
 });
 
 export default function IndustryNewsPage() {
@@ -27,13 +26,24 @@ export default function IndustryNewsPage() {
 
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd([
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
             { name: "Home", url: absoluteUrl("/") },
             { name: "News", url: absoluteUrl("/news") },
-          ])} />
+          ]),
+          itemListJsonLd(
+            "Industry news headlines",
+            items.map((item) => ({
+              name: item.title,
+              url: item.url,
+            })),
+          ),
+        ]}
+      />
       <PageHeroLight
         eyebrow="Industry news"
-        title="Marketing, SEO and tech headlines"
+        title="Industry news — SEO, marketing, AI"
         paragraphs={[
           "This feed is separate from our blog: we publish our own guides on /blog, while here we surface recent headlines from trusted industry sources.",
           "We track Google and platform changes, algorithm updates, and AI tooling news so client work stays current — these links are for your reading, not Digitech endorsements.",

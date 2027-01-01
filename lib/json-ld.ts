@@ -151,6 +151,21 @@ export function buildContactPageJsonLd() {
 /** @deprecated use buildContactPageJsonLd */
 export const contactPageJsonLd = buildContactPageJsonLd;
 
+export function itemListJsonLd(name: string, items: { name: string; url: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      url: item.url,
+    })),
+  };
+}
+
 export function faqJsonLd(faqs: ServiceFAQ[]) {
   return {
     "@context": "https://schema.org",

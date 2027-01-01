@@ -19,9 +19,13 @@ const steps: { num: string; title: string; description: string; icon: LucideIcon
 type HomeProcessStepsProps = {
   /** Tighter vertical spacing when embedded (e.g. services hub) */
   compact?: boolean;
+  title?: string;
 };
 
-export function HomeProcessSteps({ compact }: HomeProcessStepsProps = {} as HomeProcessStepsProps) {
+export function HomeProcessSteps({
+  compact,
+  title = "From WhatsApp hello to measurable results",
+}: HomeProcessStepsProps = {}) {
   return (
     <section
       id={compact ? undefined : "home-how-we-work"}
@@ -32,7 +36,7 @@ export function HomeProcessSteps({ compact }: HomeProcessStepsProps = {} as Home
           <div className="[&>div]:mb-0">
             <SectionHeading
               eyebrow="How we work"
-              title="From WhatsApp hello to measurable results"
+              title={title}
               description="Four clear steps — we scope, quote, deliver, and improve with you."
             />
           </div>

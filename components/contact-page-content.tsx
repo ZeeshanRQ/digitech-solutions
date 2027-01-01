@@ -29,7 +29,7 @@ export function ContactPageContent() {
     <>
       <PageHeroLight
         eyebrow="Contact"
-        title="Let's talk about your project"
+        title="Contact Digitech for a Quote"
         paragraphs={[
           "Tell us what you are building or fixing — marketing, website, software, CRM, or automation.",
           "We usually reply on WhatsApp the same day during our working hours. Email and the form work too.",

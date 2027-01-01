@@ -9,10 +9,10 @@ import { Reveal } from "@/components/motion/reveal";
 import { FaqSection } from "@/components/faq-section";
 import { JsonLd } from "@/components/json-ld";
 import { absoluteUrl } from "@/lib/site-url";
-import { breadcrumbJsonLd, faqJsonLd } from "@/lib/json-ld";
+import { breadcrumbJsonLd, faqJsonLd, itemListJsonLd } from "@/lib/json-ld";
 
 export const metadata = buildMetadata({
-  title: "Web, AI and Marketing Services",
+  title: "Web, marketing and AI services",
   description:
     "Browse Digitech Solutions services: websites, Next.js, AI agents, lead outreach, n8n automation, SEO, paid ads and WhatsApp tools for global clients.",
   path: "/services",
@@ -21,10 +21,22 @@ export const metadata = buildMetadata({
 export default function ServicesIndexPage() {
   return (
     <>
-      <JsonLd data={[faqJsonLd(servicesPageFaqs), breadcrumbJsonLd([
+      <JsonLd
+        data={[
+          faqJsonLd(servicesPageFaqs),
+          breadcrumbJsonLd([
             { name: "Home", url: absoluteUrl("/") },
             { name: "Services", url: absoluteUrl("/services") },
-          ])]} />
+          ]),
+          itemListJsonLd(
+            "Digitech Solutions services",
+            [...engineeringServices, ...marketingServices].map((service) => ({
+              name: service.title,
+              url: absoluteUrl(`/services/${service.slug}`),
+            })),
+          ),
+        ]}
+      />
       <ServicesPageHero />
 
       <section className="section-pad mx-auto max-w-6xl space-y-14">
@@ -48,7 +60,10 @@ export default function ServicesIndexPage() {
 
         <div>
           <Reveal>
-            <SectionHeading title="Digital marketing" description="Campaigns, content, and visibility — scoped to your market." />
+            <SectionHeading
+              title="Digital marketing services"
+              description="Campaigns, content, and visibility — scoped to your market."
+            />
           </Reveal>
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {marketingServices.map((s, i) => (
@@ -63,7 +78,7 @@ export default function ServicesIndexPage() {
       </section>
 
       <div className="border-t border-brand-100 bg-brand-50/40">
-        <HomeProcessSteps compact />
+        <HomeProcessSteps compact title="How a services project starts" />
       </div>
 
       <div className="border-t border-brand-100 bg-white">

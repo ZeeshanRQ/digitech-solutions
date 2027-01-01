@@ -13,7 +13,7 @@ export function PortfolioMoreCases() {
           Websites, software, AI and QA
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-brand-600 sm:text-base">
-          One line here. The case study has the problem, the approach, the stack and the outcome.
+          Each card is a short summary. Open the case study for the problem, the approach, the stack and the outcome.
         </p>
         <ul className="mt-8 grid gap-6 md:grid-cols-2">
           {studies.map((s) => (

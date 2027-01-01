@@ -97,7 +97,7 @@ export function SiteFooter() {
           />
         </div>
         <div>
-          <h3 className="mb-4 text-xs font-bold uppercase tracking-widest text-accent-400">Company</h3>
+          <p className="mb-4 text-xs font-bold uppercase tracking-widest text-accent-400">Company</p>
           <ul className="space-y-2.5 text-sm">
             {[
               { href: "/about", label: "About" },
@@ -118,7 +118,7 @@ export function SiteFooter() {
           </ul>
         </div>
         <div>
-          <h3 className="mb-4 text-xs font-bold uppercase tracking-widest text-accent-400">Services</h3>
+          <p className="mb-4 text-xs font-bold uppercase tracking-widest text-accent-400">Services</p>
           <ul className="space-y-2.5 text-sm max-lg:space-y-0.5">
             {footerServiceLinks.map((s) => (
               <li key={s.slug}>
@@ -138,7 +138,7 @@ export function SiteFooter() {
           </ul>
         </div>
         <div>
-          <h3 className="mb-4 text-xs font-bold uppercase tracking-widest text-accent-400">Contact</h3>
+          <p className="mb-4 text-xs font-bold uppercase tracking-widest text-accent-400">Contact</p>
           <ul className="space-y-2.5 text-sm text-brand-200">
             <li>
               <a href={siteConfig.contact.phoneHref} className="hover:text-white">

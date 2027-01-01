@@ -49,7 +49,7 @@ export function HomeHero() {
             Web, AI & QA engineering
           </p>
           <h1 className="font-display mt-4 text-3xl font-bold tracking-tight text-balance sm:text-4xl lg:text-[2.15rem] lg:leading-[1.14] xl:text-[2.5rem] 2xl:text-[2.65rem] 2xl:leading-[1.12]">
-            Software that <span className="text-gradient-dark">ships</span> — and holds up
+            Custom web apps, <span className="text-gradient-dark">AI automation</span> and SEO
           </h1>
           <p className="mt-3 text-base leading-relaxed text-brand-700 lg:text-[0.95rem] lg:leading-snug xl:text-lg">
             Digitech Solutions builds custom web apps, AI automation and tested software for businesses worldwide —

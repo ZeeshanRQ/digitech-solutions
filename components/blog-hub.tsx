@@ -44,7 +44,7 @@ export function BlogHub() {
     <>
       <PageHeroLight
         eyebrow="Insights"
-        title="Blog"
+        title="Blog — SEO, AI & web tips"
         paragraphs={[
           "Practical guides on SEO, web, automation, AI, and QA for businesses around the world.",
           "Search articles or filter by topic — including AI and agentic automation.",

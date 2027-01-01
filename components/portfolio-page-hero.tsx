@@ -18,7 +18,9 @@ export function PortfolioPageHero() {
       <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 sm:px-6 sm:py-14 lg:grid-cols-2 lg:gap-12">
         <Reveal>
           <p className="text-xs font-bold uppercase tracking-widest text-accent-600">Our work</p>
-          <h1 className="font-display mt-2 text-3xl font-bold tracking-tight text-brand-900 sm:text-4xl">Portfolio</h1>
+          <h1 className="font-display mt-2 text-3xl font-bold tracking-tight text-brand-900 sm:text-4xl">
+            Web and AI project case studies
+          </h1>
           <p className="mt-4 max-w-lg text-base leading-relaxed text-brand-700 sm:text-lg">
             Marketing websites, paid social, web apps, practical AI and test automation for workshops, retailers,
             startups and product teams in Pakistan and abroad.

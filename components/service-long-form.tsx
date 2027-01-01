@@ -59,7 +59,7 @@ export function ServiceLongForm({ content, serviceName, serviceSlug }: ServiceLo
       ) : null}
     </section>
 
-    <ServiceInlineMediaRow slug={serviceSlug} content={content} blockIndex={0} className="!pt-4" />
+    <ServiceInlineMediaRow slug={serviceSlug} blockIndex={0} className="!pt-4" />
 
     {content.stackLayers?.length ? (
       <section className="border-y border-brand-100 bg-gradient-to-b from-brand-50 to-white">
@@ -139,7 +139,7 @@ export function ServiceLongForm({ content, serviceName, serviceSlug }: ServiceLo
       </ul>
     </section>
 
-    <ServiceInlineMediaRow slug={serviceSlug} content={content} blockIndex={1} />
+    <ServiceInlineMediaRow slug={serviceSlug} blockIndex={1} />
 
     <section className="border-y border-accent-200/25 bg-gradient-to-b from-[#eaf8fa] via-white to-brand-50">
       <div className="section-pad mx-auto max-w-6xl">
@@ -178,7 +178,7 @@ export function ServiceLongForm({ content, serviceName, serviceSlug }: ServiceLo
       </ol>
     </section>
 
-    <ServiceInlineMediaRow slug={serviceSlug} content={content} blockIndex={2} />
+    <ServiceInlineMediaRow slug={serviceSlug} blockIndex={2} />
 
     <section className="border-y border-brand-100 bg-white">
       <div className="section-pad mx-auto max-w-6xl">

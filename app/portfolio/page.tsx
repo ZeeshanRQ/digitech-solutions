@@ -3,7 +3,8 @@ import { PortfolioPageHero } from "@/components/portfolio-page-hero";
 import { PortfolioFeaturedCase } from "@/components/portfolio-featured-case";
 import { PortfolioMoreCases } from "@/components/portfolio-more-cases";
 import { JsonLd } from "@/components/json-ld";
-import { breadcrumbJsonLd } from "@/lib/json-ld";
+import { caseStudies } from "@/lib/case-studies";
+import { breadcrumbJsonLd, itemListJsonLd } from "@/lib/json-ld";
 import { absoluteUrl } from "@/lib/site-url";
 
 export const metadata = buildMetadata({
@@ -16,10 +17,21 @@ export const metadata = buildMetadata({
 export default function PortfolioPage() {
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd([
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
             { name: "Home", url: absoluteUrl("/") },
             { name: "Portfolio", url: absoluteUrl("/portfolio") },
-          ])} />
+          ]),
+          itemListJsonLd(
+            "Digitech Solutions case studies",
+            caseStudies.map((study) => ({
+              name: study.title,
+              url: absoluteUrl(`/portfolio/${study.slug}`),
+            })),
+          ),
+        ]}
+      />
       <PortfolioPageHero />
       <PortfolioFeaturedCase />
       <PortfolioMoreCases />

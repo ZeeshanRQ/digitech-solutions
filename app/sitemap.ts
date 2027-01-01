@@ -4,6 +4,7 @@ import { absoluteUrl } from "@/lib/site-url";
 import { services } from "@/lib/services";
 import { caseStudies } from "@/lib/case-studies";
 import { blogPosts } from "@/lib/blog-posts";
+import { getIndustryNewsFetchedAt } from "@/lib/industry-news";
 
 export const dynamic = "force-static";
 
@@ -47,5 +48,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...portfolioRoutes, ...blogRoutes];
+  const newsFetchedAt = new Date(getIndustryNewsFetchedAt());
+  const newsRoute = {
+    url: absoluteUrl("/news"),
+    lastModified: Number.isNaN(newsFetchedAt.getTime()) ? siteUpdated : newsFetchedAt,
+    changeFrequency: "daily" as const,
+    priority: 0.6,
+  };
+
+  return [...staticRoutes, newsRoute, ...serviceRoutes, ...portfolioRoutes, ...blogRoutes];
 }

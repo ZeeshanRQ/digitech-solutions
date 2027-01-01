@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${outfit.variable} h-full scroll-smooth`}>
+    <html lang="en-PK" className={`${jakarta.variable} ${outfit.variable} h-full scroll-smooth`}>
       <body className="min-h-full flex flex-col antialiased text-brand-900">
         <JsonLd data={[organizationJsonLd(), websiteJsonLd(), localBusinessJsonLd()]} />
         <SiteShell>{children}</SiteShell>

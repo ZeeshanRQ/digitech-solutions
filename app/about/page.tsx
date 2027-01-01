@@ -19,7 +19,7 @@ import {
 import { services } from "@/lib/services";
 import { sectionPhotos } from "@/lib/media";
 import { faqJsonLd, breadcrumbJsonLd } from "@/lib/json-ld";
-import { siteConfig } from "@/lib/site-config";
+import { absoluteUrl } from "@/lib/site-url";
 import { JsonLd } from "@/components/json-ld";
 import { PageHeroLight } from "@/components/page-hero-light";
 import { Reveal } from "@/components/motion/reveal";
@@ -45,14 +45,14 @@ export default function AboutPage() {
         data={[
           faqJsonLd(aboutFaqs),
           breadcrumbJsonLd([
-            { name: "Home", url: siteConfig.url },
-            { name: "About", url: `${siteConfig.url}/about` },
+            { name: "Home", url: absoluteUrl("/") },
+            { name: "About", url: absoluteUrl("/about") },
           ]),
         ]}
       />
       <PageHeroLight
         eyebrow="About us"
-        title="About Digitech Solutions"
+        title="About our Lahore web and AI team"
         paragraphs={[
           "A team that speaks growth marketing and production engineering — scoped honestly, delivered with documentation.",
           "We work with startups, SMBs, and established brands around the world when they want one partner for campaigns and code.",

@@ -76,15 +76,15 @@ export const siteConfig = {
   seo: {
     defaultTitle: "Digitech Solutions | Custom Web Apps, AI Automation & SEO",
     defaultDescription:
-      "Digitech Solutions is a web and AI agency. We design and build websites, digital products, and practical AI tools for businesses around the world.",
+      "Digitech Solutions builds custom web apps, AI automation and SEO for businesses worldwide. Tested software and a written quote after a short call.",
     keywords: [
-      "digital marketing agency Lahore",
-      "website development Lahore",
-      "software house Lahore",
-      "SEO Lahore",
-      "web design Pakistan",
+      "custom web app development",
+      "AI automation agency",
+      "SEO services",
       "Next.js development agency",
       "hire dedicated developers",
+      "website development",
+      "digital marketing agency",
     ],
   },
 } as const;

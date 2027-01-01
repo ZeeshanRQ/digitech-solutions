@@ -70,7 +70,7 @@ export default function PartnershipsPage() {
       </div>
       <PageHeroLight
         eyebrow="Partnerships"
-        title="Technology Partnerships & Offshore Development"
+        title="Partnerships & Offshore Development"
         paragraphs={partnershipsIntro}
         checklist={[
           "White-label or named team",
