@@ -57,6 +57,41 @@ export function ServiceLongForm({ content, serviceName, serviceSlug }: ServiceLo
           covers a morning overlap of about 3–4 hours and quotes in GBP.
         </p>
       ) : null}
+      {serviceSlug === "ai-chatbots-whatsapp-automation" ? (
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-brand-700">
+          Need LLM features inside your own product?{" "}
+          <Link
+            href="/services/ai-development-integration/"
+            className="font-semibold text-accent-700 hover:underline"
+          >
+            AI Development & Integration
+          </Link>{" "}
+          covers RAG, copilots, and agents behind your own app.
+        </p>
+      ) : null}
+      {serviceSlug === "ai-development-integration" ? (
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-brand-700">
+          Customer WhatsApp replies belong on{" "}
+          <Link
+            href="/services/ai-chatbots-whatsapp-automation/"
+            className="font-semibold text-accent-700 hover:underline"
+          >
+            AI Chatbots & WhatsApp Automation
+          </Link>
+          . Product builds pair with{" "}
+          <Link
+            href="/services/full-stack-web-development/"
+            className="font-semibold text-accent-700 hover:underline"
+          >
+            Full-Stack Web Development
+          </Link>
+          , and app-to-app glue often fits{" "}
+          <Link href="/services/n8n-automation/" className="font-semibold text-accent-700 hover:underline">
+            n8n & Workflow Automation
+          </Link>
+          .
+        </p>
+      ) : null}
     </section>
 
     <ServiceInlineMediaRow slug={serviceSlug} blockIndex={0} className="!pt-4" />
