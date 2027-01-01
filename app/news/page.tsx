@@ -15,7 +15,7 @@ import { uniqueNewsFallbackImagesForItems } from "@/lib/news-fallback-images";
 export const metadata = buildMetadata({
   title: "Industry news — SEO, marketing, AI",
   description:
-    "Headlines on SEO, Google updates, social media, web development and AI, with snippets and links to the original publishers.",
+    "Headlines on SEO, Google updates, social media, web development and AI, with short snippets and links back to the original publishers.",
   path: "/news",
 });
 

@@ -260,6 +260,21 @@ export const serviceContent: ServiceExtendedContent = {
       answer:
         "Yes. React, Next.js and Node are among the skills we staff most often, alongside Python, QA and AI integration. We do not offer Magento, Laravel, PHP or React Native as listed dedicated-hire skills. If the brief needs one of those, we will say so rather than stretch the engagement.",
     },
+    {
+      question: "How much does it cost to hire a software developer in the UK?",
+      answer:
+        "UK salary and contractor rates vary, and we do not publish a UK market range. Our hourly work starts from $25/hr and projects start from $1,000. A developer engagement is quoted after we know the skills, hours and length. UK clients can ask for that quote in GBP.",
+    },
+    {
+      question: "How much to hire a dev team?",
+      answer:
+        "A dev team is quoted from the skills, weekly hours and length of the engagement, not from a public package. Hourly work starts from $25/hr and projects start from $1,000. Tell us whether you need one engineer or a small group, and we will write the scope after a call.",
+    },
+    {
+      question: "How much does a full stack developer charge per hour?",
+      answer:
+        "Our hourly work starts from $25/hr. A full-stack developer quote depends on the stack, the hours and whether QA is included. We do not publish other vendors' hourly rates. The written quote after a call is the figure for your brief.",
+    },
   ],
   relatedSlugs: [
     "nextjs-development",

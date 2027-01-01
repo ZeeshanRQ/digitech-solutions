@@ -22,19 +22,23 @@ export function ServiceInlineMediaRow({
   slug,
   blockIndex,
   className = "",
+  align = "center",
 }: {
   slug: string;
   blockIndex: number;
   className?: string;
+  align?: "start" | "center";
 }) {
   const image = imageForIndex(slug, blockIndex);
   if (!image) return null;
 
   return (
-    <section className={`px-4 py-8 sm:px-6 sm:py-10 ${className}`.trim()}>
-      <div className="mx-auto max-w-6xl">
+    <section className={`py-8 sm:py-10 ${className}`.trim()}>
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
-          <div className="mx-auto max-w-3xl overflow-hidden rounded-2xl border border-brand-100 bg-brand-50 shadow-md ring-1 ring-brand-100/90">
+          <div
+            className={`${align === "center" ? "mx-auto " : ""}max-w-3xl overflow-hidden rounded-2xl border border-brand-100 bg-brand-50 shadow-md ring-1 ring-brand-100/90`}
+          >
             <SiteImage
               image={image}
               className="h-auto w-full object-cover"

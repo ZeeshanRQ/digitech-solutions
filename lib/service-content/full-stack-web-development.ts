@@ -298,6 +298,11 @@ export const serviceContent: ServiceExtendedContent = {
       answer:
         "AI tools can draft screens or a rough prototype. A business app still needs authentication, permissions, stored data, testing and a handover someone else can maintain. ChatGPT does not replace that delivery work, and it should not be given private customer data unless you have agreed how that data is handled.",
     },
+    {
+      question: "How much should I pay someone to develop an app?",
+      answer:
+        "There is no single fair price, because a simple app and a multi-role product are different jobs. Hourly work starts from $25/hr and projects start from $1,000. Pay against a written scope that names the users, features, ownership and testing. The quote after a call is the number that applies to your brief.",
+    },
   ],
   relatedSlugs: [
     "nextjs-development",

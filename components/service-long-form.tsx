@@ -126,7 +126,7 @@ export function ServiceLongForm({ content, serviceName, serviceSlug }: ServiceLo
       ) : null}
     </section>
 
-    <ServiceInlineMediaRow slug={serviceSlug} blockIndex={0} className="!pt-4" />
+    <ServiceInlineMediaRow slug={serviceSlug} blockIndex={0} className="!pt-4" align="start" />
 
     {content.stackLayers?.length ? (
       <section className="border-y border-brand-100 bg-gradient-to-b from-brand-50 to-white">

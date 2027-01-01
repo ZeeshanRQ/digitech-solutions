@@ -163,7 +163,7 @@ export const blogPosts: BlogPost[] = [
     title: "AI for Digital Marketing: Practical Uses, Limits, and How to Start",
     metaTitle: "AI for Digital Marketing",
     metaDescription:
-      "Where AI helps in content, SEO, paid ads, social media, and reporting, plus the risks to manage and a simple plan to start.",
+      "Where AI helps in content, SEO, paid ads, social media and reporting, plus the risks to manage and a simple plan for a business to start.",
     excerpt:
       "AI will not run your marketing for you, but it can remove grind. See where it helps, where it misleads, and how to pilot it.",
     category: "AI",
@@ -193,7 +193,7 @@ export const blogPosts: BlogPost[] = [
     title: "GoHighLevel vs HubSpot for Small Businesses: An Honest Comparison",
     metaTitle: "GoHighLevel vs HubSpot",
     metaDescription:
-      "GoHighLevel vs HubSpot for small teams — pipelines, WhatsApp fit, cost of ownership, and how to pilot either tool without hype.",
+      "GoHighLevel vs HubSpot for small teams: pipelines, WhatsApp fit, cost of ownership, and how to pilot either tool without hype or invented stats.",
     excerpt:
       "Which CRM fits your team? Compare GoHighLevel and HubSpot by pipeline, follow-up, WhatsApp reality, and total cost—without hype or invented stats.",
     category: "CRM",

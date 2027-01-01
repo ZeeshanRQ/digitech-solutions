@@ -9,7 +9,7 @@ import { getIndustryNewsFetchedAt } from "@/lib/industry-news";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUpdated = new Date("2026-12-03");
+  const siteUpdated = new Date("2027-01-01");
   const staticRoutes = [
     "",
     "/services",
@@ -43,15 +43,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const blogRoutes = blogPosts.map((p) => ({
     url: absoluteUrl(`/blog/${p.slug}`),
-    lastModified: new Date(p.publishedAt),
+    lastModified: new Date(p.publishedAt < "2027-01-01" ? "2027-01-01" : p.publishedAt),
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));
 
   const newsFetchedAt = new Date(getIndustryNewsFetchedAt());
+  const newsUpdated =
+    Number.isNaN(newsFetchedAt.getTime()) || newsFetchedAt < siteUpdated ? siteUpdated : newsFetchedAt;
   const newsRoute = {
     url: absoluteUrl("/news"),
-    lastModified: Number.isNaN(newsFetchedAt.getTime()) ? siteUpdated : newsFetchedAt,
+    lastModified: newsUpdated,
     changeFrequency: "daily" as const,
     priority: 0.6,
   };

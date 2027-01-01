@@ -8,7 +8,7 @@ import { absoluteUrl } from "@/lib/site-url";
 export const metadata = buildMetadata({
   title: "Blog — SEO, AI & web tips",
   description:
-    "Practical guides on SEO, websites, WhatsApp automation and AI, written by our in-house team for businesses around the world.",
+    "Practical guides on SEO, websites, WhatsApp automation and AI, written by our in-house team for businesses in Pakistan and worldwide.",
   path: "/blog",
 });
 
