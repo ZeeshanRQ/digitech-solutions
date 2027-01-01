@@ -1,7 +1,9 @@
+import type { ServiceFAQ } from "./types";
+
 /** Long-form article copy — imported by lib/blog-posts.ts */
 
 export const localSeoBody = [
-  "If you serve customers, local SEO is how you show up when people search “near me”, add neighbourhood names to their queries, or pick a vendor from Google Maps. National ranking tactics alone rarely move the needle for a Gulberg clinic, a DHA salon, or a Johar Town contractor.",
+  "If you serve customers, local SEO is how you show up when people search “near me”, add neighbourhood names to their queries, or pick a vendor from Google Maps. National ranking tactics alone rarely move the needle for a neighbourhood clinic, a local salon, or a nearby contractor.",
   "This guide is written for owners and marketing leads who want practical steps—not a vague promise to “dominate Google”. We work with businesses every week; these patterns show up in audits again and again.",
   "## Claim and complete Google Business Profile",
   "Your Google Business Profile (GBP) is the highest-leverage free asset for local visibility. Use your real business address or an accurate service area. Choose primary and secondary categories that match what you actually sell—misleading categories can trigger suspensions.",
@@ -37,7 +39,7 @@ export const localSeoBody = [
 
 export const websiteEssentialsBody = [
   "Your website is often the second impression after a referral, a Meta ad, or a booth conversation. For B2B vendors, clinics, and growing retail brands, a few essentials separate credible partners from template clutter.",
-  "We rebuilt and marketed sites across Punjab; buyers here are practical. They want speed, clear services, and an easy way to start a WhatsApp thread—not a carousel of buzzwords.",
+  "We build and market sites for growing companies; buyers are practical. They want speed, clear services, and an easy way to start a WhatsApp thread—not a carousel of buzzwords.",
   "## WhatsApp-first contact",
   "Prominent WhatsApp buttons outperform generic contact forms for many local buyers. Use a prefilled message that states intent (“Hi, I’d like a quote for…”) without sounding robotic.",
   "Show the same number in the header utility bar, footer, and floating button. Mismatched numbers erode trust fast.",
@@ -70,20 +72,20 @@ export const websiteEssentialsBody = [
   "Autoplay audio. Pop-ups before content. Broken mobile menu. Copyright year in the footer years out of date. Lorem ipsum in production. PDF menus only with no HTML summary for services.",
   "## Need a rebuild?",
   "Digitech Solutions ships fast marketing sites and integrates engineering—forms, automation, and QA—when you outgrow templates. Message us on WhatsApp for a free scope review with your current URL and goals.",
-  "Treat your website like a shopfront on MM Alam or in an IT tower: it should look maintained even when you are busy delivering projects. Small updates twice a quarter beat a dramatic redesign every five years with nothing in between.",
+  "Treat your website like a shopfront on a busy high street or in a business park: it should look maintained even when you are busy delivering projects. Small updates twice a quarter beat a dramatic redesign every five years with nothing in between.",
   "LINK:/services/website-ecommerce-design/|Website and e-commerce design",
   "LINK:/services/nextjs-development/|Next.js development",
 ];
 
 export const websiteCostPakistanBody = [
   "“How much does a website cost?” is one of the first questions founders ask after a referral or a Google search. The honest answer is a range—not a single number on a public price list—because scope, content, integrations, and who builds it all change the total.",
-  "This article explains typical bands we see in 2026 for marketing websites, e‑commerce, and custom builds. These are planning ranges for budgeting conversations, not quotes. Your project may sit below or above a band depending on requirements.",
+  "This article explains what drives the cost of a website in 2026 for marketing websites, e‑commerce, and custom builds. These are planning notes for budgeting conversations, not quotes. Your project may sit lower or higher depending on requirements.",
   "## What drives website price",
   "Number of unique templates (home, services, blog, contact, legal). Copywriting: client-supplied vs agency-written. Photography and illustration. Integrations (CRM, WhatsApp APIs, payments, booking). Multilingual pages. SEO setup and analytics. Ongoing maintenance or retainers.",
   "A one-page landing page and a twelve-page service site with blog and case studies are different products. Comparing their prices directly is misleading.",
   "## Brochure and marketing sites (small businesses)",
   "For a focused marketing site—often five to eight pages, mobile-first, WhatsApp CTAs, basic SEO, licensed imagery—fees vary widely in 2026 when content is partially client-supplied; get a written scope before comparing quotes.",
-  "If you need full copywriting, Urdu/English variants, custom illustrations, and multiple revision rounds, expect the upper end of that band.",
+  "If you need full copywriting, Urdu/English variants, custom illustrations, and multiple revision rounds, expect a larger scope and a written quote that names those extras.",
   "Template-heavy installs with minimal customization can cost less upfront but often cost more later in speed debt, plugin conflicts, and redesigns.",
   "## E‑commerce and catalog sites",
   "Catalogues with tens of products, payment gateways, shipping rules, and inventory sync land higher. Custom WooCommerce or headless commerce builds are projects, not weekends—especially if you need ERP or warehouse hooks.",
@@ -104,7 +106,7 @@ export const websiteCostPakistanBody = [
   "## Practical notes",
   "Buyers often decide on mobile after office hours. Speed and WhatsApp matter more than animated heroes. Exhibition and Ramadan campaigns may need temporary landing pages—factor that into annual marketing spend, not only launch cost.",
   "## Summary",
-  "Website cost in 2026 depends on scope. Use bands for budgeting; insist on a written scope for commitment. Invest in speed, trust, and measurable contact paths—not filler features.",
+  "Website cost in 2026 depends on scope. Budget from a written brief, then insist on a written scope before you commit. Invest in speed, trust, and measurable contact paths—not filler features.",
   "Ready to compare your brief to a sensible range? WhatsApp us your goals and we’ll reply with what a first phase could include—no fabricated discounts or imaginary urgency timers.",
   "If you are comparing three quotes, ask each vendor for the same page list and who owns content, hosting, and revisions after launch. Comparable scopes make quotes meaningful; otherwise you are comparing different products.",
   "LINK:/services/website-ecommerce-design/|Website and e-commerce design",
@@ -150,7 +152,7 @@ export const whatsappAutomationBody = [
 ];
 
 export const goHighLevelVsHubspotBody = [
-  "If you run a small business in Karachi, Dubai, London, or anywhere else, you have probably been pitched both GoHighLevel and HubSpot as the answer to “organise my leads”. Both are real, widely used platforms. Neither is magic. The right choice depends on how you sell, who touches the customer, and how much process you can realistically maintain.",
+  "If you run a small business in Dubai, London, Lahore, or anywhere else, you have probably been pitched both GoHighLevel and HubSpot as the answer to “organise my leads”. Both are real, widely used platforms. Neither is magic. The right choice depends on how you sell, who touches the customer, and how much process you can realistically maintain.",
   "This is an honest comparison written from the point of view of a software and automation team that integrates CRMs for clients. We are not a reseller of either product, and we are not claiming any partnership with either vendor. We have no invented benchmarks to share—just the trade-offs we see when owners ask us which one to pick.",
   "## Start with what you actually need a CRM to do",
   "Before comparing logos, write down your pipeline in plain language. Who enquires? Through which channel—website form, WhatsApp, phone, Instagram, walk-in? Who replies first? What happens after the quote? Where do deals die today?",
@@ -193,7 +195,7 @@ export const goHighLevelVsHubspotBody = [
 
 export const n8nAutomationPakistanBody = [
   "Many businesses lose hours every week to copying data between WhatsApp, Google Sheets, email, accounting files, and a website admin panel. n8n is a workflow automation tool that lets you connect those pieces with visual flows instead of repeating the same clicks. It can be self-hosted or used through a managed offering, which matters if you care about where your data lives.",
-  "This article shares practical n8n workflow ideas for businesses in Karachi, Islamabad, and beyond. We are not promising specific time savings or revenue numbers. We are describing patterns that reduce repetitive work when they are designed carefully, tested, and owned by someone on your team.",
+  "This article shares practical n8n workflow ideas for growing businesses around the world. We are not promising specific time savings or revenue numbers. We are describing patterns that reduce repetitive work when they are designed carefully, tested, and owned by someone on your team.",
   "## What n8n is, in plain language",
   "n8n connects triggers (something happened) to actions (do something about it). A trigger might be a new form submission, a new row in a spreadsheet, an incoming webhook from your website, or a scheduled time each morning. Actions can create records, send messages, update databases, call APIs, or branch based on conditions.",
   "It is more flexible than simple “if this then that” tools, especially when you need to handle errors, loop through lists, or transform data. That flexibility is also why n8n works best with someone who thinks like a process designer, not only a tool clicker.",
@@ -272,4 +274,165 @@ export const qaAutomationSavesLaunchBody = [
   "If a launch date is approaching and testing feels like guesswork, send us a short description of your product, release process, and the bugs that worry you most. We will suggest a pragmatic first set of automated checks and a plan to make your next release calmer.",
   "LINK:/services/qa-test-automation/|QA and test automation",
   "LINK:/services/full-stack-web-development/|Full-stack web development",
+];
+
+export const localSeoFaqs: ServiceFAQ[] = [
+  {
+    question: "What is the first local SEO step for a service business?",
+    answer:
+      "Claim and complete Google Business Profile with a real address or accurate service area, matching categories, hours, photos and a WhatsApp-friendly phone number. Then keep name, address and phone consistent on the website and the listings you control.",
+  },
+  {
+    question: "Do I need a page for every neighbourhood?",
+    answer:
+      "Usually no. One strong city or area hub plus focused service pages beats dozens of thin pages that only swap neighbourhood names. Mention areas you truly cover.",
+  },
+  {
+    question: "Why do citations and NAP consistency matter?",
+    answer:
+      "Search engines treat mismatched names, addresses and phone numbers as uncertainty. An old mobile number on a directory and a new WhatsApp line on the website is a common example.",
+  },
+  {
+    question: "How should local SEO be measured?",
+    answer:
+      "Track WhatsApp button clicks, calls and form submissions, not only rankings. A page that ranks but does not start a conversation is unfinished work.",
+  },
+];
+
+export const websiteEssentialsFaqs: ServiceFAQ[] = [
+  {
+    question: "What should a buyer understand in the first few seconds?",
+    answer:
+      "What you sell, who it is for, and how to start a conversation. A sharp headline, a short list of services, and a WhatsApp or quote path beat a rotating slider.",
+  },
+  {
+    question: "Is WhatsApp better than a contact form?",
+    answer:
+      "For many buyers, yes, especially on a phone. Keep the same number in the header, footer and floating button, and use a short prefilled message that states intent.",
+  },
+  {
+    question: "What trust signals belong on a vendor website?",
+    answer:
+      "Real projects, labelled testimonials, and honest case notes. Invented client counts or unlabeled logos hurt credibility when someone checks.",
+  },
+  {
+    question: "When is a template no longer enough?",
+    answer:
+      "When you need portals, inventory sync, CRM handoff or QA around releases. That work belongs in a maintained stack, not another plugin pile.",
+  },
+];
+
+export const websiteCostFaqs: ServiceFAQ[] = [
+  {
+    question: "Why is there no public website price on this page?",
+    answer:
+      "Scope, content, integrations and who writes the copy all change the total. A public number would compare unlike jobs. The useful document is a written scope after a brief.",
+  },
+  {
+    question: "What should I send to get an accurate quote?",
+    answer:
+      "Your current site if you have one, competitors you respect, a page list, languages, integrations, and any real deadline. Ask each vendor for the same page list so quotes are comparable.",
+  },
+  {
+    question: "When does a website quote stop being a website quote?",
+    answer:
+      "When the job is actually software: logins, roles, dashboards or APIs. Those builds are priced as product sprints with milestones, not as per-page marketing sites.",
+  },
+  {
+    question: "Which cheap shortcuts usually cost more later?",
+    answer:
+      "Pirated themes, stolen images, copied competitor copy, fake reviews and bought backlinks. They create legal, reputation and search risk that is expensive to unwind.",
+  },
+];
+
+export const whatsappAutomationFaqs: ServiceFAQ[] = [
+  {
+    question: "Where should WhatsApp automation start?",
+    answer:
+      "With routing, not broadcasts. One business number, a short menu, business-hours messaging, and a named owner for follow-up usually recover more lost leads than a blast list.",
+  },
+  {
+    question: "Can auto-replies replace a person?",
+    answer:
+      "They can answer hours, location, and common how-to questions. Negotiation, complaints and custom quotes still need a human. Always offer a path to a person.",
+  },
+  {
+    question: "When does WhatsApp Business Platform become necessary?",
+    answer:
+      "At higher volume, when you need approved templates, session windows and integration with ticketing or a CRM. Budget for setup, template approval and per-conversation costs.",
+  },
+  {
+    question: "What makes WhatsApp automation fail?",
+    answer:
+      "Staff replying from personal numbers, no after-hours message, stale FAQ replies, and messaging people who did not opt in. Automation amplifies a messy process.",
+  },
+];
+
+export const goHighLevelVsHubspotFaqs: ServiceFAQ[] = [
+  {
+    question: "Is HubSpot or GoHighLevel better for a small team?",
+    answer:
+      "Neither is automatically better. HubSpot often suits a sales-led team that wants tidy contacts, email sequences and reporting. GoHighLevel often suits appointment-driven businesses that want booking, reminders and follow-up in one workspace.",
+  },
+  {
+    question: "Do either of these tools handle WhatsApp by themselves?",
+    answer:
+      "Check current documentation and a small pilot. WhatsApp connections, regional availability and connectors change. Decide early whether a WhatsApp enquiry becomes a CRM record automatically or by a named coordinator.",
+  },
+  {
+    question: "What costs more than the licence?",
+    answer:
+      "Setup, training, integrations, template writing and ongoing clean-up. A cheaper tool nobody updates costs more than a clearer system the team actually uses.",
+  },
+  {
+    question: "When should a business skip both platforms?",
+    answer:
+      "When the process is unusual, highly regulated, or still small enough for a disciplined spreadsheet plus a few automations. Software does not replace a named owner for the pipeline.",
+  },
+];
+
+export const n8nAutomationIdeasFaqs: ServiceFAQ[] = [
+  {
+    question: "What is a sensible first n8n workflow?",
+    answer:
+      "One painful, repetitive path, such as a website lead creating a CRM record and notifying the person who actually watches that channel. Write the manual steps first, then automate only that path.",
+  },
+  {
+    question: "Should invoice reminders send automatically?",
+    answer:
+      "Prepare the reminder automatically if you like, but keep a person in the loop for sensitive accounts. Tone and timing matter more than speed.",
+  },
+  {
+    question: "Is self-hosting n8n required?",
+    answer:
+      "No. Self-hosting gives control and also responsibility for updates, backups, access and monitoring. Managed hosting reduces operations work; you should still review how the provider handles data.",
+  },
+  {
+    question: "When do n8n workflows need engineers?",
+    answer:
+      "When the flow depends on custom APIs, payments, or business rules that a ready-made node does not cover. Those paths need testing, error handling and documentation.",
+  },
+];
+
+export const qaAutomationFaqs: ServiceFAQ[] = [
+  {
+    question: "Does QA automation replace manual testing?",
+    answer:
+      "No. Scripts cover repetitive checks. People still explore new features, judge usability, and notice confusing copy. Automation shortens the loop so humans spend time where judgement matters.",
+  },
+  {
+    question: "What should be automated first?",
+    answer:
+      "The journeys that would hurt most if they broke: login, the main purchase or booking flow, lead forms, and role-based admin access. Prefer a few stable checks over a large fragile suite.",
+  },
+  {
+    question: "Why do flaky tests waste launch time?",
+    answer:
+      "If a test fails randomly, the team stops trusting the suite and retests by hand. Fix or delete checks that cannot be made reliable.",
+  },
+  {
+    question: "How should an external team prove testing before release?",
+    answer:
+      "Ask what is automated, what evidence you will receive, and which issues are known. Reports, test summaries and a clear known-issue list are more useful than reassurance.",
+  },
 ];

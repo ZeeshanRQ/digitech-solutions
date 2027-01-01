@@ -8,7 +8,6 @@ import { BreadcrumbsNav } from "@/components/breadcrumbs-nav";
 import { getServiceBySlug } from "@/lib/services";
 import { relatedServicesByBlogSlug } from "@/lib/blog-related-services";
 import { generatedRelatedServices } from "@/lib/blog-generated";
-import { siteConfig } from "@/lib/site-config";
 import { absoluteUrl } from "@/lib/site-url";
 import { CtaButton } from "@/components/cta-button";
 import { blogCovers } from "@/lib/media";
@@ -131,7 +130,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
             {related.map((r) => (
               <li key={r.slug}>
                 <Link
-                  href={`/blog/${r.slug}`}
+                  href={`/blog/${r.slug}/`}
                   className="block rounded-2xl border border-brand-100 bg-white p-5 text-sm font-semibold text-brand-800 shadow-sm transition hover:border-accent-300"
                 >
                   {r.title}

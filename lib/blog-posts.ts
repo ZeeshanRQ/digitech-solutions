@@ -9,12 +9,19 @@ import {
 } from "./blog-ai-articles";
 import {
   goHighLevelVsHubspotBody,
+  goHighLevelVsHubspotFaqs,
   localSeoBody,
+  localSeoFaqs,
+  n8nAutomationIdeasFaqs,
   n8nAutomationPakistanBody,
+  qaAutomationFaqs,
   qaAutomationSavesLaunchBody,
+  websiteCostFaqs,
   websiteCostPakistanBody,
   websiteEssentialsBody,
+  websiteEssentialsFaqs,
   whatsappAutomationBody,
+  whatsappAutomationFaqs,
 } from "./blog-article-bodies";
 import {
   mvpCostTimelineBody,
@@ -190,9 +197,11 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Which CRM fits your team? Compare GoHighLevel and HubSpot by pipeline, follow-up, WhatsApp reality, and total cost—without hype or invented stats.",
     category: "CRM",
+    tags: ["CRM", "GoHighLevel"],
     publishedAt: "2026-11-14",
     readMinutes: estimateReadMinutes(goHighLevelVsHubspotBody),
     body: goHighLevelVsHubspotBody,
+    faqs: goHighLevelVsHubspotFaqs,
   },
   {
     slug: "n8n-automation-ideas-pakistan",
@@ -203,9 +212,11 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Eight n8n workflow ideas for growing businesses, from lead routing and invoice reminders to reporting and onboarding checklists.",
     category: "Automation",
+    tags: ["n8n", "Automation"],
     publishedAt: "2026-11-12",
     readMinutes: estimateReadMinutes(n8nAutomationPakistanBody),
     body: n8nAutomationPakistanBody,
+    faqs: n8nAutomationIdeasFaqs,
   },
   {
     slug: "why-qa-automation-saves-launch-time",
@@ -216,9 +227,11 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Late bugs and slow manual regression delay launches. See where QA automation helps, what to automate first, and the mistakes that cancel the benefit.",
     category: "QA",
+    tags: ["QA", "Testing"],
     publishedAt: "2026-11-08",
     readMinutes: estimateReadMinutes(qaAutomationSavesLaunchBody),
     body: qaAutomationSavesLaunchBody,
+    faqs: qaAutomationFaqs,
   },
   {
     slug: "whatsapp-automation-lahore-businesses",
@@ -229,9 +242,11 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Unify your WhatsApp line, set business hours, and automate FAQs before broadcasts—patterns we see work for small businesses.",
     category: "Automation",
+    tags: ["WhatsApp", "Automation"],
     publishedAt: "2026-11-05",
     readMinutes: estimateReadMinutes(whatsappAutomationBody),
     body: whatsappAutomationBody,
+    faqs: whatsappAutomationFaqs,
   },
   {
     slug: "website-cost-pakistan-2026",
@@ -242,9 +257,11 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Brochure sites, stores, and custom portals need different scopes. Here is how to budget and what to include in a written brief.",
     category: "Web development",
+    tags: ["Websites", "Quotes"],
     publishedAt: "2026-10-28",
     readMinutes: estimateReadMinutes(websiteCostPakistanBody),
     body: websiteCostPakistanBody,
+    faqs: websiteCostFaqs,
   },
   {
     slug: "website-essentials-lahore-2026",
@@ -255,9 +272,11 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "What buyers expect from a vendor site: speed, WhatsApp, trust signals, and clarity on services.",
     category: "Web design",
+    tags: ["Websites", "Web design"],
     publishedAt: "2026-10-22",
     readMinutes: estimateReadMinutes(websiteEssentialsBody),
     body: websiteEssentialsBody,
+    faqs: websiteEssentialsFaqs,
   },
   {
     slug: "local-seo-lahore-businesses",
@@ -268,9 +287,11 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "Google Business Profile, neighbourhood keywords, and fast pages — a practical local SEO checklist for service businesses.",
     category: "SEO",
+    tags: ["SEO", "Local SEO"],
     publishedAt: "2026-10-15",
     readMinutes: estimateReadMinutes(localSeoBody),
     body: localSeoBody,
+    faqs: localSeoFaqs,
   },
   ...generatedPosts,
 ];

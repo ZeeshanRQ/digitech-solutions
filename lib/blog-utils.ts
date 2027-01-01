@@ -37,11 +37,16 @@ export function postMatchesTag(post: BlogPost, tag: string): boolean {
 }
 
 export function getRelatedPosts(post: BlogPost, limit = 3): BlogPost[] {
-  return blogPosts
-    .filter((p) => p.slug !== post.slug)
-  .filter((p) => p.category === post.category || p.tags?.some((t) => post.tags?.includes(t)))
-    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
-    .slice(0, limit);
+  const others = blogPosts.filter((p) => p.slug !== post.slug);
+  const matched = others
+    .filter((p) => p.category === post.category || p.tags?.some((t) => post.tags?.includes(t)))
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  if (matched.length >= limit) return matched.slice(0, limit);
+  const used = new Set(matched.map((p) => p.slug));
+  const extras = others
+    .filter((p) => !used.has(p.slug))
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  return [...matched, ...extras].slice(0, limit);
 }
 
 export function getBlogCategoriesForPost(post: BlogPost): string[] {
