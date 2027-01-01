@@ -69,6 +69,18 @@ export function ServiceLongForm({ content, serviceName, serviceSlug }: ServiceLo
           covers RAG, copilots, and agents behind your own app.
         </p>
       ) : null}
+      {serviceSlug === "n8n-automation" ? (
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-brand-700">
+          Need in-app AI features rather than workflow glue?{" "}
+          <Link
+            href="/services/ai-development-integration/"
+            className="font-semibold text-accent-700 hover:underline"
+          >
+            AI Development & Integration
+          </Link>{" "}
+          covers RAG, copilots, and agents behind your own product.
+        </p>
+      ) : null}
       {serviceSlug === "ai-development-integration" ? (
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-brand-700">
           Customer WhatsApp replies belong on{" "}
