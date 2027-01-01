@@ -343,6 +343,16 @@ export const websiteCostFaqs: ServiceFAQ[] = [
     answer:
       "Pirated themes, stolen images, copied competitor copy, fake reviews and bought backlinks. They create legal, reputation and search risk that is expensive to unwind.",
   },
+  {
+    question: "How much does it cost to pay someone to develop a website?",
+    answer:
+      "There is no single public number, because a brochure site and a store with payments are different jobs. Digitech Solutions starts projects from $1,000 and hourly work from $25/hr. The figure that counts is the written quote after a brief, not a range copied from another vendor.",
+  },
+  {
+    question: "Is it worth paying someone to build a website?",
+    answer:
+      "It is worth paying when the site has to take enquiries, take payments, or stay maintainable after launch. A DIY builder can be enough for a simple first page. If you need custom pages, tracking, SEO structure or a shop, a paid build usually costs less than repairing a rushed template later.",
+  },
 ];
 
 export const whatsappAutomationFaqs: ServiceFAQ[] = [

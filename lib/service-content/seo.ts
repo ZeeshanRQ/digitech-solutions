@@ -237,6 +237,11 @@ export const serviceContent: ServiceExtendedContent = {
       question: "How much do SEO services cost?",
       answer: pricingFaqAnswer,
     },
+    {
+      question: "Is SEO still worth it in 2026?",
+      answer:
+        "Yes, when people still search for the service, the city, or the product before they buy. SEO is slower than ads, and it does not replace a useful site. It is worth it when you want lasting visibility for real questions, not a one-week spike. Paid ads can sit beside it while organic pages catch up.",
+    },
   ],
   relatedSlugs: ["website-ecommerce-design", "content-writing", "digital-marketing-paid-ads"],
 };

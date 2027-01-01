@@ -112,4 +112,9 @@ export const ukFaqs: ServiceFAQ[] = [
     answer:
       "We do not print a standard number of weeks. A marketing site and a product with accounts are different lengths of work, and the timeline depends on scope, content and how fast decisions come back. You get a written timeline with the quote, after a discovery call.",
   },
+  {
+    question: "How should a UK business choose a web development agency?",
+    answer:
+      "Ask who will be on the project, when you can reach them, who owns the code, and whether the quote is written in GBP. A UK business should also check morning overlap, what is out of scope, and how support works after launch. We do not claim to be the best agency in the UK. We show the scope, the hours, and the handover in writing.",
+  },
 ];

@@ -87,4 +87,14 @@ export const howWeWorkFaqs: ServiceFAQ[] = [
     answer:
       "We document the original scope in writing. If requirements grow, we explain the impact on timeline and quote before extra work begins so you stay in control of budget and priorities.",
   },
+  {
+    question: "How do I choose a web development agency for a small business?",
+    answer:
+      "Ask for a written scope, who owns the code and accounts, and how you will review work before launch. A small business usually needs a clear page list, a named contact, and a quote that says what is out of scope. Compare agencies on that document, not on a public price list.",
+  },
+  {
+    question: "How to choose a reliable web development agency for a startup?",
+    answer:
+      "Look for a team that can separate a marketing site from a product with sign-in, show previous work, and give a staged quote. A startup should own the repository, see checkpoints, and know what happens after launch. We start with a discovery call, then a written scope and quote you can approve or adjust.",
+  },
 ];
