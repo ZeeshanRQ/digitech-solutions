@@ -227,7 +227,7 @@ export function ServiceLongForm({ content, serviceName, serviceSlug }: ServiceLo
     <section className="border-y border-brand-100 bg-gradient-to-b from-brand-50 to-white">
       <FaqSection
         id={`service-${serviceSlug}-faq`}
-        subject={serviceName.toLowerCase()}
+        subject={serviceName}
         items={content.faqs}
       />
     </section>

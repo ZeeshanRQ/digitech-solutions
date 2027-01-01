@@ -2,7 +2,7 @@ import type { ServiceExtendedContent } from "./types";
 import { pricingFaqAnswer } from "./shared";
 
 export const serviceContent: ServiceExtendedContent = {
-  seoTitle: "Website & E-Commerce Design",
+  seoTitle: "Website & E-commerce Design",
   metaDescription:
     "Fast, mobile-first websites and online stores on Shopify, WooCommerce or custom Next.js, with payments, SEO foundations and support after launch.",
   overviewParagraphs: [

@@ -184,7 +184,7 @@ export function ContactPageContent() {
       </section>
 
       <section className="border-t border-brand-100 bg-white">
-        <FaqSection subject="contacting us" items={contactFaqs} id="contact-faq" />
+        <FaqSection subject="Contacting Us" items={contactFaqs} id="contact-faq" />
       </section>
     </>
   );

@@ -48,7 +48,7 @@ export default function HowWeWorkPage() {
       <HowWeWorkProcess />
       <HowWeWorkExpectations />
       <section className="border-t border-brand-100 bg-white">
-        <FaqSection subject="working together" items={howWeWorkFaqs} id="how-we-work-faq" />
+        <FaqSection subject="Working Together" items={howWeWorkFaqs} id="how-we-work-faq" />
       </section>
     </>
   );

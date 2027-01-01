@@ -46,6 +46,9 @@ const FEEDS = [
 const FINANCE_RE =
   /\b(buy call|sell rating|wall street|stock price|stocks?|shares?|earnings|nasdaq|nyse|ipo|dividend|equity market|investors? bullish|trading at|analyst upgrade|analyst downgrade|market cap)\b/i;
 
+const OFF_TOPIC_RE =
+  /\b(hollywood|celebrity|celebrities|bored panda|hunk|mental health concerns as fans)\b/i;
+
 const RELEVANCE_RE =
   /\b(seo|search engine|google search|algorithm update|core update|ranking|serp|digital marketing|content marketing|social media|ppc|paid ads|google ads|meta ads|web dev|web development|website|e-?commerce|wordpress|cms|chatbot|whatsapp|automation|martech|analytics|conversion|local seo|link building|copywriting|branding|saas|crm|n8n|lahore|pakistan)\b/i;
 
@@ -266,6 +269,7 @@ async function enrichItemImages(items) {
 }
 
 function isRelevant(title, snippet, source) {
+  if (OFF_TOPIC_RE.test(title)) return false;
   if (source === "Search Engine Journal" || source === "Search Engine Land") {
     return !isFinanceNoise(title, snippet);
   }

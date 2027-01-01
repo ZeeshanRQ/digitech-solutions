@@ -2,12 +2,12 @@ import type { ServiceExtendedContent } from "./types";
 import { pricingFaqAnswer } from "./shared";
 
 export const serviceContent: ServiceExtendedContent = {
-  seoTitle: "SEO & Local SEO",
+  seoTitle: "SEO & Local SEO Services",
   metaDescription:
     "SEO and local SEO: technical fixes, keyword strategy, Google Business Profile work and content that helps customers find you in search and maps.",
   overviewParagraphs: [
     "Search engine optimisation is the slow, steady part of digital marketing that keeps paying off long after the work is done. When someone searches for a dentist, an interior designer, a software company or a wedding venue, the businesses that appear first earn trust before a single word is exchanged. Our SEO service helps your business show up in those moments, both in Google Search and in the local map results that drive calls and walk-ins.",
-    "We combine technical, content and local SEO. On the technical side we audit speed, crawlability, mobile experience, structured data and indexing issues. On the content side we research what your customers actually type, then plan pages and articles that answer those questions better than what ranks today. For local visibility we optimise your Google Business Profile, citations, reviews and location pages so you appear for searches like near me, , in their neighbourhood, city and region.",
+    "We combine technical, content and local SEO. On the technical side we audit speed, crawlability, mobile experience, structured data and indexing issues. On the content side we research what your customers actually type, then plan pages and articles that answer those questions better than what ranks today. For local visibility we optimise your Google Business Profile, citations, reviews and location pages so you appear for searches like near me, and for searches in their neighbourhood, city and region.",
     "If you serve customers worldwide, we also build international SEO foundations: sensible site structure, hreflang where needed and content aimed at the markets you want. We avoid shortcuts such as bought links or keyword stuffing, because they put your site at risk. Instead you get a documented plan, clear monthly work and honest reporting on rankings, traffic and enquiries. SEO takes patience, but done properly it becomes an asset you own rather than a cost you keep renting.",
   ],
   whoItsFor: [

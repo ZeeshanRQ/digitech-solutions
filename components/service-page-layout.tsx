@@ -34,7 +34,7 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
     <>
       <JsonLd
         data={[
-          serviceJsonLd(service.title, description, url),
+          serviceJsonLd(content.seoTitle, description, url),
           faqJsonLd(content.faqs),
           breadcrumbJsonLd([
             { name: "Home", url: absoluteUrl("/") },
@@ -50,7 +50,7 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
         <ServiceHeroGrid service={service} content={content} Icon={Icon} headerImage={headerImage} />
       </section>
 
-      <ServiceLongForm content={content} serviceName={service.title} serviceSlug={service.slug} />
+      <ServiceLongForm content={content} serviceName={content.seoTitle} serviceSlug={service.slug} />
     </>
   );
 }

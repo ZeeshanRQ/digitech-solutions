@@ -82,7 +82,7 @@ export default function ServicesIndexPage() {
       </div>
 
       <div className="border-t border-brand-100 bg-white">
-        <FaqSection id="services-faq" subject="our services" items={servicesPageFaqs} />
+        <FaqSection id="services-faq" subject="Our Services" items={servicesPageFaqs} />
       </div>
     </>
   );

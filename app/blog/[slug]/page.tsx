@@ -145,7 +145,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
 
       {post.faqs?.length ? (
         <section className="border-t border-brand-100 bg-white">
-          <FaqSection subject={post.title.toLowerCase()} items={post.faqs} id="blog-post-faq" />
+          <FaqSection subject={post.title} items={post.faqs} id="blog-post-faq" />
         </section>
       ) : null}
 

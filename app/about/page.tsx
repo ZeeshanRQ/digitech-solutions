@@ -52,7 +52,7 @@ export default function AboutPage() {
       />
       <PageHeroLight
         eyebrow="About us"
-        title="About our Lahore web and AI team"
+        title="About Our Lahore Web & AI Team"
         paragraphs={[
           "A team that speaks growth marketing and production engineering — scoped honestly, delivered with documentation.",
           "We work with startups, SMBs, and established brands around the world when they want one partner for campaigns and code.",
