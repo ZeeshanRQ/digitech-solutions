@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { caseStudies, getCaseStudyBySlug } from "@/lib/case-studies";
+import { services } from "@/lib/services";
 import { visibleCaseResults } from "@/lib/case-study-utils";
 import { buildMetadata } from "@/lib/metadata";
 import { CtaButton } from "@/components/cta-button";
@@ -167,11 +168,20 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
         <section>
           <h2 className="text-xl font-bold text-brand-900">Services</h2>
           <ul className="mt-2 flex flex-wrap gap-2">
-            {study.services.map((s) => (
-              <li key={s} className="text-sm bg-brand-100 text-brand-800 px-3 py-1 rounded-full">
-                {s}
-              </li>
-            ))}
+            {study.services.map((s) => {
+              const service = services.find((item) => item.title === s);
+              return (
+                <li key={s} className="text-sm bg-brand-100 text-brand-800 px-3 py-1 rounded-full">
+                  {service ? (
+                    <Link href={`/services/${service.slug}/`} className="hover:underline">
+                      {s}
+                    </Link>
+                  ) : (
+                    s
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </section>
         {slug === "taaq-solutions" && (

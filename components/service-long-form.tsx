@@ -81,6 +81,26 @@ export function ServiceLongForm({ content, serviceName, serviceSlug }: ServiceLo
           covers RAG, copilots, and agents behind your own product.
         </p>
       ) : null}
+      {serviceSlug === "ai-lead-generation-outreach" ? (
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-brand-700">
+          Need the workflow, CRM, or inbound chat on its own?{" "}
+          <Link href="/services/n8n-automation/" className="font-semibold text-accent-700 hover:underline">
+            n8n & Workflow Automation
+          </Link>{" "}
+          covers app-to-app glue,{" "}
+          <Link href="/services/gohighlevel-crm/" className="font-semibold text-accent-700 hover:underline">
+            GoHighLevel CRM & Funnels
+          </Link>{" "}
+          covers pipeline follow-up, and{" "}
+          <Link
+            href="/services/ai-chatbots-whatsapp-automation/"
+            className="font-semibold text-accent-700 hover:underline"
+          >
+            AI Chatbots & WhatsApp Automation
+          </Link>{" "}
+          covers people who already messaged you.
+        </p>
+      ) : null}
       {serviceSlug === "ai-development-integration" ? (
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-brand-700">
           Customer WhatsApp replies belong on{" "}

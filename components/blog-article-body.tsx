@@ -4,6 +4,14 @@ import Link from "next/link";
 import { useMemo } from "react";
 import type { BlogPost } from "@/lib/blog-posts";
 
+function withTrailingSlash(href: string) {
+  const value = href.trim();
+  if (!value.startsWith("/") || value.endsWith("/") || value.includes("#") || /\.[a-z0-9]+$/i.test(value)) {
+    return value;
+  }
+  return `${value}/`;
+}
+
 function renderBlock(text: string, key: number) {
   if (text.startsWith("## ")) {
     const id = text
@@ -22,7 +30,7 @@ function renderBlock(text: string, key: number) {
     const [href, label] = rest.split("|");
     return (
       <p key={key} className="mt-4">
-        <Link href={href.trim()} className="font-semibold text-accent-600 hover:underline">
+        <Link href={withTrailingSlash(href)} className="font-semibold text-accent-600 hover:underline">
           {label?.trim() ?? href}
         </Link>
       </p>

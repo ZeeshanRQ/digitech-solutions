@@ -31,6 +31,8 @@ export const localSeoBody = [
   "If you have technical debt, multi-location complexity, or competitive categories (law, health, real estate), a structured audit saves months. Digitech Solutions combines local SEO with engineering—tracking, site speed, and landing pages that match campaigns.",
   "Want a second opinion on your GBP and core pages? Message us on WhatsApp with your site URL and primary service—we’ll reply with sensible next steps, not a template pitch.",
   "Seasonal businesses—from schools to tax-season accounting—should refresh GBP posts and landing pages before peaks. Schedule updates in Q3 so Ramadan, admissions, or year-end campaigns are not rushed on broken pages.",
+  "LINK:/services/seo/|SEO and local SEO",
+  "LINK:/services/content-writing/|Content writing",
 ];
 
 export const websiteEssentialsBody = [
@@ -69,6 +71,8 @@ export const websiteEssentialsBody = [
   "## Need a rebuild?",
   "Digitech Solutions ships fast marketing sites and integrates engineering—forms, automation, and QA—when you outgrow templates. Message us on WhatsApp for a free scope review with your current URL and goals.",
   "Treat your website like a shopfront on MM Alam or in an IT tower: it should look maintained even when you are busy delivering projects. Small updates twice a quarter beat a dramatic redesign every five years with nothing in between.",
+  "LINK:/services/website-ecommerce-design/|Website and e-commerce design",
+  "LINK:/services/nextjs-development/|Next.js development",
 ];
 
 export const websiteCostPakistanBody = [
@@ -103,6 +107,8 @@ export const websiteCostPakistanBody = [
   "Website cost in 2026 depends on scope. Use bands for budgeting; insist on a written scope for commitment. Invest in speed, trust, and measurable contact paths—not filler features.",
   "Ready to compare your brief to a sensible range? WhatsApp us your goals and we’ll reply with what a first phase could include—no fabricated discounts or imaginary urgency timers.",
   "If you are comparing three quotes, ask each vendor for the same page list and who owns content, hosting, and revisions after launch. Comparable scopes make quotes meaningful; otherwise you are comparing different products.",
+  "LINK:/services/website-ecommerce-design/|Website and e-commerce design",
+  "LINK:/how-we-work/|How we scope and quote",
 ];
 
 export const whatsappAutomationBody = [
@@ -139,6 +145,8 @@ export const whatsappAutomationBody = [
   "We ship WhatsApp-aware backends alongside marketing sites so campaigns and engineering stay aligned.",
   "Want a WhatsApp workflow review? Message Digitech Solutions with your current setup (business account vs personal, average daily inbound). We’ll suggest routing improvements before any automation build.",
   "Train staff on tone: automation opens the conversation; humans close it. A friendly Urdu/English greeting in auto-replies sets expectations better than corporate English-only scripts copied from abroad.",
+  "LINK:/services/ai-chatbots-whatsapp-automation/|AI chatbots and WhatsApp automation",
+  "LINK:/services/gohighlevel-crm/|GoHighLevel CRM and funnels",
 ];
 
 export const goHighLevelVsHubspotBody = [
@@ -179,6 +187,8 @@ export const goHighLevelVsHubspotBody = [
   "If you are a small sales-led team that wants clarity, shared records, and reporting, shortlist HubSpot first and see whether its free or entry plans cover your first quarter. If you are an appointment-driven business that lives on follow-up sequences and funnels, evaluate GoHighLevel seriously, but assign one owner to design and document the setup.",
   "Either way, define your pipeline stages, naming rules, and response-time promises before you automate anything. Software amplifies habits; it does not replace them.",
   "Want a neutral second opinion? Send Digitech Solutions a short description of your lead sources, team size, and monthly enquiry volume. We will suggest a shortlist, a pilot plan, and the integrations worth building—without pushing a particular vendor.",
+  "LINK:/services/gohighlevel-crm/|GoHighLevel CRM and funnels",
+  "LINK:/blog/whatsapp-automation-lahore-businesses/|WhatsApp routing before bots",
 ];
 
 export const n8nAutomationPakistanBody = [
@@ -218,6 +228,8 @@ export const n8nAutomationPakistanBody = [
   "## When to bring in engineers",
   "n8n handles many integrations through ready-made nodes, but custom APIs, payment flows, and complex business rules often need proper engineering and QA around them. At Digitech Solutions we build workflows alongside web applications and backends for clients around the world, including testing and documentation so your team is not dependent on one person’s memory.",
   "If you are unsure where to start, send us a short list of your most repetitive weekly tasks and the tools involved. We will help you pick one workflow worth automating first and outline what it would take to build it safely.",
+  "LINK:/services/n8n-automation/|n8n and workflow automation",
+  "LINK:/services/ai-development-integration/|AI development and integration",
 ];
 
 export const qaAutomationSavesLaunchBody = [
@@ -258,4 +270,6 @@ export const qaAutomationSavesLaunchBody = [
   "## How Digitech Solutions approaches it",
   "We build testing into web and mobile delivery for clients around the world: critical-path automation, API checks, and release-readiness reviews alongside development. We scope it to your product and budget instead of selling a generic package.",
   "If a launch date is approaching and testing feels like guesswork, send us a short description of your product, release process, and the bugs that worry you most. We will suggest a pragmatic first set of automated checks and a plan to make your next release calmer.",
+  "LINK:/services/qa-test-automation/|QA and test automation",
+  "LINK:/services/full-stack-web-development/|Full-stack web development",
 ];
