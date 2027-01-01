@@ -353,6 +353,11 @@ export const websiteCostFaqs: ServiceFAQ[] = [
     answer:
       "It is worth paying when the site has to take enquiries, take payments, or stay maintainable after launch. A DIY builder can be enough for a simple first page. If you need custom pages, tracking, SEO structure or a shop, a paid build usually costs less than repairing a rushed template later.",
   },
+  {
+    question: "How much should I pay for a custom website?",
+    answer:
+      "Pay for the written scope, not for a number copied from another vendor. A custom website costs more than a template when it needs unique pages, content, tracking or integrations. Digitech Solutions starts projects from $1,000 and hourly work from $25/hr. The quote after a brief is the figure to compare.",
+  },
 ];
 
 export const whatsappAutomationFaqs: ServiceFAQ[] = [

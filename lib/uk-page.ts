@@ -117,4 +117,14 @@ export const ukFaqs: ServiceFAQ[] = [
     answer:
       "Ask who will be on the project, when you can reach them, who owns the code, and whether the quote is written in GBP. A UK business should also check morning overlap, what is out of scope, and how support works after launch. We do not claim to be the best agency in the UK. We show the scope, the hours, and the handover in writing.",
   },
+  {
+    question: "How much does a custom website cost in the UK?",
+    answer:
+      "There is no single UK price, because a brochure site and a store with payments are different jobs. We do not publish a UK market range. Projects start from $1,000 and hourly work starts from $25/hr. Ask for the quote in GBP after a brief. A custom website is priced as a site; logins, roles and dashboards are priced as software.",
+  },
+  {
+    question: "How much does it cost to build a bespoke business platform from scratch in the UK?",
+    answer:
+      "A bespoke business platform — accounts, roles, data and integrations — is not priced like a marketing website. We do not invent a UK platform price. Projects start from $1,000 and hourly work starts from $25/hr, and the written GBP quote comes after discovery. Scope, integrations and who maintains the system all change the total.",
+  },
 ];

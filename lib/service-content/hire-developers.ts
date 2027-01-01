@@ -230,6 +230,36 @@ export const serviceContent: ServiceExtendedContent = {
       question: "How much does it cost to hire developers?",
       answer: pricingFaqAnswer,
     },
+    {
+      question: "How much does it cost to hire dedicated developers?",
+      answer:
+        "Hourly work starts from $25/hr. Projects start from $1,000. A dedicated developer engagement is quoted after we know the skills, hours and length. We do not publish a UK market salary or a day rate copied from another vendor. UK clients can ask for the quote in GBP.",
+    },
+    {
+      question: "How to hire dedicated developers?",
+      answer:
+        "Send the stack, the work you need covered, timezone overlap and how you like updates. We confirm whether the skills fit, name who would do the work, and write the engagement model, hours and ownership terms before anything starts. You can begin with a short period if you want to test the working rhythm.",
+    },
+    {
+      question: "How do I hire dedicated developers for a UK startup?",
+      answer:
+        "Ask who will do the work, when you can reach them, who owns the code, and whether the quote can be in GBP. We overlap UK mornings by about 3 to 4 hours and deliver remotely. We do not claim to be a UK-based employer. The useful comparison is written scope, hours and handover, not a ranking.",
+    },
+    {
+      question: "Is it cheaper to hire a freelancer?",
+      answer:
+        "A freelancer can cost less for a small, well-defined task. A dedicated developer is usually the better fit when the work needs continuity, shared repositories and someone who stays on the backlog. We quote the engagement we can actually staff. We do not invent freelancer rates for comparison.",
+    },
+    {
+      question: "How much do developers charge per hour?",
+      answer:
+        "Market hourly rates vary by skill, location and whether you are hiring an employee, a freelancer or a dedicated engineer. Our hourly work starts from $25/hr. The quote after a call is the number that applies to your brief.",
+    },
+    {
+      question: "Can we hire dedicated React, Next.js or Node developers?",
+      answer:
+        "Yes. React, Next.js and Node are among the skills we staff most often, alongside Python, QA and AI integration. We do not offer Magento, Laravel, PHP or React Native as listed dedicated-hire skills. If the brief needs one of those, we will say so rather than stretch the engagement.",
+    },
   ],
   relatedSlugs: [
     "nextjs-development",

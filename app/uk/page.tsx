@@ -48,7 +48,7 @@ export default function UkPage() {
         eyebrow="United Kingdom"
         title="Web & AI Agency for UK Businesses"
         paragraphs={[
-          "Digitech Solutions builds websites, web apps, AI automation and marketing for UK startups, smaller companies, and agencies that need extra capacity. We are based in Lahore. The work is delivered remotely.",
+          "Digitech Solutions builds websites, custom web apps, AI automation and marketing for UK startups, smaller companies, and agencies that need extra capacity, including buyers in London. We are based in Lahore. The work is delivered remotely.",
           "This page answers the questions we hear from the UK: morning overlap, a quote in pounds, how a project runs, and what a contract on this site does and does not promise.",
         ]}
         checklist={["Quotes in GBP on request", "About 3–4 hours on UK mornings", "You own the code"]}

@@ -2,11 +2,11 @@ import type { ServiceExtendedContent } from "./types";
 import { pricingFaqAnswer } from "./shared";
 
 export const serviceContent: ServiceExtendedContent = {
-  seoTitle: "Full-Stack Web Development",
+  seoTitle: "Custom Web App Development",
   metaDescription:
-    "Website and app development with React and Next.js, Node or Python backends, databases, auth and integrations, delivered by an engineering-led team.",
+    "Custom web app development with React, Next.js, Node or Python. Portals, dashboards and SaaS, with auth, integrations and a written quote.",
   overviewParagraphs: [
-    "Marketing sites, customer portals, and SaaS products all need two things to feel trustworthy: an interface that loads quickly on real phones, and a backend that stores data correctly and survives the traffic you hope to get. Splitting those across unrelated vendors often produces slow handoffs, mismatched assumptions, and bugs that appear only in production. Our full-stack web development service keeps user experience and server engineering in one delivery team, from discovery through launch and support.",
+    "Custom web app development is the right search when a brochure site is no longer enough. Marketing sites, customer portals, and SaaS products all need two things to feel trustworthy: an interface that loads quickly on real phones, and a backend that stores data correctly and survives the traffic you hope to get. Splitting those across unrelated vendors often produces slow handoffs, mismatched assumptions, and bugs that appear only in production. Our full-stack web development service keeps user experience and server engineering in one delivery team, from discovery through launch and support.",
     "We build with React, Next.js, and TypeScript on the front, paired with Node.js or Python services, SQL databases, and documented REST APIs. That covers brochure-plus-portal websites, multi-role admin dashboards, subscription products, and integration layers that connect your site to CRMs, payment gateways, couriers, and messaging tools. You get responsive layouts with Tailwind, accessibility basics baked in, and attention to Core Web Vitals on the pages that matter for SEO and ads.",
     "On the server side we model data carefully, implement authentication and role-based access, write validation and logging that make sense for support teams, and automate tests with Playwright, Selenium, and Postman/Newman suites where they add value. We do not treat QA as a separate surprise at the end — critical paths are covered as features land. Deployments use staging and production environments you control, with handover documentation so your team or a future partner can maintain the system.",
     "Our founder’s engineering background shapes how we scope work: fewer buzzwords, clearer milestones, and honest conversations about what belongs in a first release versus phase two. Clients often need WhatsApp-ready forms and CRM handoff; international clients may need multi-currency billing or stricter uptime expectations. We adjust the stack and hosting choices during discovery rather than forcing a template.",
@@ -277,6 +277,26 @@ export const serviceContent: ServiceExtendedContent = {
     {
       question: "How much does full-stack web development cost?",
       answer: pricingFaqAnswer,
+    },
+    {
+      question: "How much does a custom web app cost?",
+      answer:
+        "There is no single public price, because a login portal and a multi-role SaaS product are different jobs. Hourly work starts from $25/hr and projects start from $1,000. The figure that counts is the written quote after a brief. A marketing website is usually scoped as a site, not as custom software.",
+    },
+    {
+      question: "How do I plan a custom web app for my business?",
+      answer:
+        "Start with the job the software must do, the people who will use it, and the systems it must connect to. Write down the first release, what can wait, and who owns the data. We then turn that into user journeys, a feature list and a written scope before build work starts.",
+    },
+    {
+      question: "How do I compare quotes from custom web app developers?",
+      answer:
+        "Give each vendor the same brief: users, roles, integrations, first-release features and who will maintain the product. Compare what is in scope, who owns the code, how testing works, and what happens after launch. A lower number that leaves out auth, data migration or handover is not the same quote.",
+    },
+    {
+      question: "Can ChatGPT build a custom web app for a business?",
+      answer:
+        "AI tools can draft screens or a rough prototype. A business app still needs authentication, permissions, stored data, testing and a handover someone else can maintain. ChatGPT does not replace that delivery work, and it should not be given private customer data unless you have agreed how that data is handled.",
     },
   ],
   relatedSlugs: [

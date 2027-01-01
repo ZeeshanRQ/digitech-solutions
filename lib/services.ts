@@ -34,7 +34,7 @@ export const services: ServiceDetail[] = [
     category: "engineering",
     menuTagline: "Web apps from UI to database",
     shortDescription:
-      "React/Next.js frontends and Node/Python APIs in one team — portals, SaaS, and internal tools with QA built in.",
+      "Custom web app development with React/Next.js and Node/Python APIs in one team — portals, SaaS, and internal tools with QA built in.",
     overview:
       "We ship complete web products: responsive TypeScript UI, SQL-backed APIs, auth, integrations, and automated tests. No split between a “frontend agency” and a separate backend shop.",
     includes: [
@@ -54,7 +54,7 @@ export const services: ServiceDetail[] = [
       },
     ],
     metaDescription:
-      "Full-stack web development from Digitech Solutions — React, Next.js, Node, Python, APIs, and test automation.",
+      "Custom web app development with React, Next.js, Node or Python. Portals, dashboards and SaaS, with auth, integrations and a written quote.",
   },
   {
     slug: "nextjs-development",

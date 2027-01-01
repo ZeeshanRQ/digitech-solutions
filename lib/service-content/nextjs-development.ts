@@ -6,7 +6,7 @@ export const serviceContent: ServiceExtendedContent = {
   metaDescription:
     "Next.js development agency for marketing sites, e-commerce and web apps. Fast, SEO-ready builds with strong Core Web Vitals and a clear process.",
   overviewParagraphs: [
-    "Companies searching for a Next.js development agency usually want more than a brochure template. They want a website or product that loads quickly, can be found in search, and can grow without a rewrite. We design and build with Next.js for businesses in Europe and around the world — marketing sites, e-commerce storefronts, customer-facing web apps, and sites powered by a headless CMS.",
+    "Companies searching for a Next.js development agency or Next.js development company usually want more than a brochure template. They want a website or product that loads quickly, can be found in search, and can grow without a rewrite. We design and build with Next.js for businesses in Europe and around the world — marketing sites, e-commerce storefronts, customer-facing web apps, and sites powered by a headless CMS.",
     "Next.js is a strong fit when performance and search visibility both matter. Server-rendered and statically generated pages help search engines read your content, while modern routing, image handling and caching keep pages fast on real devices. We plan Core Web Vitals from the start — not as a cleanup after launch — so speed, stability and visual smoothness stay part of the build, not a later rescue project.",
     "A marketing site in Next.js can still feel editorial and easy to update when content lives in a headless CMS. An e-commerce experience can combine product pages, search, cart flows and integrations with the payment or catalogue tools you already use. A web app can add accounts, dashboards and workflows on top of the same foundation, so the public site and the product do not drift into two unrelated stacks.",
     "Scalability is not only about traffic. It is also about a codebase your team can extend: clear page structure, typed data fetching, reusable UI, and a deployment path you control. We document decisions, use staging before production, and hand over the project so you are not locked into a black box. If you later need a wider backend, data model or AI feature set, our full-stack and AI services sit beside this work rather than starting from scratch.",
@@ -229,6 +229,31 @@ export const serviceContent: ServiceExtendedContent = {
     {
       question: "How much does Next.js development cost?",
       answer: pricingFaqAnswer,
+    },
+    {
+      question: "Is Next.js still relevant in 2026?",
+      answer:
+        "Yes, when the site has to load quickly, be readable by search engines, and grow into accounts, dashboards or a shop. Next.js is still a practical choice for that work. It is not required for every simple page, and we will say so if a smaller approach fits the brief.",
+    },
+    {
+      question: "Is Next.js basically React?",
+      answer:
+        "Next.js is built on React. React is the UI library. Next.js adds routing, rendering, metadata and deployment conventions around it. A Next.js project is still React code, with extra structure for pages, data and SEO.",
+    },
+    {
+      question: "Is Next.js for backend or frontend?",
+      answer:
+        "Next.js covers the web front end and can also run server-side work such as rendering pages, handling forms and calling APIs. Heavier backend jobs — complex data models, long-running services or separate APIs — may still sit in Node.js, Python or another service beside the Next.js app.",
+    },
+    {
+      question: "Which is better, Next.js or React?",
+      answer:
+        "They are not rivals in the usual sense. React builds the interface. Next.js is often the better fit when the public site also needs routing, server rendering, metadata and performance work. A logged-in tool that does not need those public-page features can still be React without Next.js.",
+    },
+    {
+      question: "What are the disadvantages of Next.js?",
+      answer:
+        "Next.js adds structure, which is useful and also more to learn than a plain React page. Hosting, caching and rendering choices need care, and a poorly planned build can still be slow. It is a weak fit when the job is a tiny static page that a simpler tool can already handle well.",
     },
   ],
   relatedSlugs: [
